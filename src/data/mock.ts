@@ -1,0 +1,133 @@
+export type Vendor = {
+  id: number
+  name: string
+  category: string
+  rating: number
+  verified: boolean
+  startingPrice: number
+  location: string
+  image: string
+  description: string
+}
+
+export const categories = [
+  'Makeup',
+  'Venue',
+  'Photography',
+  'Videography',
+  'Florist',
+  'Catering',
+  'Bridal Wear',
+  'Groom Styling',
+  'Live Music',
+  'Decor',
+  'Invitations',
+  'Transport',
+]
+
+export const vendors: Vendor[] = [
+  {
+    id: 1,
+    name: 'Golden Hour Studio',
+    category: 'Photography',
+    rating: 4.9,
+    verified: true,
+    startingPrice: 850,
+    location: 'Yangon',
+    image:
+      'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Candid storytelling with premium editing, same-day teaser gallery, and cinematic portraits.',
+  },
+  {
+    id: 2,
+    name: 'Lotus Grand Hall',
+    category: 'Venue',
+    rating: 4.8,
+    verified: true,
+    startingPrice: 2300,
+    location: 'Mandalay',
+    image:
+      'https://images.unsplash.com/photo-1465495976277-4387d4b0d799?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Elegant ballroom for 350 guests with premium lighting, stage setup, and valet options.',
+  },
+  {
+    id: 3,
+    name: 'Blush & Glow Bridal',
+    category: 'Makeup',
+    rating: 4.7,
+    verified: true,
+    startingPrice: 420,
+    location: 'Yangon',
+    image:
+      'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'HD bridal makeup packages with hair styling and trial session for two looks.',
+  },
+  {
+    id: 4,
+    name: 'Velvet Table Catering',
+    category: 'Catering',
+    rating: 4.6,
+    verified: true,
+    startingPrice: 1600,
+    location: 'Naypyidaw',
+    image:
+      'https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Multi-cuisine wedding menus with live stations, dessert bar, and service team.',
+  },
+  {
+    id: 5,
+    name: 'Rosewood Floral Lab',
+    category: 'Florist',
+    rating: 4.8,
+    verified: true,
+    startingPrice: 500,
+    location: 'Bago',
+    image:
+      'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Custom floral arches, bridal bouquets, and table arrangements in pastel palettes.',
+  },
+  {
+    id: 6,
+    name: 'EverTone Live Band',
+    category: 'Live Music',
+    rating: 4.5,
+    verified: true,
+    startingPrice: 700,
+    location: 'Yangon',
+    image:
+      'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Acoustic-to-party live sets, MC support, and custom playlist coordination.',
+  },
+  {
+    id: 7,
+    name: 'Royal Ride Convoy',
+    category: 'Transport',
+    rating: 4.7,
+    verified: true,
+    startingPrice: 360,
+    location: 'Mawlamyine',
+    image:
+      'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Luxury bridal convoy with decorated lead car, chauffeur service, and flexible routes.',
+  },
+  {
+    id: 8,
+    name: 'Frame & Film Collective',
+    category: 'Videography',
+    rating: 4.9,
+    verified: true,
+    startingPrice: 980,
+    location: 'Yangon',
+    image:
+      'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Cinematic wedding films with drone scenes, vows capture, and highlight reels.',
+  },
+]
