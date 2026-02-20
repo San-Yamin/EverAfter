@@ -1,26 +1,64 @@
-import { useState, type ComponentType } from 'react'
+import { useMemo, useState, type ComponentType } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
+  ArrowLeft,
   Calculator,
   Camera,
   Car,
+  CheckCircle2,
   Gift,
   Hotel,
   Laugh,
   Paintbrush,
   PartyPopper,
+  Search,
+  Settings2,
   Shirt,
   Sparkles,
   Store,
   Utensils,
   WandSparkles,
+  X,
 } from 'lucide-react'
 import HomeHeader from './components/HomeHeader'
 import DynamicSearch from './components/DynamicSearch'
+import { weddingPackages } from './data/mock'
+
+type View = 'home' | 'packages'
 
 type CategoryItem = {
   name: string
   icon: ComponentType<{ size?: number; className?: string }>
+}
+
+type FilterState = {
+  priceRange: [number, number]
+  categories: string[]
+}
+
+const MMK_MAX = 50_000_000
+const PRICE_STEP = 500_000
+
+const moneyMMK = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 })
+
+const filterCategories = [
+  'Photography',
+  'Venue',
+  'Full Combo',
+  'Luxury',
+  'Budget-Friendly',
+  'Decoration',
+  'Catering',
+  'Makeup',
+  'Entertainment',
+  'Transport',
+  'Invitations',
+  'Bridal Beauty',
+]
+
+const initialFilters: FilterState = {
+  priceRange: [0, MMK_MAX],
+  categories: [],
 }
 
 const categories: CategoryItem[] = [
@@ -36,8 +74,15 @@ const categories: CategoryItem[] = [
   { name: 'Honeymoon', icon: PartyPopper },
 ]
 
+const formatMMK = (value: number) => `${moneyMMK.format(value)} MMK`
+
 function App() {
+  const [view, setView] = useState<View>('home')
   const [ripples, setRipples] = useState<number[]>([])
+  const [packageSearch, setPackageSearch] = useState('')
+  const [isFilterOpen, setIsFilterOpen] = useState(false)
+  const [appliedFilters, setAppliedFilters] = useState<FilterState>(initialFilters)
+  const [draftFilters, setDraftFilters] = useState<FilterState>(initialFilters)
 
   const triggerCalculatorRipple = () => {
     const id = Date.now()
@@ -48,14 +93,83 @@ function App() {
     }, 520)
   }
 
-  return (
-    <div className="min-h-screen bg-[#F5F7FA] pb-8">
+  const openFilterDrawer = () => {
+    setDraftFilters(appliedFilters)
+    setIsFilterOpen(true)
+  }
+
+  const filteredPackages = useMemo(() => {
+    const query = packageSearch.trim().toLowerCase()
+
+    return weddingPackages.filter((item) => {
+      const inPriceRange = item.priceMMK >= appliedFilters.priceRange[0] && item.priceMMK <= appliedFilters.priceRange[1]
+      const inCategory =
+        appliedFilters.categories.length === 0 || appliedFilters.categories.some((selected) => item.categories.includes(selected))
+
+      const matchesQuery =
+        query.length === 0 ||
+        item.title.toLowerCase().includes(query) ||
+        item.vendorName.toLowerCase().includes(query) ||
+        item.includes.join(' ').toLowerCase().includes(query)
+
+      return inPriceRange && inCategory && matchesQuery
+    })
+  }, [appliedFilters, packageSearch])
+
+  const appliedFilterCount = useMemo(() => {
+    let count = 0
+
+    if (appliedFilters.priceRange[0] > 0 || appliedFilters.priceRange[1] < MMK_MAX) {
+      count += 1
+    }
+
+    count += appliedFilters.categories.length
+
+    return count
+  }, [appliedFilters])
+
+  const updateDraftMinPrice = (value: number) => {
+    setDraftFilters((current) => ({
+      ...current,
+      priceRange: [Math.min(value, current.priceRange[1]), current.priceRange[1]],
+    }))
+  }
+
+  const updateDraftMaxPrice = (value: number) => {
+    setDraftFilters((current) => ({
+      ...current,
+      priceRange: [current.priceRange[0], Math.max(value, current.priceRange[0])],
+    }))
+  }
+
+  const toggleCategory = (category: string) => {
+    setDraftFilters((current) => {
+      const exists = current.categories.includes(category)
+
+      return {
+        ...current,
+        categories: exists ? current.categories.filter((item) => item !== category) : [...current.categories, category],
+      }
+    })
+  }
+
+  const applyFilters = () => {
+    setAppliedFilters(draftFilters)
+    setIsFilterOpen(false)
+  }
+
+  const resetDraftFilters = () => {
+    setDraftFilters(initialFilters)
+  }
+
+  const homePage = (
+    <>
       <main className="mx-auto max-w-[480px]">
         <HomeHeader />
         <DynamicSearch />
 
         <section className="mt-7 grid grid-cols-2 gap-6 px-7">
-          <button type="button" className="group relative flex flex-col items-center text-center">
+          <button type="button" onClick={() => setView('packages')} className="group relative flex flex-col items-center text-center">
             <motion.span
               animate={{ scale: [1, 1.12, 1, 1.08, 1] }}
               transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
@@ -126,8 +240,211 @@ function App() {
           ))}
         </AnimatePresence>
       </motion.button>
-    </div>
+    </>
   )
+
+  const packagePage = (
+    <>
+      <main className="mx-auto max-w-[480px] pb-7">
+        <header className="rounded-b-[28px] bg-gradient-to-b from-[#D72638] via-[#B21F44] to-[#0D5CAB] px-5 pb-5 pt-4 text-white shadow-[0_14px_34px_rgba(42,30,66,0.35)]">
+          <div className="relative flex items-center justify-center">
+            <button
+              type="button"
+              onClick={() => setView('home')}
+              className="absolute left-0 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/15"
+              aria-label="Back"
+            >
+              <ArrowLeft size={20} />
+            </button>
+            <h1 className="text-lg font-semibold">Full Packages</h1>
+          </div>
+
+          <div className="mt-4 flex items-center gap-2">
+            <label className="flex h-12 flex-1 items-center gap-3 rounded-full bg-white px-4 text-slate-600 shadow-sm">
+              <Search size={18} className="text-[#0D5CAB]" />
+              <input
+                value={packageSearch}
+                onChange={(event) => setPackageSearch(event.target.value)}
+                placeholder="Search by shop..."
+                className="w-full bg-transparent text-sm text-slate-700 outline-none placeholder:text-slate-400"
+              />
+            </label>
+            <button
+              type="button"
+              onClick={openFilterDrawer}
+              className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#0D5CAB] shadow-sm"
+              aria-label="Open filters"
+            >
+              <Settings2 size={20} />
+            </button>
+          </div>
+        </header>
+
+        {appliedFilterCount > 0 && (
+          <div className="px-5 pt-3">
+            <span className="inline-flex rounded-full bg-[#0D5CAB] px-3 py-1 text-xs font-semibold text-white">
+              {appliedFilterCount} Filters Applied
+            </span>
+          </div>
+        )}
+
+        <section className="space-y-4 px-5 pt-4">
+          {filteredPackages.length === 0 && (
+            <article className="rounded-2xl bg-white p-5 text-center text-sm text-slate-600 shadow-sm">
+              No packages found for your current search and filters.
+            </article>
+          )}
+
+          {filteredPackages.map((pack) => (
+            <article key={pack.id} className="overflow-hidden rounded-2xl bg-white shadow-[0_12px_24px_rgba(2,32,71,0.08)]">
+              <img src={pack.image} alt={pack.title} className="h-52 w-full object-cover" loading="lazy" />
+
+              <div className="p-4">
+                <div className="flex items-start justify-between gap-2">
+                  <h3 className="text-lg font-semibold text-slate-900">{pack.title}</h3>
+                  {pack.limitedTime && (
+                    <span className="rounded-full bg-[#FF0000] px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-white">
+                      Limited Time
+                    </span>
+                  )}
+                </div>
+
+                <div className="mt-1 flex items-center gap-2 text-sm text-slate-600">
+                  <span>{pack.vendorName}</span>
+                  {pack.verified && (
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[#E8F1FB] px-2 py-0.5 text-xs font-semibold text-[#0D5CAB]">
+                      <CheckCircle2 size={12} /> Verified
+                    </span>
+                  )}
+                </div>
+
+                <ul className="mt-3 space-y-1.5 text-sm text-slate-700">
+                  {pack.includes.map((item) => (
+                    <li key={item}>• {item}</li>
+                  ))}
+                </ul>
+
+                <div className="mt-4 flex justify-end">
+                  <p className="text-xl font-bold text-[#0D5CAB]">{formatMMK(pack.priceMMK)}</p>
+                </div>
+              </div>
+            </article>
+          ))}
+        </section>
+      </main>
+
+      <AnimatePresence>
+        {isFilterOpen && (
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onClick={() => setIsFilterOpen(false)}
+              className="fixed inset-0 z-40 bg-slate-900/45"
+            />
+
+            <motion.div
+              initial={{ y: '100%' }}
+              animate={{ y: 0 }}
+              exit={{ y: '100%' }}
+              transition={{ duration: 0.28, ease: 'easeOut' }}
+              className="fixed inset-x-0 bottom-0 z-50 mx-auto max-h-[84vh] w-full max-w-[480px] rounded-t-3xl bg-white"
+            >
+              <div className="max-h-[84vh] overflow-y-auto px-5 pb-28 pt-4">
+                <div className="mb-5 flex items-center justify-between">
+                  <button type="button" onClick={resetDraftFilters} className="text-sm font-semibold text-[#0D5CAB]">
+                    Reset
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setIsFilterOpen(false)}
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 text-slate-700"
+                    aria-label="Close"
+                  >
+                    <X size={18} />
+                  </button>
+                </div>
+
+                <section>
+                  <h2 className="text-base font-semibold text-slate-900">Price Range</h2>
+                  <div className="mt-2 rounded-2xl bg-slate-50 p-3 text-sm text-slate-700">
+                    <p>Min: {formatMMK(draftFilters.priceRange[0])}</p>
+                    <p className="mt-1">Max: {formatMMK(draftFilters.priceRange[1])}</p>
+                  </div>
+
+                  <div className="mt-3 space-y-4">
+                    <div>
+                      <p className="mb-1 text-xs font-medium uppercase tracking-wide text-slate-500">Minimum</p>
+                      <input
+                        type="range"
+                        min={0}
+                        max={MMK_MAX}
+                        step={PRICE_STEP}
+                        value={draftFilters.priceRange[0]}
+                        onChange={(event) => updateDraftMinPrice(Number(event.target.value))}
+                        className="h-2 w-full cursor-pointer appearance-none rounded-full bg-[#dbe7f7] accent-[#0D5CAB]"
+                      />
+                    </div>
+
+                    <div>
+                      <p className="mb-1 text-xs font-medium uppercase tracking-wide text-slate-500">Maximum</p>
+                      <input
+                        type="range"
+                        min={0}
+                        max={MMK_MAX}
+                        step={PRICE_STEP}
+                        value={draftFilters.priceRange[1]}
+                        onChange={(event) => updateDraftMaxPrice(Number(event.target.value))}
+                        className="h-2 w-full cursor-pointer appearance-none rounded-full bg-[#dbe7f7] accent-[#0D5CAB]"
+                      />
+                    </div>
+                  </div>
+                </section>
+
+                <section className="mt-6">
+                  <h2 className="text-base font-semibold text-slate-900">Categories</h2>
+                  <div className="mt-3 grid max-h-56 grid-cols-2 gap-2 overflow-y-auto pr-1">
+                    {filterCategories.map((category) => {
+                      const selected = draftFilters.categories.includes(category)
+
+                      return (
+                        <button
+                          type="button"
+                          key={category}
+                          onClick={() => toggleCategory(category)}
+                          className={`rounded-full border px-3 py-2 text-sm font-medium transition ${
+                            selected
+                              ? 'border-[#0D5CAB] bg-[#0D5CAB] text-white'
+                              : 'border-slate-200 bg-white text-slate-700'
+                          }`}
+                        >
+                          {category}
+                        </button>
+                      )
+                    })}
+                  </div>
+                </section>
+              </div>
+
+              <div className="absolute inset-x-0 bottom-0 border-t border-slate-100 bg-white p-4">
+                <button
+                  type="button"
+                  onClick={applyFilters}
+                  className="h-12 w-full rounded-full bg-[#0D5CAB] text-sm font-semibold text-white shadow-[0_8px_20px_rgba(13,92,171,0.35)]"
+                >
+                  Apply Filters
+                </button>
+              </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
+    </>
+  )
+
+  return <div className="min-h-screen bg-[#F5F7FA] pb-8">{view === 'home' ? homePage : packagePage}</div>
 }
 
 export default App

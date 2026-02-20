@@ -10,6 +10,18 @@ export type Vendor = {
   description: string
 }
 
+export type WeddingPackage = {
+  id: number
+  title: string
+  vendorName: string
+  verified: boolean
+  image: string
+  priceMMK: number
+  categories: string[]
+  includes: string[]
+  limitedTime?: boolean
+}
+
 export const categories = [
   'Makeup',
   'Venue',
@@ -23,6 +35,77 @@ export const categories = [
   'Decor',
   'Invitations',
   'Transport',
+]
+
+export const weddingPackages: WeddingPackage[] = [
+  {
+    id: 101,
+    title: 'Royal Gold Combo',
+    vendorName: 'EverAfter Premium Studio',
+    verified: true,
+    image:
+      'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1400&q=80',
+    priceMMK: 12800000,
+    categories: ['Full Combo', 'Luxury', 'Photography', 'Venue'],
+    includes: ['🍽 Catering for 300 guests', '📸 Full-day photo + video', '💄 Bridal makeup + touch-up'],
+    limitedTime: true,
+  },
+  {
+    id: 102,
+    title: 'Classic Bliss Package',
+    vendorName: 'Lotus Wedding Collective',
+    verified: true,
+    image:
+      'https://images.unsplash.com/photo-1465495976277-4387d4b0d799?auto=format&fit=crop&w=1400&q=80',
+    priceMMK: 8200000,
+    categories: ['Full Combo', 'Budget-Friendly', 'Venue'],
+    includes: ['🏛 Ballroom venue setup', '🍽 Standard catering menu', '🎀 Stage and floral decoration'],
+  },
+  {
+    id: 103,
+    title: 'Signature Photo & Glam',
+    vendorName: 'Golden Hour Studio',
+    verified: true,
+    image:
+      'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=80',
+    priceMMK: 5600000,
+    categories: ['Photography', 'Luxury', 'Makeup'],
+    includes: ['📸 Cinematic pre-wedding photos', '🎥 Highlight teaser reel', '💄 HD bridal makeup session'],
+  },
+  {
+    id: 104,
+    title: 'Grand Venue Celebration',
+    vendorName: 'Royal Hall Events',
+    verified: true,
+    image:
+      'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1400&q=80',
+    priceMMK: 16900000,
+    categories: ['Venue', 'Luxury', 'Decoration'],
+    includes: ['🏛 Premium ballroom + lighting', '🌸 Floral tunnel entrance', '🎤 Live emcee coordination'],
+    limitedTime: true,
+  },
+  {
+    id: 105,
+    title: 'Smart Budget Wedding',
+    vendorName: 'Mingalar Services',
+    verified: true,
+    image:
+      'https://images.unsplash.com/photo-1478145046317-39f10e56b5e9?auto=format&fit=crop&w=1400&q=80',
+    priceMMK: 3900000,
+    categories: ['Budget-Friendly', 'Catering', 'Decoration'],
+    includes: ['🍽 Catering for 150 guests', '🎀 Essential stage decor', '🚗 Bride transport arrangement'],
+  },
+  {
+    id: 106,
+    title: 'Elite All-Star Experience',
+    vendorName: 'KBZ Signature Partners',
+    verified: true,
+    image:
+      'https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&w=1400&q=80',
+    priceMMK: 24500000,
+    categories: ['Full Combo', 'Luxury', 'Entertainment'],
+    includes: ['🎶 Live band + sound system', '🍽 Premium catering station', '📸 Drone and cinematic coverage'],
+  },
 ]
 
 export const vendors: Vendor[] = [
