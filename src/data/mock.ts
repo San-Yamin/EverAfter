@@ -214,3 +214,32 @@ export const vendors: Vendor[] = [
       'Cinematic wedding films with drone scenes, vows capture, and highlight reels.',
   },
 ]
+
+vendors.push(
+  {
+    id: 9,
+    name: 'Ivory Tailor House',
+    category: 'Bridal Wear',
+    rating: 4.8,
+    verified: true,
+    startingPrice: 1250000,
+    location: 'Yangon',
+    image:
+      'https://images.unsplash.com/photo-1594938328870-9623159c8c99?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Custom bridal gowns, fitting sessions, and hand-finished details for wedding day styling.',
+  },
+  {
+    id: 10,
+    name: 'Velvet Decor Atelier',
+    category: 'Decor',
+    rating: 4.9,
+    verified: true,
+    startingPrice: 2800000,
+    location: 'Mandalay',
+    image:
+      'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Stage concepts, lighting mood setups, and premium floral styling for modern receptions.',
+  }
+)
