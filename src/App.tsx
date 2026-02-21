@@ -5,10 +5,13 @@ import {
   Calculator,
   Camera,
   Car,
+  Check,
   CheckCircle2,
   Gift,
+  Heart,
   Hotel,
   Laugh,
+  LoaderCircle,
   Paintbrush,
   PartyPopper,
   Search,
@@ -25,7 +28,7 @@ import HomeHeader from './components/HomeHeader'
 import DynamicSearch from './components/DynamicSearch'
 import { vendors, weddingPackages, type Vendor } from './data/mock'
 
-type View = 'home' | 'packages' | 'vendors' | 'vendorDetail'
+type View = 'home' | 'packages' | 'vendors' | 'vendorDetail' | 'selection'
 
 type CategoryItem = {
   name: string
@@ -36,6 +39,8 @@ type FilterState = {
   priceRange: [number, number]
   categories: string[]
 }
+
+type SelectedPackage = (typeof weddingPackages)[number] & { selected: boolean }
 
 const MMK_MAX = 50_000_000
 const PRICE_STEP = 500_000
@@ -138,6 +143,12 @@ function App() {
   const [vendorSearch, setVendorSearch] = useState('')
   const [activeCategory, setActiveCategory] = useState('All')
 
+  const [selectedPackages, setSelectedPackages] = useState<SelectedPackage[]>(
+    weddingPackages.slice(0, 5).map((item) => ({ ...item, selected: true })),
+  )
+  const [isRecalculating, setIsRecalculating] = useState(false)
+  const [hasCalculated, setHasCalculated] = useState(false)
+
   const triggerCalculatorRipple = () => {
     const id = Date.now()
     setRipples((current) => [...current, id])
@@ -145,6 +156,11 @@ function App() {
     window.setTimeout(() => {
       setRipples((current) => current.filter((item) => item !== id))
     }, 520)
+  }
+
+  const openSelectionPage = () => {
+    triggerCalculatorRipple()
+    setView('selection')
   }
 
   const openFilterDrawer = () => {
@@ -192,6 +208,33 @@ function App() {
 
     return count
   }, [appliedFilters])
+
+  const grandTotal = useMemo(() => {
+    return selectedPackages.reduce((sum, item) => sum + item.priceMMK, 0)
+  }, [selectedPackages])
+
+  const toggleSelectedPackage = (id: number) => {
+    setSelectedPackages((current) =>
+      current.map((item) => {
+        if (item.id !== id) return item
+
+        return {
+          ...item,
+          selected: !item.selected,
+        }
+      }),
+    )
+  }
+
+  const handleCalculate = () => {
+    setIsRecalculating(true)
+
+    window.setTimeout(() => {
+      setSelectedPackages((packages) => packages.filter((p) => p.selected))
+      setIsRecalculating(false)
+      setHasCalculated(true)
+    }, 700)
+  }
 
   const updateDraftMinPrice = (value: number) => {
     setDraftFilters((current) => ({
@@ -626,35 +669,142 @@ function App() {
     </main>
   )
 
+  const selectionPage = (
+    <main className="mx-auto max-w-[480px] pb-40">
+      <header className="bg-[#0D5CAB] px-4 pb-4 pt-4 text-white shadow-[0_10px_26px_rgba(13,92,171,0.35)]">
+        <div className="relative flex items-center justify-center">
+          <button
+            type="button"
+            onClick={() => setView('home')}
+            className="absolute left-0 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/20"
+            aria-label="Back"
+          >
+            <ArrowLeft size={20} />
+          </button>
+          <h1 className="text-lg font-semibold">My Selection</h1>
+        </div>
+      </header>
+
+      <section className="space-y-3 px-4 pt-4">
+        {selectedPackages.length === 0 ? (
+          <div className="rounded-2xl bg-white px-5 py-10 text-center shadow-sm">
+            <div className="mx-auto mb-3 inline-flex h-16 w-16 items-center justify-center rounded-full bg-[#fbe8ee] text-[#D72638]">
+              <Heart size={30} className="fill-[#D72638]/20" />
+            </div>
+            <p className="text-sm font-medium text-slate-700">
+              Your dream wedding starts with a selection! Go back to explore packages.
+            </p>
+          </div>
+        ) : (
+          <AnimatePresence>
+            {selectedPackages.map((item) => (
+              <motion.article
+                key={item.id}
+                initial={{ opacity: 0, x: 24 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -120 }}
+                transition={{ duration: 0.25, ease: 'easeOut' }}
+                className={`rounded-2xl bg-white p-4 shadow-sm ${item.selected ? 'opacity-100' : 'opacity-50'}`}
+              >
+                <div className="flex items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => toggleSelectedPackage(item.id)}
+                    className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border-2 transition ${
+                      item.selected
+                        ? 'border-[#0D5CAB] bg-[#0D5CAB] text-white'
+                        : 'border-slate-300 bg-white text-transparent'
+                    }`}
+                    aria-label={item.selected ? 'Deselect package' : 'Select package'}
+                  >
+                    <Check size={16} />
+                  </button>
+
+                  <img src={item.image} alt={item.title} className="h-14 w-14 rounded-xl object-cover" />
+
+                  <div className="min-w-0 flex-1">
+                    <h3 className="truncate text-sm font-semibold text-slate-900">{item.title}</h3>
+                    <p className="truncate text-xs text-slate-600">{item.vendorName}</p>
+                    {!item.selected && <p className="mt-0.5 text-xs font-medium text-[#FF0000]">Deselected</p>}
+                  </div>
+
+                  <p className="text-sm font-bold text-[#0D5CAB]">{formatMMK(item.priceMMK)}</p>
+                </div>
+
+                {isRecalculating && (
+                  <div className="mt-3 h-2 overflow-hidden rounded-full bg-slate-100">
+                    <motion.div
+                      initial={{ x: '-100%' }}
+                      animate={{ x: '100%' }}
+                      transition={{ duration: 0.9, repeat: Infinity, ease: 'linear' }}
+                      className="h-full w-1/2 bg-[#0D5CAB]/70"
+                    />
+                  </div>
+                )}
+              </motion.article>
+            ))}
+          </AnimatePresence>
+        )}
+      </section>
+
+      <div className="fixed bottom-0 left-1/2 z-40 w-full max-w-[480px] -translate-x-1/2 border-t border-slate-100 bg-white/95 p-4 backdrop-blur-sm">
+        {hasCalculated && selectedPackages.length > 0 && (
+          <div className="mb-3 flex items-center justify-between rounded-2xl bg-[#E8F1FB] px-4 py-3">
+            <p className="text-sm font-medium text-slate-700">Grand Total</p>
+            <p className="text-lg font-bold text-[#0D5CAB]">{formatMMK(grandTotal)}</p>
+          </div>
+        )}
+
+        <button
+          type="button"
+          onClick={handleCalculate}
+          disabled={isRecalculating}
+          className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[#0D5CAB] text-sm font-semibold text-white disabled:opacity-80"
+        >
+          {isRecalculating ? (
+            <>
+              <LoaderCircle size={16} className="animate-spin" /> Recalculating...
+            </>
+          ) : (
+            'Calculate'
+          )}
+        </button>
+      </div>
+    </main>
+  )
+
   return (
     <div className="min-h-screen bg-[#F5F7FA]">
       {view === 'home' && homePage}
       {view === 'packages' && packagePage}
       {view === 'vendors' && vendorsPage}
       {view === 'vendorDetail' && vendorDetailPage}
+      {view === 'selection' && selectionPage}
 
-      <motion.button
-        type="button"
-        onClick={triggerCalculatorRipple}
-        animate={{ y: [0, -8, 0] }}
-        transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
-        className="fixed bottom-5 left-4 z-50 inline-flex h-14 w-14 items-center justify-center overflow-hidden rounded-full bg-[#0D5CAB] text-white shadow-[0_12px_28px_rgba(13,92,171,0.45)]"
-        aria-label="Open budget calculator"
-      >
-        <Calculator size={24} />
-        <AnimatePresence>
-          {ripples.map((rippleId) => (
-            <motion.span
-              key={rippleId}
-              initial={{ scale: 0.2, opacity: 0.45 }}
-              animate={{ scale: 2.2, opacity: 0 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.5, ease: 'easeOut' }}
-              className="pointer-events-none absolute inset-0 rounded-full border border-white/70"
-            />
-          ))}
-        </AnimatePresence>
-      </motion.button>
+      {view !== 'selection' && (
+        <motion.button
+          type="button"
+          onClick={openSelectionPage}
+          animate={{ y: [0, -8, 0] }}
+          transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
+          className="fixed bottom-5 left-4 z-50 inline-flex h-14 w-14 items-center justify-center overflow-hidden rounded-full bg-[#0D5CAB] text-white shadow-[0_12px_28px_rgba(13,92,171,0.45)]"
+          aria-label="Open budget calculator"
+        >
+          <Calculator size={24} />
+          <AnimatePresence>
+            {ripples.map((rippleId) => (
+              <motion.span
+                key={rippleId}
+                initial={{ scale: 0.2, opacity: 0.45 }}
+                animate={{ scale: 2.2, opacity: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.5, ease: 'easeOut' }}
+                className="pointer-events-none absolute inset-0 rounded-full border border-white/70"
+              />
+            ))}
+          </AnimatePresence>
+        </motion.button>
+      )}
     </div>
   )
 }
