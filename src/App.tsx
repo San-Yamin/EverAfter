@@ -1,4 +1,4 @@
-import { useMemo, useState, type ComponentType } from 'react'
+import { useMemo, useState, type ComponentType, type ReactNode } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
   ArrowLeft,
@@ -7,9 +7,13 @@ import {
   Car,
   Check,
   CheckCircle2,
+  FileText,
   Gift,
   Heart,
+  HelpCircle,
+  History,
   Hotel,
+  Info,
   Laugh,
   LoaderCircle,
   Paintbrush,
@@ -21,6 +25,7 @@ import {
   Star,
   Store,
   Utensils,
+  User,
   WandSparkles,
   X,
 } from 'lucide-react'
@@ -28,7 +33,7 @@ import HomeHeader from './components/HomeHeader'
 import DynamicSearch from './components/DynamicSearch'
 import { vendors, weddingPackages, type Vendor } from './data/mock'
 
-type View = 'home' | 'packages' | 'vendors' | 'vendorDetail' | 'selection'
+type View = 'home' | 'packages' | 'vendors' | 'vendorDetail' | 'selection' | 'profile'
 
 type CategoryItem = {
   name: string
@@ -41,6 +46,7 @@ type FilterState = {
 }
 
 type SelectedPackage = (typeof weddingPackages)[number] & { selected: boolean }
+type ProfileModalKey = 'account' | 'orders' | 'about' | 'partner' | 'terms' | 'faq'
 
 const MMK_MAX = 50_000_000
 const PRICE_STEP = 500_000
@@ -63,6 +69,14 @@ const filterCategories = [
 ]
 
 const vendorTabs = ['All', 'Bridal Beauty', 'Clothing', 'Photography', 'Venues', 'Catering', 'Decor']
+const profileMenuItems = [
+  { key: 'account' as const, title: 'User Account', icon: User },
+  { key: 'orders' as const, title: 'Order History', icon: History },
+  { key: 'about' as const, title: 'About Us', icon: Info },
+  { key: 'partner' as const, title: 'Become a Shop Partner', icon: Store },
+  { key: 'terms' as const, title: 'Terms and Conditions', icon: FileText },
+  { key: 'faq' as const, title: 'FAQ', icon: HelpCircle },
+]
 
 const initialFilters: FilterState = {
   priceRange: [0, MMK_MAX],
@@ -142,6 +156,7 @@ function App() {
 
   const [vendorSearch, setVendorSearch] = useState('')
   const [activeCategory, setActiveCategory] = useState('All')
+  const [activeProfileModal, setActiveProfileModal] = useState<ProfileModalKey | null>(null)
 
   const [selectedPackages, setSelectedPackages] = useState<SelectedPackage[]>(
     weddingPackages.slice(0, 5).map((item) => ({ ...item, selected: true })),
@@ -275,9 +290,88 @@ function App() {
     setView('vendorDetail')
   }
 
+  const profileModalContent: Record<ProfileModalKey, { title: string; content: ReactNode }> = {
+    account: {
+      title: 'User Account',
+      content: (
+        <div className="space-y-2 text-sm text-slate-700">
+          <p>
+            <span className="font-semibold text-slate-900">Name:</span> Su Su
+          </p>
+          <p>
+            <span className="font-semibold text-slate-900">Phone Number:</span> +95 9 123 456 789
+          </p>
+          <p>
+            <span className="font-semibold text-slate-900">Gender:</span> Female
+          </p>
+          <p>
+            <span className="font-semibold text-slate-900">BirthDate:</span> 12 Dec 1998
+          </p>
+        </div>
+      ),
+    },
+    orders: {
+      title: 'Order History',
+      content: (
+        <div className="rounded-xl border border-[#CFE3FA] bg-[#F8FBFF] p-3 text-sm text-slate-700">
+          <p className="text-xs uppercase tracking-wide text-[#0D5CAB]">Completed Receipt</p>
+          <p className="mt-2 font-semibold text-slate-900">Royal Gold Combo Package</p>
+          <p>Vendor: EverAfter Premium Studio</p>
+          <p>Receipt ID: EVR-2026-00091</p>
+          <p>Status: Paid</p>
+          <p className="mt-2 font-semibold text-[#0D5CAB]">Total: 12,800,000 MMK</p>
+        </div>
+      ),
+    },
+    about: {
+      title: 'About Us',
+      content: (
+        <p className="text-sm text-slate-700">
+          EverAfter is a KBZPay-integrated wedding planning platform that connects couples with trusted vendors,
+          curated packages, and secure digital booking.
+        </p>
+      ),
+    },
+    partner: {
+      title: 'Become a Shop Partner',
+      content: (
+        <div className="text-sm text-slate-700">
+          <p>Join EverAfter as a verified vendor partner.</p>
+          <p className="mt-2">Requirements: business profile, service portfolio, pricing plan, and bank/KBZPay settlement info.</p>
+        </div>
+      ),
+    },
+    terms: {
+      title: 'Terms and Conditions',
+      content: (
+        <p className="text-sm text-slate-700">
+          All bookings are subject to package terms, vendor availability, payment verification, and cancellation policies set at
+          checkout and confirmed in your digital receipt.
+        </p>
+      ),
+    },
+    faq: {
+      title: 'FAQ',
+      content: (
+        <div className="space-y-2 text-sm text-slate-700">
+          <p>
+            <span className="font-semibold text-slate-900">How do I book?</span> Select a package or vendor, then complete KBZPay
+            checkout.
+          </p>
+          <p>
+            <span className="font-semibold text-slate-900">Can I cancel?</span> Yes, based on vendor cancellation terms.
+          </p>
+          <p>
+            <span className="font-semibold text-slate-900">How do I contact support?</span> Use in-app chat from the bookings page.
+          </p>
+        </div>
+      ),
+    },
+  }
+
   const homePage = (
     <main className="mx-auto max-w-[480px] pb-24">
-      <HomeHeader />
+      <HomeHeader onProfileClick={() => setView('profile')} />
       <DynamicSearch />
 
       <section className="mt-7 grid grid-cols-2 gap-6 px-7">
@@ -285,7 +379,7 @@ function App() {
           <motion.span
             animate={{ scale: [1, 1.12, 1, 1.08, 1] }}
             transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-            className="absolute left-1/2 top-0 z-10 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FF0000] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-white"
+            className="absolute left-1/2 top-0 z-10 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#0D5CAB] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-white"
           >
             Hot Offer
           </motion.span>
@@ -303,17 +397,14 @@ function App() {
         </button>
       </section>
 
-      <section className="mt-6 px-5">
+      <section className="mt-6 rounded-2xl bg-[#E8F1FB] px-5 py-4">
         <h2 className="mb-3 text-base font-semibold text-slate-800">Category Explorer</h2>
 
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 md:grid-cols-3">
           {categories.map((category) => {
             const Icon = category.icon
             return (
-              <div
-                key={category.name}
-                className="rounded-2xl bg-gradient-to-br from-[#D72638]/55 to-[#0D5CAB]/55 p-[0.5px]"
-              >
+              <div key={category.name} className="rounded-2xl bg-[#CFE3FA] p-[0.5px]">
                 <button
                   type="button"
                   className="group flex min-h-[96px] w-full flex-col items-center justify-center rounded-2xl bg-white px-3 py-4 text-center shadow-sm transition hover:shadow-md"
@@ -329,6 +420,58 @@ function App() {
         </div>
       </section>
     </main>
+  )
+
+  const profilePage = (
+    <motion.main
+      initial={{ opacity: 0, x: 28 }}
+      animate={{ opacity: 1, x: 0 }}
+      transition={{ duration: 0.28, ease: 'easeOut' }}
+      className="mx-auto max-w-[480px] pb-4"
+    >
+      <header className="relative h-[15vh] min-h-[120px] bg-gradient-to-b from-[#0D5CAB] to-[#1A73D9] px-4 pt-4 text-white">
+        <button
+          type="button"
+          onClick={() => setView('home')}
+          className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/15"
+          aria-label="Back"
+        >
+          <ArrowLeft size={20} className="text-white" />
+        </button>
+
+        <div className="absolute bottom-0 left-1/2 h-24 w-24 -translate-x-1/2 translate-y-1/2 rounded-full border-4 border-white bg-[#E8F1FB] p-1 shadow-sm">
+          <div className="flex h-full w-full items-center justify-center rounded-full bg-[#CFE3FA] text-[#0D5CAB]">
+            <User size={34} />
+          </div>
+        </div>
+      </header>
+
+      <section className="px-4 pt-14">
+        <div className="text-center">
+          <h1 className="text-lg font-semibold text-slate-800">Su Su</h1>
+        </div>
+
+        <div className="mt-5 space-y-3">
+          {profileMenuItems.map((item) => {
+            const Icon = item.icon
+            return (
+              <button
+                type="button"
+                key={item.title}
+                onClick={() => setActiveProfileModal(item.key)}
+                className="flex min-h-[86px] w-full items-center justify-between rounded-xl border border-[#CFE3FA] bg-white px-4 py-6 text-left transition hover:bg-[#E8F1FB] active:bg-[#E8F1FB]"
+              >
+                <span className="inline-flex items-center gap-3">
+                  <Icon size={18} className="text-[#0D5CAB]" />
+                  <span className="text-sm font-medium text-slate-800">{item.title}</span>
+                </span>
+              </button>
+            )
+          })}
+        </div>
+      </section>
+
+    </motion.main>
   )
 
   const packagePage = (
@@ -780,6 +923,41 @@ function App() {
       {view === 'vendors' && vendorsPage}
       {view === 'vendorDetail' && vendorDetailPage}
       {view === 'selection' && selectionPage}
+      {view === 'profile' && profilePage}
+
+      <AnimatePresence>
+        {activeProfileModal && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-900/40 p-4"
+            onClick={() => setActiveProfileModal(null)}
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 20, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 20, scale: 0.96 }}
+              transition={{ duration: 0.2, ease: 'easeOut' }}
+              className="w-full max-w-[448px] rounded-2xl bg-white p-4 shadow-xl"
+              onClick={(event) => event.stopPropagation()}
+            >
+              <div className="mb-3 flex items-center justify-between">
+                <h2 className="text-base font-semibold text-slate-900">{profileModalContent[activeProfileModal].title}</h2>
+                <button
+                  type="button"
+                  onClick={() => setActiveProfileModal(null)}
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-600"
+                  aria-label="Close popup"
+                >
+                  <X size={16} />
+                </button>
+              </div>
+              {profileModalContent[activeProfileModal].content}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {view !== 'selection' && (
         <motion.button
