@@ -1,10 +1,10 @@
-import { useMemo, useState, type ComponentType, type ReactNode } from 'react'
+import { useEffect, useMemo, useState, type ComponentType, type ReactNode } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
   ArrowLeft,
+  Bot,
   Calculator,
   Camera,
-  Car,
   Check,
   CheckCircle2,
   FileText,
@@ -12,12 +12,11 @@ import {
   Heart,
   HelpCircle,
   History,
-  Hotel,
   Info,
-  Laugh,
   LoaderCircle,
+  MapPin,
+  Package,
   Paintbrush,
-  PartyPopper,
   Search,
   Settings2,
   Shirt,
@@ -29,13 +28,17 @@ import {
   WandSparkles,
   X,
 } from 'lucide-react'
-import HomeHeader from './components/HomeHeader'
-import DynamicSearch from './components/DynamicSearch'
 import { vendors, weddingPackages, type Vendor } from './data/mock'
 
 type View = 'home' | 'packages' | 'vendors' | 'vendorDetail' | 'selection' | 'profile'
 
-type CategoryItem = {
+type HomeActionItem = {
+  name: string
+  icon: ComponentType<{ size?: number; className?: string }>
+  onClick: () => void
+}
+
+type HomeCategoryItem = {
   name: string
   icon: ComponentType<{ size?: number; className?: string }>
 }
@@ -83,17 +86,45 @@ const initialFilters: FilterState = {
   categories: [],
 }
 
-const categories: CategoryItem[] = [
+const heroSlides = [
+  {
+    title: 'Royal Ocean Package',
+    image:
+      'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=80',
+  },
+  {
+    title: 'Luxe Ballroom Package',
+    image:
+      'https://images.unsplash.com/photo-1465495976277-4387d4b0d799?auto=format&fit=crop&w=1800&q=80',
+  },
+  {
+    title: 'Garden Bliss Package',
+    image:
+      'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1800&q=80',
+  },
+  {
+    title: 'Cinematic Memories Package',
+    image:
+      'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1800&q=80',
+  },
+  {
+    title: 'Intimate Signature Package',
+    image:
+      'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1800&q=80',
+  },
+]
+
+const searchPlaceholders = ['Search by shop...', 'Search by package...']
+
+const homeCategories: HomeCategoryItem[] = [
   { name: 'Bridal Beauty', icon: Sparkles },
   { name: 'Clothing', icon: Shirt },
   { name: 'Photography', icon: Camera },
   { name: 'Decoration', icon: Paintbrush },
-  { name: 'Venue', icon: Hotel },
+  { name: 'Venue', icon: MapPin },
   { name: 'Catering', icon: Utensils },
-  { name: 'Entertainment', icon: Laugh },
+  { name: 'Entertainment', icon: WandSparkles },
   { name: 'Invitations', icon: Gift },
-  { name: 'Transport', icon: Car },
-  { name: 'Honeymoon', icon: PartyPopper },
 ]
 
 const listVariants = {
@@ -148,6 +179,10 @@ function App() {
   const [view, setView] = useState<View>('home')
   const [selectedVendor, setSelectedVendor] = useState<Vendor | null>(null)
   const [ripples, setRipples] = useState<number[]>([])
+  const [activeSlide, setActiveSlide] = useState(0)
+  const [searchHintIndex, setSearchHintIndex] = useState(0)
+  const [homeSearch, setHomeSearch] = useState('')
+  const [homeSearchFocused, setHomeSearchFocused] = useState(false)
 
   const [packageSearch, setPackageSearch] = useState('')
   const [isFilterOpen, setIsFilterOpen] = useState(false)
@@ -163,6 +198,22 @@ function App() {
   )
   const [isRecalculating, setIsRecalculating] = useState(false)
   const [hasCalculated, setHasCalculated] = useState(false)
+
+  useEffect(() => {
+    const sliderTimer = window.setInterval(() => {
+      setActiveSlide((current) => (current + 1) % heroSlides.length)
+    }, 4200)
+
+    return () => window.clearInterval(sliderTimer)
+  }, [])
+
+  useEffect(() => {
+    const searchTimer = window.setInterval(() => {
+      setSearchHintIndex((current) => (current + 1) % searchPlaceholders.length)
+    }, 3000)
+
+    return () => window.clearInterval(searchTimer)
+  }, [])
 
   const triggerCalculatorRipple = () => {
     const id = Date.now()
@@ -369,57 +420,132 @@ function App() {
     },
   }
 
+  const homeActions: HomeActionItem[] = [
+    { name: 'Packages', icon: Package, onClick: () => setView('packages') },
+    { name: 'Shops', icon: Store, onClick: () => setView('vendors') },
+    { name: 'Profile', icon: User, onClick: () => setView('profile') },
+    { name: 'AI ChatBox', icon: Bot, onClick: () => setView('profile') },
+  ]
+
   const homePage = (
-    <main className="mx-auto max-w-[480px] pb-24">
-      <HomeHeader onProfileClick={() => setView('profile')} />
-      <DynamicSearch />
-
-      <section className="mt-7 grid grid-cols-2 gap-6 px-7">
-        <button type="button" onClick={() => setView('packages')} className="group relative flex flex-col items-center text-center">
-          <motion.span
-            animate={{ scale: [1, 1.12, 1, 1.08, 1] }}
-            transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-            className="absolute left-1/2 top-0 z-10 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#0D5CAB] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-white"
-          >
-            Hot Offer
-          </motion.span>
-          <span className="inline-flex h-20 w-20 items-center justify-center rounded-full bg-white shadow-[0_10px_24px_rgba(2,32,71,0.1)] transition group-hover:shadow-[0_14px_30px_rgba(2,32,71,0.13)]">
-            <WandSparkles size={28} className="text-[#0D5CAB]" />
-          </span>
-          <span className="mt-3 text-base font-semibold text-slate-800">Packages</span>
-        </button>
-
-        <button type="button" onClick={() => setView('vendors')} className="group flex flex-col items-center text-center">
-          <span className="inline-flex h-20 w-20 items-center justify-center rounded-full bg-white shadow-[0_10px_24px_rgba(2,32,71,0.1)] transition group-hover:shadow-[0_14px_30px_rgba(2,32,71,0.13)]">
-            <Store size={28} className="text-[#0D5CAB]" />
-          </span>
-          <span className="mt-3 text-base font-semibold text-slate-800">Shops / Vendors</span>
-        </button>
-      </section>
-
-      <section className="mt-6 rounded-2xl bg-[#E8F1FB] px-5 py-4">
-        <h2 className="mb-3 text-base font-semibold text-slate-800">Category Explorer</h2>
-
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 md:grid-cols-3">
-          {categories.map((category) => {
-            const Icon = category.icon
-            return (
-              <div key={category.name} className="rounded-2xl bg-[#CFE3FA] p-[0.5px]">
-                <button
-                  type="button"
-                  className="group flex min-h-[96px] w-full flex-col items-center justify-center rounded-2xl bg-white px-3 py-4 text-center shadow-sm transition hover:shadow-md"
-                >
-                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F5F7FA]">
-                    <Icon size={19} className="text-[#0D5CAB]" />
-                  </span>
-                  <span className="mt-2 text-sm font-medium leading-tight text-slate-700">{category.name}</span>
-                </button>
-              </div>
-            )
-          })}
+    <>
+      <section className="relative h-[36vh] min-h-[260px] w-full overflow-hidden sm:h-[40vh]">
+        <AnimatePresence mode="wait">
+          <motion.img
+            key={heroSlides[activeSlide].image}
+            src={heroSlides[activeSlide].image}
+            alt={heroSlides[activeSlide].title}
+            className="absolute inset-0 h-full w-full object-cover"
+            initial={{ opacity: 0.12, scale: 1.03 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0.12, scale: 1.02 }}
+            transition={{ duration: 0.75, ease: 'easeInOut' }}
+          />
+        </AnimatePresence>
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0D5CAB]/45 via-[#0D5CAB]/20 to-[#0D5CAB]/10" />
+        <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2">
+          {heroSlides.map((slide, index) => (
+            <span
+              key={slide.title}
+              className={`h-1.5 w-1.5 rounded-full transition ${index === activeSlide ? 'w-4 bg-white' : 'bg-white/60'}`}
+            />
+          ))}
         </div>
       </section>
-    </main>
+
+      <main className="mx-auto max-w-[480px] px-4 pb-24">
+        <section className="-mt-7 rounded-2xl bg-white p-5 shadow-[0_16px_30px_rgba(13,92,171,0.18)]">
+          <motion.h1
+            className="text-center text-5xl font-bold text-[#0D5CAB]"
+            style={{ fontFamily: '"Playfair Display", Georgia, serif' }}
+            animate={{
+              textShadow: [
+                '0 0 8px rgba(13,92,171,0.18)',
+                '0 0 18px rgba(13,92,171,0.3)',
+                '0 0 8px rgba(13,92,171,0.18)',
+              ],
+              filter: ['blur(0px)', 'blur(0.2px)', 'blur(0px)'],
+            }}
+            transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
+          >
+            EverAfter
+          </motion.h1>
+          <p className="mt-2 text-center text-sm text-[#1F2937]">
+            From <span className="italic font-semibold">YES</span> to EverAfter
+          </p>
+
+          <label className="relative mt-4 flex h-12 items-center rounded-2xl bg-white px-4 shadow-[0_8px_18px_rgba(13,92,171,0.16)]">
+            <Search size={18} className="text-[#0D5CAB]" />
+            <input
+              value={homeSearch}
+              onChange={(event) => setHomeSearch(event.target.value)}
+              onFocus={() => setHomeSearchFocused(true)}
+              onBlur={() => setHomeSearchFocused(false)}
+              className="w-full bg-transparent pl-3 text-sm text-[#1F2937] outline-none"
+              aria-label="Search by shop or package"
+            />
+            {!homeSearch && !homeSearchFocused && (
+              <div className="pointer-events-none absolute left-11 right-4 text-sm text-slate-400">
+                <AnimatePresence mode="wait">
+                  <motion.span
+                    key={searchPlaceholders[searchHintIndex]}
+                    initial={{ opacity: 0, y: 5 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -5 }}
+                    transition={{ duration: 0.26, ease: 'easeOut' }}
+                    className="block"
+                  >
+                    {searchPlaceholders[searchHintIndex]}
+                  </motion.span>
+                </AnimatePresence>
+              </div>
+            )}
+          </label>
+
+          <div className="mt-4 grid grid-cols-4 gap-3">
+            {homeActions.map((item) => {
+              const Icon = item.icon
+              return (
+                <motion.button
+                  key={item.name}
+                  type="button"
+                  onClick={item.onClick}
+                  whileTap={{ scale: 1.04 }}
+                  className="flex min-h-11 flex-col items-center text-center"
+                >
+                  <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-white shadow-[0_8px_16px_rgba(13,92,171,0.16)]">
+                    <Icon size={22} className="text-[#0D5CAB]" />
+                  </span>
+                  <span className="mt-2 text-[11px] font-semibold text-[#1F2937]">{item.name}</span>
+                </motion.button>
+              )
+            })}
+          </div>
+        </section>
+
+        <section className="mt-5 rounded-2xl bg-[#E8F1FB] p-4">
+          <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-[#0D5CAB]">Category Explorer</h2>
+          <div className="grid grid-cols-4 gap-2.5">
+            {homeCategories.map((category) => {
+              const Icon = category.icon
+              return (
+                <motion.button
+                  type="button"
+                  key={category.name}
+                  whileTap={{ scale: 1.04 }}
+                  className="flex min-h-11 flex-col items-center justify-center rounded-xl bg-white px-1 py-3 text-center"
+                >
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#E8F1FB]">
+                    <Icon size={16} className="text-[#0D5CAB]" />
+                  </span>
+                  <span className="mt-1.5 text-[10px] font-medium leading-tight text-[#1F2937]">{category.name}</span>
+                </motion.button>
+              )
+            })}
+          </div>
+        </section>
+      </main>
+    </>
   )
 
   const profilePage = (
