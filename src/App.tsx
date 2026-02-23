@@ -428,8 +428,8 @@ function App() {
   ]
 
   const homePage = (
-    <>
-      <section className="relative h-[36vh] min-h-[260px] w-full overflow-hidden sm:h-[40vh]">
+    <main className="mx-auto max-w-[480px] px-4 pb-24 pt-4">
+      <section className="relative h-[30vh] min-h-[220px] overflow-hidden rounded-2xl border border-[#CFE3FA] bg-white shadow-[0_14px_30px_rgba(13,92,171,0.2)] sm:h-[34vh]">
         <AnimatePresence mode="wait">
           <motion.img
             key={heroSlides[activeSlide].image}
@@ -453,8 +453,7 @@ function App() {
         </div>
       </section>
 
-      <main className="mx-auto max-w-[480px] px-4 pb-24">
-        <section className="-mt-7 rounded-2xl bg-white p-5 shadow-[0_16px_30px_rgba(13,92,171,0.18)]">
+      <section className="mt-4 rounded-2xl bg-white p-5 shadow-[0_16px_30px_rgba(13,92,171,0.18)]">
           <motion.h1
             className="text-center text-5xl font-bold text-[#0D5CAB]"
             style={{ fontFamily: '"Playfair Display", Georgia, serif' }}
@@ -521,9 +520,9 @@ function App() {
               )
             })}
           </div>
-        </section>
+      </section>
 
-        <section className="mt-5 rounded-2xl bg-[#E8F1FB] p-4">
+      <section className="mt-5 rounded-2xl bg-[#E8F1FB] p-4">
           <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-[#0D5CAB]">Category Explorer</h2>
           <div className="grid grid-cols-4 gap-2.5">
             {homeCategories.map((category) => {
@@ -543,9 +542,8 @@ function App() {
               )
             })}
           </div>
-        </section>
-      </main>
-    </>
+      </section>
+    </main>
   )
 
   const profilePage = (
