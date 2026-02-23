@@ -22,7 +22,7 @@ body {
   margin: 0;
   min-width: 320px;
   background:
-    radial-gradient(circle at 10% -10%, rgba(233, 169, 185, 0.34), transparent 38%),
+    radial-gradient(circle at 10% -10%, rgba(13, 92, 171, 0.12), transparent 38%),
     radial-gradient(circle at 100% 0%, rgba(13, 92, 171, 0.1), transparent 33%),
     #f5f7fa;
 }
@@ -38,4 +38,12 @@ body {
 
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
+}
+
+button {
+  transition: transform 120ms ease;
+}
+
+button:active {
+  transform: scale(1.02);
 }
