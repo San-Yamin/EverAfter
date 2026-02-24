@@ -5,6 +5,7 @@ export default {
     extend: {
       fontFamily: {
         title: ['Playfair Display', 'Georgia', 'serif'],
+        poppins: ['Poppins', 'Manrope', 'sans-serif'],
       },
       colors: {
         kbzBlue: '#0D5CAB',

@@ -1,27 +1,34 @@
-import { useEffect, useMemo, useState, type ComponentType, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
   ArrowLeft,
   Bot,
   Calculator,
   Camera,
+  Car,
   Check,
   CheckCircle2,
   FileText,
+  Film,
+  Gem,
   Gift,
   Heart,
   HelpCircle,
+  Home,
   History,
   Info,
   LoaderCircle,
   MapPin,
+  Music,
   Package,
   Paintbrush,
+  Plane,
   Search,
   Settings2,
   Shirt,
   Sparkles,
   Star,
+  Stethoscope,
   Store,
   Utensils,
   User,
@@ -30,7 +37,7 @@ import {
 } from 'lucide-react'
 import { vendors, weddingPackages, type Vendor } from './data/mock'
 
-type View = 'home' | 'packages' | 'vendors' | 'vendorDetail' | 'selection' | 'profile'
+type View = 'home' | 'packages' | 'vendors' | 'vendorDetail' | 'selection' | 'profile' | 'saved'
 
 type HomeActionItem = {
   name: string
@@ -71,7 +78,22 @@ const filterCategories = [
   'Bridal Beauty',
 ]
 
-const vendorTabs = ['All', 'Bridal Beauty', 'Clothing', 'Photography', 'Venues', 'Catering', 'Decor']
+const vendorTabs = [
+  'All',
+  'Bridal Beauty',
+  'Catering',
+  'Clothing',
+  'Decoration',
+  'Entertainment',
+  'Health',
+  'Honeymoon',
+  'Invitations',
+  'Jewelry',
+  'Photography',
+  'Transportation',
+  'Venue',
+]
+
 const profileMenuItems = [
   { key: 'account' as const, title: 'User Account', icon: User },
   { key: 'orders' as const, title: 'Order History', icon: History },
@@ -118,14 +140,30 @@ const searchPlaceholders = ['Search by shop...', 'Search by package...']
 
 const homeCategories: HomeCategoryItem[] = [
   { name: 'Bridal Beauty', icon: Sparkles },
-  { name: 'Clothing', icon: Shirt },
-  { name: 'Photography', icon: Camera },
-  { name: 'Decoration', icon: Paintbrush },
-  { name: 'Venue', icon: MapPin },
   { name: 'Catering', icon: Utensils },
+  { name: 'Clothing', icon: Shirt },
+  { name: 'Decoration', icon: Paintbrush },
   { name: 'Entertainment', icon: WandSparkles },
+  { name: 'Health', icon: Stethoscope },
+  { name: 'Honeymoon', icon: Plane },
   { name: 'Invitations', icon: Gift },
+  { name: 'Jewelry', icon: Gem },
+  { name: 'Photography', icon: Camera },
+  { name: 'Transportation', icon: Car },
+  { name: 'Venue', icon: MapPin },
 ]
+
+const vendorCategoryToPackageCategory: Record<string, string> = {
+  Makeup: 'Makeup',
+  'Groom Styling': 'Makeup',
+  Decor: 'Decoration',
+  Florist: 'Decoration',
+  Photography: 'Photography',
+  Videography: 'Photography',
+  Venue: 'Venue',
+  Catering: 'Catering',
+  'Live Music': 'Entertainment',
+}
 
 const listVariants = {
   hidden: { opacity: 0 },
@@ -145,6 +183,24 @@ const itemVariants = {
 
 const formatMMK = (value: number) => `${moneyMMK.format(value)} MMK`
 
+const cleanFeatureText = (text: string) => text.replace(/^[^a-zA-Z0-9]+/g, '').trim()
+
+const getFeatureIcon = (text: string) => {
+  const normalized = text.toLowerCase()
+
+  if (/(photo|photography|camera)/.test(normalized)) return Camera
+  if (/(video|cinematic|film)/.test(normalized)) return Film
+  if (/(makeup|glam|beauty)/.test(normalized)) return Sparkles
+  if (/(catering|menu|dessert|buffet|dinner)/.test(normalized)) return Utensils
+  if (/(venue|ballroom|hall)/.test(normalized)) return MapPin
+  if (/(band|music|sound)/.test(normalized)) return Music
+  if (/(decor|floral|stage)/.test(normalized)) return Paintbrush
+  if (/(transport|ride|car)/.test(normalized)) return Car
+  if (/invitation/.test(normalized)) return Gift
+
+  return Sparkles
+}
+
 const matchesVendorCategory = (vendor: Vendor, activeCategory: string) => {
   if (activeCategory === 'All') return true
 
@@ -152,24 +208,48 @@ const matchesVendorCategory = (vendor: Vendor, activeCategory: string) => {
     return ['Makeup', 'Groom Styling'].includes(vendor.category)
   }
 
+  if (activeCategory === 'Catering') {
+    return vendor.category === 'Catering'
+  }
+
   if (activeCategory === 'Clothing') {
     return ['Bridal Wear', 'Groom Styling'].includes(vendor.category)
+  }
+
+  if (activeCategory === 'Decoration') {
+    return ['Decor', 'Florist'].includes(vendor.category)
+  }
+
+  if (activeCategory === 'Entertainment') {
+    return vendor.category === 'Live Music'
+  }
+
+  if (activeCategory === 'Health') {
+    return vendor.category === 'Health'
+  }
+
+  if (activeCategory === 'Honeymoon') {
+    return vendor.category === 'Honeymoon'
+  }
+
+  if (activeCategory === 'Invitations') {
+    return vendor.category === 'Invitations'
+  }
+
+  if (activeCategory === 'Jewelry') {
+    return vendor.category === 'Jewelry'
   }
 
   if (activeCategory === 'Photography') {
     return ['Photography', 'Videography'].includes(vendor.category)
   }
 
-  if (activeCategory === 'Venues') {
+  if (activeCategory === 'Transportation') {
+    return vendor.category === 'Transport'
+  }
+
+  if (activeCategory === 'Venue') {
     return vendor.category === 'Venue'
-  }
-
-  if (activeCategory === 'Catering') {
-    return vendor.category === 'Catering'
-  }
-
-  if (activeCategory === 'Decor') {
-    return ['Decor', 'Florist'].includes(vendor.category)
   }
 
   return false
@@ -198,6 +278,8 @@ function App() {
   )
   const [isRecalculating, setIsRecalculating] = useState(false)
   const [hasCalculated, setHasCalculated] = useState(false)
+  const vendorTabRefs = useRef<Record<string, HTMLButtonElement | null>>({})
+  const vendorTabContainerRef = useRef<HTMLDivElement | null>(null)
 
   useEffect(() => {
     const sliderTimer = window.setInterval(() => {
@@ -215,6 +297,13 @@ function App() {
     return () => window.clearInterval(searchTimer)
   }, [])
 
+  useEffect(() => {
+    if (view !== 'vendors') return
+    const tab = vendorTabRefs.current[activeCategory]
+    if (!tab) return
+    tab.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' })
+  }, [activeCategory, view])
+
   const triggerCalculatorRipple = () => {
     const id = Date.now()
     setRipples((current) => [...current, id])
@@ -227,6 +316,12 @@ function App() {
   const openSelectionPage = () => {
     triggerCalculatorRipple()
     setView('selection')
+  }
+
+  const openVendors = (category?: string) => {
+    setVendorSearch('')
+    setActiveCategory(category ?? 'All')
+    setView('vendors')
   }
 
   const openFilterDrawer = () => {
@@ -263,6 +358,21 @@ function App() {
     })
   }, [vendorSearch, activeCategory])
 
+  const vendorPackages = useMemo(() => {
+    if (!selectedVendor) return []
+
+    const directMatch = weddingPackages.filter((pack) => pack.vendorName === selectedVendor.name)
+    if (directMatch.length > 0) return directMatch
+
+    const mappedCategory = vendorCategoryToPackageCategory[selectedVendor.category]
+    if (mappedCategory) {
+      const categoryMatch = weddingPackages.filter((pack) => pack.categories.includes(mappedCategory))
+      if (categoryMatch.length > 0) return categoryMatch
+    }
+
+    return weddingPackages
+  }, [selectedVendor])
+
   const appliedFilterCount = useMemo(() => {
     let count = 0
 
@@ -278,6 +388,13 @@ function App() {
   const grandTotal = useMemo(() => {
     return selectedPackages.reduce((sum, item) => sum + item.priceMMK, 0)
   }, [selectedPackages])
+
+  const activeNav = useMemo(() => {
+    if (view === 'vendors' || view === 'vendorDetail') return 'shops'
+    if (view === 'profile') return 'profile'
+    if (view === 'saved') return 'saved'
+    return 'home'
+  }, [view])
 
   const toggleSelectedPackage = (id: number) => {
     setSelectedPackages((current) =>
@@ -422,9 +539,16 @@ function App() {
 
   const homeActions: HomeActionItem[] = [
     { name: 'Packages', icon: Package, onClick: () => setView('packages') },
-    { name: 'Shops', icon: Store, onClick: () => setView('vendors') },
+    { name: 'Shops', icon: Store, onClick: () => openVendors() },
     { name: 'Profile', icon: User, onClick: () => setView('profile') },
     { name: 'AI ChatBox', icon: Bot, onClick: () => setView('profile') },
+  ]
+
+  const bottomNavItems = [
+    { key: 'home', label: 'Home', icon: Home, onClick: () => setView('home') },
+    { key: 'shops', label: 'Shops', icon: Store, onClick: () => openVendors() },
+    { key: 'saved', label: 'Saved', icon: Heart, onClick: () => setView('saved') },
+    { key: 'profile', label: 'Profile', icon: User, onClick: () => setView('profile') },
   ]
 
   const homePage = (
@@ -453,15 +577,15 @@ function App() {
         </div>
       </section>
 
-      <section className="mt-4 rounded-2xl bg-white p-5 shadow-[0_16px_30px_rgba(13,92,171,0.18)]">
+      <section className="mt-4 rounded-2xl bg-white px-5 pb-6 pt-7 shadow-[0_16px_30px_rgba(13,92,171,0.18)]">
           <motion.h1
-            className="text-center text-5xl font-bold text-[#0D5CAB]"
-            style={{ fontFamily: '"Playfair Display", Georgia, serif' }}
+            className="text-center text-[3.3rem] font-bold text-[#0D5CAB] tracking-[-0.02em]"
+            style={{ fontFamily: '"Playfair Display", Georgia, serif', fontWeight: 700 }}
             animate={{
               textShadow: [
-                '0 0 8px rgba(13,92,171,0.18)',
-                '0 0 18px rgba(13,92,171,0.3)',
-                '0 0 8px rgba(13,92,171,0.18)',
+                '0 0 6px rgba(13,92,171,0.14)',
+                '0 0 14px rgba(13,92,171,0.22)',
+                '0 0 6px rgba(13,92,171,0.14)',
               ],
               filter: ['blur(0px)', 'blur(0.2px)', 'blur(0px)'],
             }}
@@ -469,8 +593,8 @@ function App() {
           >
             EverAfter
           </motion.h1>
-          <p className="mt-2 text-center text-sm text-[#1F2937]">
-            From <span className="italic font-semibold">YES</span> to EverAfter
+          <p className="mt-3 text-center text-xs font-medium tracking-[0.08em] text-[#6B7280]">
+            From <span className="font-semibold text-[#0D5CAB]">YES</span> to EverAfter
           </p>
 
           <label className="relative mt-4 flex h-12 items-center rounded-2xl bg-white px-4 shadow-[0_8px_18px_rgba(13,92,171,0.16)]">
@@ -524,13 +648,14 @@ function App() {
 
       <section className="mt-5 rounded-2xl bg-[#E8F1FB] p-4">
           <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-[#0D5CAB]">Category Explorer</h2>
-          <div className="grid grid-cols-4 gap-2.5">
+          <div className="grid grid-cols-2 gap-2.5">
             {homeCategories.map((category) => {
               const Icon = category.icon
               return (
                 <motion.button
                   type="button"
                   key={category.name}
+                  onClick={() => openVendors(category.name)}
                   whileTap={{ scale: 1.04 }}
                   className="flex min-h-11 flex-col items-center justify-center rounded-xl bg-white px-1 py-3 text-center"
                 >
@@ -601,21 +726,21 @@ function App() {
   const packagePage = (
     <>
       <main className="mx-auto max-w-[480px] pb-24">
-        <header className="rounded-b-[28px] bg-gradient-to-b from-[#D72638] via-[#B21F44] to-[#0D5CAB] px-5 pb-5 pt-4 text-white shadow-[0_14px_34px_rgba(42,30,66,0.35)]">
+        <header className="rounded-b-[32px] bg-white px-5 pb-5 pt-5 shadow-[0_12px_26px_rgba(13,92,171,0.12)]">
           <div className="relative flex items-center justify-center">
             <button
               type="button"
               onClick={() => setView('home')}
-              className="absolute left-0 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/15"
+              className="absolute left-0 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#F5F7FA] text-[#0D5CAB] shadow-sm"
               aria-label="Back"
             >
-              <ArrowLeft size={20} />
+              <ArrowLeft size={20} className="text-[#0D5CAB]" />
             </button>
-            <h1 className="text-lg font-semibold">Full Packages</h1>
+            <h1 className="text-xl font-semibold text-slate-900">Full Packages</h1>
           </div>
 
           <div className="mt-4 flex items-center gap-2">
-            <label className="flex h-12 flex-1 items-center gap-3 rounded-full bg-white px-4 text-slate-600 shadow-sm">
+            <label className="flex h-12 flex-1 items-center gap-3 rounded-full bg-[#F5F7FA] px-4 text-slate-600 shadow-[0_6px_16px_rgba(15,23,42,0.08)]">
               <Search size={18} className="text-[#0D5CAB]" />
               <input
                 value={packageSearch}
@@ -627,7 +752,7 @@ function App() {
             <button
               type="button"
               onClick={openFilterDrawer}
-              className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#0D5CAB] shadow-sm"
+              className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#F5F7FA] text-[#0D5CAB] shadow-[0_6px_16px_rgba(15,23,42,0.08)]"
               aria-label="Open filters"
             >
               <Settings2 size={20} />
@@ -643,45 +768,70 @@ function App() {
           </div>
         )}
 
-        <section className="space-y-4 px-5 pt-4">
+        <section className="grid grid-cols-2 gap-4 px-5 pt-4">
           {filteredPackages.length === 0 && (
-            <article className="rounded-2xl bg-white p-5 text-center text-sm text-slate-600 shadow-sm">
+            <article className="col-span-2 rounded-2xl bg-white p-5 text-center text-sm text-slate-600 shadow-sm">
               No packages found for your current search and filters.
             </article>
           )}
 
           {filteredPackages.map((pack) => (
-            <article key={pack.id} className="overflow-hidden rounded-2xl bg-white shadow-[0_12px_24px_rgba(2,32,71,0.08)]">
-              <img src={pack.image} alt={pack.title} className="h-52 w-full object-cover" loading="lazy" />
+            <article
+              key={pack.id}
+              className="overflow-hidden rounded-3xl border border-[#E8F1FB] bg-white shadow-[0_16px_32px_rgba(13,92,171,0.12)]"
+            >
+              <div className="relative">
+                <img src={pack.image} alt={pack.title} className="h-32 w-full object-cover" loading="lazy" />
+                <button
+                  type="button"
+                  className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#E8F1FB]/90 text-[#0D5CAB] shadow-sm"
+                  aria-label="Favorite package"
+                >
+                  <Heart size={16} />
+                </button>
+                {pack.limitedTime && (
+                  <span className="absolute left-3 top-3 rounded-full bg-[#FFE8EF] px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-[#B21F44]">
+                    Limited
+                  </span>
+                )}
+              </div>
 
-              <div className="p-4">
-                <div className="flex items-start justify-between gap-2">
-                  <h3 className="text-lg font-semibold text-slate-900">{pack.title}</h3>
-                  {pack.limitedTime && (
-                    <span className="rounded-full bg-[#FF0000] px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-white">
-                      Limited Time
-                    </span>
-                  )}
-                </div>
-
-                <div className="mt-1 flex items-center gap-2 text-sm text-slate-600">
+              <div className="p-3">
+                <h3 className="line-clamp-2 text-sm font-semibold leading-snug text-slate-900">{pack.title}</h3>
+                <div className="mt-1 flex flex-wrap items-center gap-1 text-[11px] text-[#6B7A90]">
                   <span>{pack.vendorName}</span>
                   {pack.verified && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-[#E8F1FB] px-2 py-0.5 text-xs font-semibold text-[#0D5CAB]">
-                      <CheckCircle2 size={12} /> Verified
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[#E8F1FB] px-2 py-0.5 text-[10px] font-semibold text-[#0D5CAB]">
+                      <CheckCircle2 size={10} /> Verified
                     </span>
                   )}
                 </div>
 
-                <ul className="mt-3 space-y-1.5 text-sm text-slate-700">
-                  {pack.includes.map((item) => (
-                    <li key={item}>• {item}</li>
-                  ))}
+                <ul className="mt-2 space-y-1.5 text-[11px] font-medium text-[#6B7A90]">
+                  {pack.includes.slice(0, 2).map((item) => {
+                    const Icon = getFeatureIcon(item)
+                    return (
+                      <li key={item} className="flex items-start gap-2">
+                        <Icon size={14} className="mt-0.5 text-[#7A93B8]" />
+                        <span className="line-clamp-2">{cleanFeatureText(item)}</span>
+                      </li>
+                    )
+                  })}
                 </ul>
 
-                <div className="mt-4 flex justify-end">
-                  <p className="text-xl font-bold text-[#0D5CAB]">{formatMMK(pack.priceMMK)}</p>
+                <div className="mt-4 flex items-center justify-between">
+                  <p className="text-lg font-bold text-[#0D5CAB]">
+                    {moneyMMK.format(pack.priceMMK)}
+                    <span className="text-[10px] font-semibold text-[#0D5CAB]/60"> MMK</span>
+                  </p>
                 </div>
+
+                <button
+                  type="button"
+                  className="mt-3 inline-flex h-9 w-full items-center justify-center rounded-full bg-gradient-to-r from-[#0D5CAB] to-[#1A73D9] text-xs font-semibold text-white shadow-[0_10px_20px_rgba(13,92,171,0.28)] transition-transform duration-150 hover:scale-[1.01] active:scale-[0.98]"
+                >
+                  Add to Cart
+                </button>
               </div>
             </article>
           ))}
@@ -800,34 +950,34 @@ function App() {
   )
 
   const vendorsPage = (
-    <main className="mx-auto max-w-[480px] pb-24">
-      <header className="rounded-b-[28px] bg-gradient-to-b from-[#D72638] via-[#B21F44] to-[#0D5CAB] px-4 pb-4 pt-4 text-white shadow-[0_14px_34px_rgba(42,30,66,0.35)]">
+    <main className="mx-auto max-w-[480px] pb-24 font-poppins">
+      <header className="rounded-b-[32px] bg-white px-4 pb-5 pt-5 shadow-[0_12px_26px_rgba(13,92,171,0.12)]">
         <div className="relative flex items-center justify-center">
           <button
             type="button"
             onClick={() => setView('home')}
-            className="absolute left-0 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[#0D5CAB]"
+            className="absolute left-0 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#F5F7FA] text-[#0D5CAB] shadow-sm"
             aria-label="Back"
           >
             <ArrowLeft size={20} />
           </button>
-          <h1 className="text-lg font-semibold">Shops & Vendors</h1>
+          <h1 className="text-xl font-semibold text-slate-900">Shops</h1>
         </div>
 
         <div className="mt-4">
-          <label className="flex h-12 items-center gap-3 rounded-full bg-white px-4 shadow-sm">
+          <label className="flex h-12 items-center gap-3 rounded-full bg-[#F5F7FA] px-4 shadow-[0_6px_16px_rgba(15,23,42,0.08)]">
             <Search size={18} className="text-[#0D5CAB]" />
             <input
               value={vendorSearch}
               onChange={(event) => setVendorSearch(event.target.value)}
-              placeholder="Search by vendor name..."
-              className="w-full bg-transparent text-sm text-slate-700 outline-none placeholder:text-slate-400"
+              placeholder="Search shops..."
+              className="w-full bg-transparent text-sm font-normal text-slate-700 outline-none placeholder:text-slate-400"
             />
           </label>
         </div>
 
-        <div className="scrollbar-hide mt-4 overflow-x-auto">
-          <div className="inline-flex min-w-max rounded-full bg-[#0a3c72] p-1.5">
+        <div ref={vendorTabContainerRef} className="scrollbar-hide mt-4 overflow-x-auto pb-1">
+          <div className="inline-flex min-w-max gap-2">
             {vendorTabs.map((tab) => {
               const active = tab === activeCategory
 
@@ -836,23 +986,28 @@ function App() {
                   key={tab}
                   type="button"
                   onClick={() => setActiveCategory(tab)}
-                  className={`relative whitespace-nowrap px-3 py-2 text-sm font-medium transition ${
-                    active ? 'text-white' : 'text-white/60'
+                  ref={(el) => {
+                    vendorTabRefs.current[tab] = el
+                  }}
+                  className={`whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200 ${
+                    active
+                      ? 'bg-[#E8F1FB] text-[#0D5CAB] shadow-[inset_0_0_0_1px_rgba(13,92,171,0.12)]'
+                      : 'text-slate-500 hover:bg-white hover:text-slate-700'
                   }`}
                 >
                   {tab}
-                  {active && <span className="absolute bottom-1 left-3 right-3 h-0.5 rounded-full bg-white" />}
                 </button>
-              )}
-            )}
+              )
+            })}
           </div>
         </div>
+
       </header>
 
-      <section className="px-4 pt-4">
+      <section className="px-4 pt-5">
         {filteredVendors.length === 0 ? (
-          <article className="rounded-2xl bg-white p-5 text-center text-sm text-slate-600 shadow-sm">
-            No vendors match this category or search.
+          <article className="rounded-xl bg-white p-5 text-center text-sm text-slate-600 shadow-[0_10px_24px_rgba(15,23,42,0.08)]">
+            No shops match this category or search.
           </article>
         ) : (
           <AnimatePresence mode="wait">
@@ -862,36 +1017,38 @@ function App() {
               initial="hidden"
               animate="show"
               exit="hidden"
-              className="space-y-3"
+              className="space-y-4"
             >
               {filteredVendors.map((vendor) => (
                 <motion.article
                   key={vendor.id}
                   variants={itemVariants}
-                  className="flex items-center gap-3 rounded-2xl bg-white p-3 shadow-[0_10px_20px_rgba(2,32,71,0.08)]"
+                  className="flex items-center gap-4 rounded-xl bg-white p-4 shadow-[0_12px_24px_rgba(15,23,42,0.08)]"
                 >
-                  <img src={vendor.image} alt={vendor.name} className="h-16 w-16 rounded-2xl object-cover" loading="lazy" />
+                  <img src={vendor.image} alt={vendor.name} className="h-16 w-16 rounded-xl object-cover" loading="lazy" />
 
                   <div className="min-w-0 flex-1">
                     <h3 className="truncate text-base font-semibold text-slate-900">{vendor.name}</h3>
-                    <p className="text-sm text-slate-600">{vendor.category}</p>
-                    <div className="mt-1 flex flex-wrap items-center gap-2">
+                    <p className="text-xs text-slate-500">{vendor.category}</p>
+                    <div className="mt-2 flex flex-wrap items-center gap-2">
                       <span className="inline-flex items-center gap-1 rounded-full bg-[#E8F1FB] px-2 py-0.5 text-[11px] font-semibold text-[#0D5CAB]">
                         KBZPay Verified
                       </span>
-                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-700">
+                      <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-600">
                         <Star size={12} className="fill-[#F4C430] text-[#F4C430]" /> {vendor.rating}/5
                       </span>
                     </div>
-                    <p className="mt-1 text-xs font-medium text-slate-600">Starting From {moneyMMK.format(vendor.startingPrice)}</p>
+                    <p className="mt-2 text-xs font-medium text-slate-500">
+                      Starting from {moneyMMK.format(vendor.startingPrice)}
+                    </p>
                   </div>
 
                   <button
                     type="button"
                     onClick={() => openVendorDetail(vendor)}
-                    className="shrink-0 rounded-full bg-[#0D5CAB] px-3 py-2 text-xs font-semibold text-white"
+                    className="shrink-0 rounded-full bg-[#0D5CAB] px-4 py-2 text-xs font-medium text-white shadow-[0_8px_18px_rgba(13,92,171,0.25)] transition-colors hover:bg-[#0B4E92]"
                   >
-                    Visit Shop
+                    View Shop
                   </button>
                 </motion.article>
               ))}
@@ -903,36 +1060,144 @@ function App() {
   )
 
   const vendorDetailPage = (
-    <main className="mx-auto max-w-[480px] pb-24">
-      <header className="rounded-b-[28px] bg-gradient-to-b from-[#D72638] via-[#B21F44] to-[#0D5CAB] px-4 pb-4 pt-4 text-white shadow-[0_14px_34px_rgba(42,30,66,0.35)]">
+    <main className="mx-auto max-w-[480px] pb-44 font-poppins">
+      <header className="rounded-b-[32px] bg-white px-4 pb-4 pt-5 shadow-[0_12px_26px_rgba(13,92,171,0.12)]">
         <div className="relative flex items-center justify-center">
           <button
             type="button"
             onClick={() => setView('vendors')}
-            className="absolute left-0 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[#0D5CAB]"
+            className="absolute left-0 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#F5F7FA] text-[#0D5CAB] shadow-sm"
             aria-label="Back"
           >
             <ArrowLeft size={20} />
           </button>
-          <h1 className="text-lg font-semibold">Vendor Detail</h1>
+          <h1 className="text-xl font-semibold text-slate-900">Shop Detail</h1>
         </div>
       </header>
 
       {selectedVendor && (
         <section className="space-y-4 px-4 pt-4">
-          <article className="overflow-hidden rounded-2xl bg-white shadow-[0_12px_24px_rgba(2,32,71,0.08)]">
-            <img src={selectedVendor.image} alt={selectedVendor.name} className="h-60 w-full object-cover" />
-            <div className="p-4">
-              <h2 className="text-xl font-semibold text-slate-900">{selectedVendor.name}</h2>
-              <p className="text-sm text-slate-600">{selectedVendor.category}</p>
+          <article className="overflow-hidden rounded-3xl border border-[#E8F1FB] bg-white shadow-[0_10px_22px_rgba(13,92,171,0.12)]">
+            <div className="relative h-52">
+              <img src={selectedVendor.image} alt={selectedVendor.name} className="h-full w-full object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-900/55 via-slate-900/10 to-transparent" />
+            </div>
+            <div className="p-5">
+              <div className="flex flex-wrap items-center gap-2">
+                <h2 className="text-2xl font-semibold text-slate-900">{selectedVendor.name}</h2>
+                <span className="inline-flex items-center rounded-full bg-[#E8F1FB] px-3 py-1 text-xs font-semibold text-[#0D5CAB]">
+                  {selectedVendor.category}
+                </span>
+              </div>
               <p className="mt-3 text-sm text-slate-700">{selectedVendor.description}</p>
-              <p className="mt-4 text-sm font-medium text-slate-700">
-                Starting From <span className="font-semibold text-[#0D5CAB]">{moneyMMK.format(selectedVendor.startingPrice)}</span>
-              </p>
+              <div className="mt-5">
+                <p className="text-xs font-medium text-slate-500">Starting from</p>
+                <p className="text-xl font-semibold text-[#0D5CAB]">
+                  {moneyMMK.format(selectedVendor.startingPrice)} <span className="text-xs font-semibold text-[#0D5CAB]/70">MMK</span>
+                </p>
+              </div>
             </div>
           </article>
+
+          <div className="rounded-2xl bg-[#F5F7FA] p-3">
+            <div className="mb-3 flex items-center justify-between">
+              <h2 className="text-sm font-semibold uppercase tracking-wide text-[#0D5CAB]">Services &amp; Offers</h2>
+              <span className="text-xs text-slate-500">Curated essentials.</span>
+            </div>
+
+            <div className="grid grid-cols-2 gap-4">
+              {vendorPackages.map((pack) => (
+                <article
+                  key={pack.id}
+                  className="overflow-hidden rounded-3xl border border-[#E8F1FB] bg-white shadow-[0_16px_32px_rgba(13,92,171,0.12)]"
+                >
+                  <div className="relative">
+                    <img src={pack.image} alt={pack.title} className="h-32 w-full object-cover" loading="lazy" />
+                    <button
+                      type="button"
+                      className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#E8F1FB]/90 text-[#0D5CAB] shadow-sm"
+                      aria-label="Favorite package"
+                    >
+                      <Heart size={16} />
+                    </button>
+                    {pack.limitedTime && (
+                      <span className="absolute left-3 top-3 rounded-full bg-[#FFE8EF] px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-[#B21F44]">
+                        Limited
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="p-3">
+                    <h3 className="line-clamp-2 text-sm font-semibold leading-snug text-slate-900">{pack.title}</h3>
+                    <div className="mt-1 flex flex-wrap items-center gap-1 text-[11px] text-[#6B7A90]">
+                      <span>{pack.vendorName}</span>
+                      {pack.verified && (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[#E8F1FB] px-2 py-0.5 text-[10px] font-semibold text-[#0D5CAB]">
+                          <CheckCircle2 size={10} /> Verified
+                        </span>
+                      )}
+                    </div>
+
+                    <ul className="mt-2 space-y-1.5 text-[11px] font-medium text-[#6B7A90]">
+                      {pack.includes.slice(0, 2).map((item) => {
+                        const Icon = getFeatureIcon(item)
+                        return (
+                          <li key={item} className="flex items-start gap-2">
+                            <Icon size={14} className="mt-0.5 text-[#7A93B8]" />
+                            <span className="line-clamp-2">{cleanFeatureText(item)}</span>
+                          </li>
+                        )
+                      })}
+                    </ul>
+
+                    <div className="mt-4 flex items-center justify-between">
+                      <p className="text-lg font-bold text-[#0D5CAB]">
+                        {moneyMMK.format(pack.priceMMK)}
+                        <span className="text-[10px] font-semibold text-[#0D5CAB]/60"> MMK</span>
+                      </p>
+                    </div>
+
+                    <button
+                      type="button"
+                      className="mt-3 inline-flex h-9 w-full items-center justify-center rounded-full bg-gradient-to-r from-[#0D5CAB] to-[#1A73D9] text-xs font-semibold text-white shadow-[0_10px_20px_rgba(13,92,171,0.28)] transition-transform duration-150 hover:scale-[1.01] active:scale-[0.98]"
+                    >
+                      Add to Cart
+                    </button>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
         </section>
       )}
+    </main>
+  )
+
+  const savedPage = (
+    <main className="mx-auto max-w-[480px] pb-24 font-poppins">
+      <header className="rounded-b-[32px] bg-white px-4 pb-4 pt-5 shadow-[0_12px_26px_rgba(13,92,171,0.12)]">
+        <div className="relative flex items-center justify-center">
+          <button
+            type="button"
+            onClick={() => setView('home')}
+            className="absolute left-0 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#F5F7FA] text-[#0D5CAB] shadow-sm"
+            aria-label="Back"
+          >
+            <ArrowLeft size={20} />
+          </button>
+          <h1 className="text-xl font-semibold text-slate-900">Saved</h1>
+        </div>
+      </header>
+
+      <section className="px-4 pt-6">
+        <div className="rounded-2xl bg-white p-6 text-center shadow-[0_12px_24px_rgba(15,23,42,0.08)]">
+          <div className="mx-auto mb-3 inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#E8F1FB] text-[#0D5CAB]">
+            <Heart size={26} />
+          </div>
+          <p className="text-sm font-medium text-slate-700">No saved items yet.</p>
+          <p className="mt-1 text-xs text-slate-500">Tap the heart on packages to save them here.</p>
+        </div>
+      </section>
     </main>
   )
 
@@ -1048,6 +1313,7 @@ function App() {
       {view === 'vendorDetail' && vendorDetailPage}
       {view === 'selection' && selectionPage}
       {view === 'profile' && profilePage}
+      {view === 'saved' && savedPage}
 
       <AnimatePresence>
         {activeProfileModal && (
@@ -1083,7 +1349,84 @@ function App() {
         )}
       </AnimatePresence>
 
-      {view !== 'selection' && (
+      {view === 'vendorDetail' && (
+        <>
+          <nav className="fixed bottom-4 left-1/2 z-40 w-full max-w-[480px] -translate-x-1/2 px-4 font-poppins">
+            <div className="rounded-3xl border border-white/70 bg-white/85 px-5 pb-4 pt-7 shadow-[0_18px_40px_rgba(13,92,171,0.12)] backdrop-blur-lg">
+              <div className="grid grid-cols-5 items-end gap-2">
+                {bottomNavItems.slice(0, 2).map((item) => {
+                  const Icon = item.icon
+                  const isActive = activeNav === item.key
+
+                  return (
+                    <button
+                      key={item.key}
+                      type="button"
+                      onClick={item.onClick}
+                      className={`flex flex-col items-center justify-center gap-1 rounded-2xl px-3 py-2.5 text-[11px] font-medium leading-tight transition-all duration-150 active:scale-[0.96] ${
+                        isActive
+                          ? 'bg-[#E8F1FB] text-[#0D5CAB] font-semibold shadow-[inset_0_0_0_1px_rgba(13,92,171,0.08)]'
+                          : 'text-[#7A93B8]'
+                      }`}
+                    >
+                      <Icon size={18} className={isActive ? 'text-[#0D5CAB]' : 'text-[#7A93B8]'} />
+                      {item.label}
+                    </button>
+                  )
+                })}
+
+              <div className="flex justify-center">
+                <motion.button
+                  type="button"
+                  onClick={openSelectionPage}
+                  animate={{ y: [0, -6, 0] }}
+                  transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
+                  className="inline-flex h-16 w-16 -translate-y-1/2 items-center justify-center overflow-hidden rounded-full bg-gradient-to-r from-[#0D5CAB] to-[#1A73D9] text-white shadow-[0_18px_36px_rgba(13,92,171,0.4)] ring-4 ring-white/80 transition-transform active:scale-[0.96]"
+                  aria-label="Open budget calculator"
+                >
+                  <Calculator size={26} />
+                  <AnimatePresence>
+                    {ripples.map((rippleId) => (
+                      <motion.span
+                        key={rippleId}
+                        initial={{ scale: 0.2, opacity: 0.45 }}
+                        animate={{ scale: 2.2, opacity: 0 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.5, ease: 'easeOut' }}
+                        className="pointer-events-none absolute inset-0 rounded-full border border-white/70"
+                      />
+                    ))}
+                  </AnimatePresence>
+                </motion.button>
+              </div>
+
+                {bottomNavItems.slice(2).map((item) => {
+                  const Icon = item.icon
+                  const isActive = activeNav === item.key
+
+                  return (
+                    <button
+                      key={item.key}
+                      type="button"
+                      onClick={item.onClick}
+                      className={`flex flex-col items-center justify-center gap-1 rounded-2xl px-3 py-2.5 text-[11px] font-medium leading-tight transition-all duration-150 active:scale-[0.96] ${
+                        isActive
+                          ? 'bg-[#E8F1FB] text-[#0D5CAB] font-semibold shadow-[inset_0_0_0_1px_rgba(13,92,171,0.08)]'
+                          : 'text-[#7A93B8]'
+                      }`}
+                    >
+                      <Icon size={18} className={isActive ? 'text-[#0D5CAB]' : 'text-[#7A93B8]'} />
+                      {item.label}
+                    </button>
+                  )
+                })}
+              </div>
+            </div>
+          </nav>
+        </>
+      )}
+
+      {(view === 'home' || view === 'vendors') && (
         <motion.button
           type="button"
           onClick={openSelectionPage}
