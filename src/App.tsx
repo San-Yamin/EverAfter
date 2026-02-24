@@ -8,6 +8,8 @@ import {
   Car,
   Check,
   CheckCircle2,
+  ChevronDown,
+  Clock,
   FileText,
   Film,
   Gem,
@@ -37,7 +39,7 @@ import {
 } from 'lucide-react'
 import { vendors, weddingPackages, type Vendor } from './data/mock'
 
-type View = 'home' | 'packages' | 'vendors' | 'vendorDetail' | 'selection' | 'profile' | 'saved'
+type View = 'home' | 'packages' | 'packageDetail' | 'vendors' | 'vendorDetail' | 'selection' | 'profile' | 'saved'
 
 type HomeActionItem = {
   name: string
@@ -137,6 +139,22 @@ const heroSlides = [
 ]
 
 const searchPlaceholders = ['Search by shop...', 'Search by package...']
+
+const fallbackHeroImage =
+  'data:image/svg+xml;utf8,' +
+  encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#E8F1FB"/>
+          <stop offset="1" stop-color="#CFE3FA"/>
+        </linearGradient>
+      </defs>
+      <rect width="1400" height="900" fill="url(#g)"/>
+      <circle cx="260" cy="210" r="160" fill="rgba(13,92,171,0.08)"/>
+      <circle cx="1120" cy="260" r="180" fill="rgba(13,92,171,0.1)"/>
+    </svg>`,
+  )
 
 const homeCategories: HomeCategoryItem[] = [
   { name: 'Bridal Beauty', icon: Sparkles },
@@ -272,6 +290,20 @@ function App() {
   const [vendorSearch, setVendorSearch] = useState('')
   const [activeCategory, setActiveCategory] = useState('All')
   const [activeProfileModal, setActiveProfileModal] = useState<ProfileModalKey | null>(null)
+  const [selectedPackageDetail, setSelectedPackageDetail] = useState<(typeof weddingPackages)[number] | null>(null)
+  const [openAccordions, setOpenAccordions] = useState<Record<string, boolean>>({
+    about: true,
+    deliverables: false,
+    timeline: false,
+    cancellation: false,
+  })
+  const [selectedServiceOptions, setSelectedServiceOptions] = useState<Record<string, boolean>>({})
+  const [selectedTier, setSelectedTier] = useState<'Basic' | 'Standard' | 'Premium'>('Standard')
+  const [selectedSize, setSelectedSize] = useState('M')
+  const [selectedMaterial, setSelectedMaterial] = useState('Gold')
+  const [selectedEngraving, setSelectedEngraving] = useState(false)
+  const [selectedRental, setSelectedRental] = useState<'Rent' | 'Buy'>('Rent')
+  const [selectedTravelMonth, setSelectedTravelMonth] = useState('November 2026')
 
   const [selectedPackages, setSelectedPackages] = useState<SelectedPackage[]>(
     weddingPackages.slice(0, 5).map((item) => ({ ...item, selected: true })),
@@ -327,6 +359,24 @@ function App() {
   const openFilterDrawer = () => {
     setDraftFilters(appliedFilters)
     setIsFilterOpen(true)
+  }
+
+  const openPackageDetail = (pack: (typeof weddingPackages)[number]) => {
+    setSelectedPackageDetail(pack)
+    setOpenAccordions({
+      about: true,
+      deliverables: false,
+      timeline: false,
+      cancellation: false,
+    })
+    setSelectedServiceOptions({})
+    setSelectedTier('Standard')
+    setSelectedSize('M')
+    setSelectedMaterial('Gold')
+    setSelectedEngraving(false)
+    setSelectedRental('Rent')
+    setSelectedTravelMonth('November 2026')
+    setView('packageDetail')
   }
 
   const filteredPackages = useMemo(() => {
@@ -390,7 +440,7 @@ function App() {
   }, [selectedPackages])
 
   const activeNav = useMemo(() => {
-    if (view === 'vendors' || view === 'vendorDetail') return 'shops'
+    if (view === 'vendors' || view === 'vendorDetail' || view === 'packageDetail') return 'shops'
     if (view === 'profile') return 'profile'
     if (view === 'saved') return 'saved'
     return 'home'
@@ -560,6 +610,9 @@ function App() {
             src={heroSlides[activeSlide].image}
             alt={heroSlides[activeSlide].title}
             className="absolute inset-0 h-full w-full object-cover"
+            onError={(event) => {
+              event.currentTarget.src = fallbackHeroImage
+            }}
             initial={{ opacity: 0.12, scale: 1.03 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0.12, scale: 1.02 }}
@@ -778,12 +831,14 @@ function App() {
           {filteredPackages.map((pack) => (
             <article
               key={pack.id}
-              className="overflow-hidden rounded-3xl border border-[#E8F1FB] bg-white shadow-[0_16px_32px_rgba(13,92,171,0.12)]"
+              onClick={() => openPackageDetail(pack)}
+              className="cursor-pointer overflow-hidden rounded-3xl border border-[#E8F1FB] bg-white shadow-[0_16px_32px_rgba(13,92,171,0.12)] transition-transform duration-150 hover:-translate-y-0.5"
             >
               <div className="relative">
                 <img src={pack.image} alt={pack.title} className="h-32 w-full object-cover" loading="lazy" />
                 <button
                   type="button"
+                  onClick={(event) => event.stopPropagation()}
                   className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#E8F1FB]/90 text-[#0D5CAB] shadow-sm"
                   aria-label="Favorite package"
                 >
@@ -828,6 +883,7 @@ function App() {
 
                 <button
                   type="button"
+                  onClick={(event) => event.stopPropagation()}
                   className="mt-3 inline-flex h-9 w-full items-center justify-center rounded-full bg-gradient-to-r from-[#0D5CAB] to-[#1A73D9] text-xs font-semibold text-white shadow-[0_10px_20px_rgba(13,92,171,0.28)] transition-transform duration-150 hover:scale-[1.01] active:scale-[0.98]"
                 >
                   Add to Cart
@@ -1032,7 +1088,7 @@ function App() {
                     <p className="text-xs text-slate-500">{vendor.category}</p>
                     <div className="mt-2 flex flex-wrap items-center gap-2">
                       <span className="inline-flex items-center gap-1 rounded-full bg-[#E8F1FB] px-2 py-0.5 text-[11px] font-semibold text-[#0D5CAB]">
-                        KBZPay Verified
+                        Verified
                       </span>
                       <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-600">
                         <Star size={12} className="fill-[#F4C430] text-[#F4C430]" /> {vendor.rating}/5
@@ -1109,12 +1165,14 @@ function App() {
               {vendorPackages.map((pack) => (
                 <article
                   key={pack.id}
-                  className="overflow-hidden rounded-3xl border border-[#E8F1FB] bg-white shadow-[0_16px_32px_rgba(13,92,171,0.12)]"
+                  onClick={() => openPackageDetail(pack)}
+                  className="cursor-pointer overflow-hidden rounded-3xl border border-[#E8F1FB] bg-white shadow-[0_16px_32px_rgba(13,92,171,0.12)] transition-transform duration-150 hover:-translate-y-0.5"
                 >
                   <div className="relative">
                     <img src={pack.image} alt={pack.title} className="h-32 w-full object-cover" loading="lazy" />
                     <button
                       type="button"
+                      onClick={(event) => event.stopPropagation()}
                       className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#E8F1FB]/90 text-[#0D5CAB] shadow-sm"
                       aria-label="Favorite package"
                     >
@@ -1159,6 +1217,7 @@ function App() {
 
                     <button
                       type="button"
+                      onClick={(event) => event.stopPropagation()}
                       className="mt-3 inline-flex h-9 w-full items-center justify-center rounded-full bg-gradient-to-r from-[#0D5CAB] to-[#1A73D9] text-xs font-semibold text-white shadow-[0_10px_20px_rgba(13,92,171,0.28)] transition-transform duration-150 hover:scale-[1.01] active:scale-[0.98]"
                     >
                       Add to Cart
@@ -1200,6 +1259,366 @@ function App() {
       </section>
     </main>
   )
+
+  const packageDetailPage = selectedPackageDetail && (() => {
+    const category = selectedPackageDetail.categories[0] ?? 'Package'
+    const isServiceDetail = ['Makeup', 'Decoration', 'Venue', 'Bridal Beauty'].includes(category)
+    const isClothing = category === 'Clothing'
+    const isJewelry = category === 'Jewelry'
+    const isHoneymoon = category === 'Honeymoon'
+    const detailTitle = isServiceDetail ? 'Service Detail' : 'Package Detail'
+    const ctaLabel = isHoneymoon ? 'Book Package' : isServiceDetail ? 'Book Now' : 'Add to Cart'
+
+    const heroImages = [
+      selectedPackageDetail.image,
+      heroSlides[1].image,
+      heroSlides[2].image,
+    ]
+
+    const serviceIncludes = [
+      ...selectedPackageDetail.includes,
+      'Dedicated coordinator',
+      'On-day support',
+      'Premium styling guidance',
+    ].slice(0, 6)
+
+    const serviceOptions = [
+      { label: 'Extra hour (+300k)', key: 'extraHour' },
+      { label: 'Premium floral theme (+500k)', key: 'floralTheme' },
+      { label: 'VIP seating (+200k)', key: 'vipSeating' },
+    ]
+
+    return (
+      <main className="mx-auto max-w-[480px] pb-40 font-poppins">
+        <header className="sticky top-0 z-40 bg-[#F5F7FA]/80 px-4 pt-3 backdrop-blur-md">
+          <div className="flex items-center justify-between rounded-full bg-white/90 px-3 py-2 shadow-[0_10px_24px_rgba(13,92,171,0.12)]">
+            <button
+              type="button"
+              onClick={() => setView('packages')}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#F5F7FA] text-[#0D5CAB]"
+              aria-label="Back"
+            >
+              <ArrowLeft size={18} />
+            </button>
+            <span className="text-sm font-semibold text-slate-700">{detailTitle}</span>
+            <button
+              type="button"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#F5F7FA] text-[#0D5CAB]"
+              aria-label="Save package"
+            >
+              <Heart size={18} />
+            </button>
+          </div>
+        </header>
+
+        <section className="px-4 pt-4">
+          <article className="overflow-hidden rounded-3xl bg-white shadow-[0_18px_36px_rgba(13,92,171,0.12)]">
+            <div className="relative">
+              <img
+                src={heroImages[0]}
+                alt={selectedPackageDetail.title}
+                className="h-64 w-full object-cover"
+                onError={(event) => {
+                  event.currentTarget.src = fallbackHeroImage
+                }}
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-900/45 via-slate-900/10 to-transparent" />
+              <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2">
+                {heroImages.map((_, index) => (
+                  <span
+                    key={index}
+                    className={`h-1.5 w-1.5 rounded-full ${index === 0 ? 'w-5 bg-white' : 'bg-white/60'}`}
+                  />
+                ))}
+              </div>
+              {selectedPackageDetail.verified && (
+                <div className="absolute left-4 top-4 inline-flex items-center gap-1 rounded-full bg-[#E8F1FB] px-3 py-1 text-xs font-semibold text-[#0D5CAB]">
+                  <CheckCircle2 size={12} /> Verified
+                </div>
+              )}
+              <div className="absolute right-4 top-4 inline-flex items-center gap-2 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-[#0D5CAB]">
+                {category}
+              </div>
+            </div>
+          </article>
+
+          <div className="mt-4 rounded-3xl bg-white p-5 shadow-[0_14px_30px_rgba(13,92,171,0.1)]">
+            <h1 className="text-2xl font-semibold text-slate-900">{selectedPackageDetail.title}</h1>
+            <p className="mt-1 text-sm text-[#6B7A90]">{selectedPackageDetail.vendorName}</p>
+            <div className="mt-3 flex flex-wrap items-center gap-3 text-sm text-slate-600">
+              <span className="inline-flex items-center gap-1 text-[#0D5CAB]">
+                <Star size={14} className="fill-[#F4C430] text-[#F4C430]" /> 4.9 (120 reviews)
+              </span>
+              <span className="text-[#6B7A90]">Starting from</span>
+              <span className="text-lg font-semibold text-[#0D5CAB]">
+                {moneyMMK.format(selectedPackageDetail.priceMMK)} <span className="text-xs font-semibold text-[#0D5CAB]/60">MMK</span>
+              </span>
+            </div>
+
+            {isServiceDetail && (
+              <div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-[#6B7A90]">
+                <span className="inline-flex items-center gap-1">
+                  <MapPin size={14} className="text-[#0D5CAB]" /> Yangon
+                </span>
+                <span className="inline-flex items-center gap-1">
+                  <Clock size={14} className="text-[#0D5CAB]" /> 8 hours
+                </span>
+              </div>
+            )}
+          </div>
+
+          {isServiceDetail && (
+            <>
+              <div className="mt-4 rounded-3xl bg-white p-5 shadow-[0_14px_30px_rgba(13,92,171,0.1)]">
+                <h2 className="text-sm font-semibold uppercase tracking-wide text-[#0D5CAB]">What’s Included</h2>
+                <ul className="mt-3 space-y-2 text-sm text-[#6B7A90]">
+                  {serviceIncludes.map((item) => {
+                    const Icon = getFeatureIcon(item)
+                    return (
+                      <li key={item} className="flex items-start gap-2">
+                        <span className="mt-0.5 inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#E8F1FB] text-[#0D5CAB]">
+                          <Icon size={14} />
+                        </span>
+                        <span className="font-medium text-slate-700">{cleanFeatureText(item)}</span>
+                      </li>
+                    )
+                  })}
+                </ul>
+              </div>
+
+              <div className="mt-4 rounded-3xl bg-white p-5 shadow-[0_14px_30px_rgba(13,92,171,0.1)]">
+                <h2 className="text-sm font-semibold uppercase tracking-wide text-[#0D5CAB]">Customization</h2>
+                <div className="mt-3 space-y-2">
+                  {serviceOptions.map((option) => {
+                    const checked = !!selectedServiceOptions[option.key]
+                    return (
+                      <button
+                        key={option.key}
+                        type="button"
+                        onClick={() =>
+                          setSelectedServiceOptions((current) => ({
+                            ...current,
+                            [option.key]: !current[option.key],
+                          }))
+                        }
+                        className={`flex w-full items-center justify-between rounded-2xl border px-4 py-3 text-sm font-medium transition ${
+                          checked
+                            ? 'border-[#0D5CAB]/40 bg-[#E8F1FB] text-[#0D5CAB]'
+                            : 'border-[#E8F1FB] bg-white text-slate-700'
+                        }`}
+                      >
+                        <span>{option.label}</span>
+                        <span
+                          className={`inline-flex h-6 w-6 items-center justify-center rounded-full border ${
+                            checked ? 'border-[#0D5CAB] bg-[#0D5CAB] text-white' : 'border-[#CBD5E1] bg-white text-transparent'
+                          }`}
+                        >
+                          <Check size={14} />
+                        </span>
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
+            </>
+          )}
+
+          {!isServiceDetail && (
+            <>
+              {isClothing && (
+                <div className="mt-4 rounded-3xl bg-white p-5 shadow-[0_14px_30px_rgba(13,92,171,0.1)]">
+                  <h2 className="text-sm font-semibold uppercase tracking-wide text-[#0D5CAB]">Options</h2>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {['S', 'M', 'L', 'Custom'].map((size) => (
+                      <button
+                        key={size}
+                        type="button"
+                        onClick={() => setSelectedSize(size)}
+                        className={`rounded-full px-4 py-2 text-xs font-semibold ${
+                          selectedSize === size ? 'bg-[#E8F1FB] text-[#0D5CAB]' : 'bg-white text-[#6B7A90]'
+                        }`}
+                      >
+                        {size}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="mt-3 flex gap-2">
+                    {(['Rent', 'Buy'] as const).map((option) => (
+                      <button
+                        key={option}
+                        type="button"
+                        onClick={() => setSelectedRental(option)}
+                        className={`flex-1 rounded-2xl px-4 py-2 text-xs font-semibold ${
+                          selectedRental === option ? 'bg-[#E8F1FB] text-[#0D5CAB]' : 'bg-white text-[#6B7A90]'
+                        }`}
+                      >
+                        {option}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {isJewelry && (
+                <div className="mt-4 rounded-3xl bg-white p-5 shadow-[0_14px_30px_rgba(13,92,171,0.1)]">
+                  <h2 className="text-sm font-semibold uppercase tracking-wide text-[#0D5CAB]">Options</h2>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {['Gold', 'Diamond', 'Silver'].map((material) => (
+                      <button
+                        key={material}
+                        type="button"
+                        onClick={() => setSelectedMaterial(material)}
+                        className={`rounded-full px-4 py-2 text-xs font-semibold ${
+                          selectedMaterial === material ? 'bg-[#E8F1FB] text-[#0D5CAB]' : 'bg-white text-[#6B7A90]'
+                        }`}
+                      >
+                        {material}
+                      </button>
+                    ))}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedEngraving((current) => !current)}
+                    className={`mt-3 flex w-full items-center justify-between rounded-2xl border px-4 py-3 text-sm font-medium ${
+                      selectedEngraving
+                        ? 'border-[#0D5CAB]/40 bg-[#E8F1FB] text-[#0D5CAB]'
+                        : 'border-[#E8F1FB] bg-white text-slate-700'
+                    }`}
+                  >
+                    Engraving
+                    <span
+                      className={`inline-flex h-6 w-6 items-center justify-center rounded-full border ${
+                        selectedEngraving ? 'border-[#0D5CAB] bg-[#0D5CAB] text-white' : 'border-[#CBD5E1] bg-white text-transparent'
+                      }`}
+                    >
+                      <Check size={14} />
+                    </span>
+                  </button>
+                </div>
+              )}
+
+              {isHoneymoon && (
+                <div className="mt-4 rounded-3xl bg-white p-5 shadow-[0_14px_30px_rgba(13,92,171,0.1)]">
+                  <h2 className="text-sm font-semibold uppercase tracking-wide text-[#0D5CAB]">Package Includes</h2>
+                  <ul className="mt-3 space-y-2 text-sm text-[#6B7A90]">
+                    {['4-star hotel', 'Airport transfer', 'Daily breakfast', 'Island tour'].map((item) => (
+                      <li key={item} className="flex items-start gap-2">
+                        <span className="mt-0.5 inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#E8F1FB] text-[#0D5CAB]">
+                          <Check size={14} />
+                        </span>
+                        <span className="font-medium text-slate-700">{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-4 grid gap-3 text-xs text-[#6B7A90]">
+                    <div className="flex justify-between rounded-2xl border border-[#E8F1FB] bg-[#F8FAFF] px-4 py-3">
+                      <span>Duration</span>
+                      <span className="font-semibold text-slate-900">5D4N</span>
+                    </div>
+                    <div className="flex justify-between rounded-2xl border border-[#E8F1FB] bg-[#F8FAFF] px-4 py-3">
+                      <span>Destination</span>
+                      <span className="font-semibold text-slate-900">Bali</span>
+                    </div>
+                    <div className="flex justify-between rounded-2xl border border-[#E8F1FB] bg-[#F8FAFF] px-4 py-3">
+                      <span>Flights</span>
+                      <span className="font-semibold text-slate-900">Not Included</span>
+                    </div>
+                  </div>
+
+                  <div className="mt-4">
+                    <label className="text-xs font-semibold text-[#6B7A90]">Travel Month</label>
+                    <select
+                      value={selectedTravelMonth}
+                      onChange={(event) => setSelectedTravelMonth(event.target.value)}
+                      className="mt-2 w-full rounded-2xl border border-[#E8F1FB] bg-white px-4 py-3 text-sm text-slate-700"
+                    >
+                      {['November 2026', 'December 2026', 'January 2027'].map((month) => (
+                        <option key={month} value={month}>
+                          {month}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+              )}
+            </>
+          )}
+
+          <div className="mt-4 space-y-3">
+            {[
+              {
+                key: 'about',
+                title: 'About Service',
+                body: `A tailored experience by ${selectedPackageDetail.vendorName}, designed for an elegant celebration with thoughtful details.`,
+              },
+              { key: 'deliverables', title: 'Deliverables', body: 'Digital gallery, highlight film, styling coordination, and on-day support.' },
+              { key: 'timeline', title: 'Timeline', body: 'Planning starts 8–10 weeks prior. Final delivery within 14 days after event.' },
+              { key: 'cancellation', title: 'Cancellation', body: 'Flexible rescheduling with 14-day notice. Deposits follow vendor policy.' },
+            ].map((section) => (
+              <button
+                key={section.key}
+                type="button"
+                onClick={() =>
+                  setOpenAccordions((current) => ({
+                    ...current,
+                    [section.key]: !current[section.key],
+                  }))
+                }
+                className="w-full rounded-2xl bg-white px-4 py-4 text-left shadow-[0_12px_24px_rgba(13,92,171,0.08)]"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-sm font-semibold text-slate-900">{section.title}</span>
+                  <ChevronDown
+                    size={16}
+                    className={`text-[#7A93B8] transition-transform ${openAccordions[section.key] ? 'rotate-180' : ''}`}
+                  />
+                </div>
+                {openAccordions[section.key] && <p className="mt-2 text-sm text-[#6B7A90]">{section.body}</p>}
+              </button>
+            ))}
+          </div>
+
+          <div className="mt-5 rounded-3xl bg-white p-5 shadow-[0_14px_30px_rgba(13,92,171,0.1)]">
+            <h2 className="text-sm font-semibold uppercase tracking-wide text-[#0D5CAB]">Reviews</h2>
+            <div className="mt-3 space-y-3 text-sm text-slate-700">
+              {[
+                { name: 'Su Su', note: 'Romantic styling and seamless coordination. Everything felt effortless.' },
+                { name: 'May & Ko', note: 'Premium service and beautiful delivery. Highly recommended.' },
+              ].map((review) => (
+                <div key={review.name} className="rounded-2xl border border-[#E8F1FB] bg-[#F8FAFF] p-3">
+                  <div className="flex items-center justify-between">
+                    <span className="font-semibold text-slate-900">{review.name}</span>
+                    <span className="inline-flex items-center gap-1 text-xs text-[#0D5CAB]">
+                      <Star size={12} className="fill-[#F4C430] text-[#F4C430]" /> 5.0
+                    </span>
+                  </div>
+                  <p className="mt-2 text-sm text-[#6B7A90]">{review.note}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <div className="fixed bottom-0 left-1/2 z-40 w-full max-w-[480px] -translate-x-1/2 border-t border-white/60 bg-white/90 px-4 py-3 backdrop-blur-md">
+          <div className="flex items-center justify-between rounded-2xl bg-white px-4 py-3 shadow-[0_14px_28px_rgba(13,92,171,0.14)]">
+            <div>
+              <p className="text-xs text-[#6B7A90]">Total price</p>
+              <p className="text-lg font-semibold text-[#0D5CAB]">
+                {moneyMMK.format(selectedPackageDetail.priceMMK)}
+                <span className="text-[10px] font-semibold text-[#0D5CAB]/60"> MMK</span>
+              </p>
+            </div>
+            <button
+              type="button"
+              className="inline-flex h-12 items-center justify-center rounded-full bg-gradient-to-r from-[#0D5CAB] to-[#1A73D9] px-6 text-sm font-semibold text-white shadow-[0_12px_24px_rgba(13,92,171,0.28)] transition-transform active:scale-[0.96]"
+            >
+              {ctaLabel}
+            </button>
+          </div>
+        </div>
+      </main>
+    )
+  })()
 
   const selectionPage = (
     <main className="mx-auto max-w-[480px] pb-40">
@@ -1314,6 +1733,7 @@ function App() {
       {view === 'selection' && selectionPage}
       {view === 'profile' && profilePage}
       {view === 'saved' && savedPage}
+      {view === 'packageDetail' && packageDetailPage}
 
       <AnimatePresence>
         {activeProfileModal && (

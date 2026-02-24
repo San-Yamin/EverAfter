@@ -243,3 +243,670 @@ vendors.push(
       'Stage concepts, lighting mood setups, and premium floral styling for modern receptions.',
   }
 )
+
+
+vendors.push(
+  {
+    id: 11,
+    name: 'Luna Luxe Makeup',
+    category: 'Makeup',
+    rating: 4.8,
+    verified: true,
+    startingPrice: 520000,
+    location: 'Yangon',
+    image:
+      'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Soft-glow bridal looks with skin prep, touch-up kit, and on-site styling.',
+  },
+  {
+    id: 12,
+    name: 'Petal Glow Studio',
+    category: 'Makeup',
+    rating: 4.7,
+    verified: true,
+    startingPrice: 460000,
+    location: 'Mandalay',
+    image:
+      'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Airbrushed bridal makeup with soft rose palettes and HD finish.',
+  },
+  {
+    id: 13,
+    name: 'Radiant Veil Artistry',
+    category: 'Makeup',
+    rating: 4.9,
+    verified: true,
+    startingPrice: 640000,
+    location: 'Bago',
+    image:
+      'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Luxury bridal glam with premium brands and a curated skin routine.',
+  },
+  {
+    id: 14,
+    name: 'Ivory Bloom Beauty',
+    category: 'Makeup',
+    rating: 4.6,
+    verified: true,
+    startingPrice: 390000,
+    location: 'Naypyidaw',
+    image:
+      'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Romantic bridal makeup with soft shimmer and long-wear finish.',
+  },
+  {
+    id: 15,
+    name: "Gentlemen's Groom Lab",
+    category: 'Groom Styling',
+    rating: 4.7,
+    verified: true,
+    startingPrice: 220000,
+    location: 'Yangon',
+    image:
+      'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Groom styling, hair design, and skin prep tailored for wedding day.',
+  },
+  {
+    id: 16,
+    name: 'Noble Groom Studio',
+    category: 'Groom Styling',
+    rating: 4.8,
+    verified: true,
+    startingPrice: 260000,
+    location: 'Mandalay',
+    image:
+      'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Classic grooming and suit styling with touch-ups throughout the day.',
+  },
+  {
+    id: 17,
+    name: 'Classic Groom Atelier',
+    category: 'Groom Styling',
+    rating: 4.6,
+    verified: true,
+    startingPrice: 210000,
+    location: 'Yangon',
+    image:
+      'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Elegant grooming and styling for the modern groom.',
+  },
+  {
+    id: 18,
+    name: 'Silk Rose Bridal',
+    category: 'Bridal Wear',
+    rating: 4.9,
+    verified: true,
+    startingPrice: 1750000,
+    location: 'Yangon',
+    image:
+      'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Modern bridal gowns with handcrafted detailing and fitting sessions.',
+  },
+  {
+    id: 19,
+    name: 'Atelier Amour',
+    category: 'Bridal Wear',
+    rating: 4.8,
+    verified: true,
+    startingPrice: 1920000,
+    location: 'Mandalay',
+    image:
+      'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Signature bridal silhouettes with soft fabrics and custom tailoring.',
+  },
+  {
+    id: 20,
+    name: 'Belle Etoile Gowns',
+    category: 'Bridal Wear',
+    rating: 4.7,
+    verified: true,
+    startingPrice: 1550000,
+    location: 'Naypyidaw',
+    image:
+      'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Elegant gowns with romantic textures and premium finishing.',
+  },
+  {
+    id: 21,
+    name: 'Heirloom Bridal Co.',
+    category: 'Bridal Wear',
+    rating: 4.6,
+    verified: true,
+    startingPrice: 1380000,
+    location: 'Yangon',
+    image:
+      'https://images.unsplash.com/photo-1500917293891-ef795e70e1f6?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Timeless bridal wear with vintage-inspired elegance.',
+  },
+  {
+    id: 22,
+    name: 'Moonlit Couture',
+    category: 'Bridal Wear',
+    rating: 4.8,
+    verified: true,
+    startingPrice: 2100000,
+    location: 'Bago',
+    image:
+      'https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Luxury couture gowns with bespoke styling and fittings.',
+  },
+  {
+    id: 23,
+    name: 'Aurelia Jewel House',
+    category: 'Jewelry',
+    rating: 4.9,
+    verified: true,
+    startingPrice: 950000,
+    location: 'Yangon',
+    image:
+      'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Fine bridal jewelry with handcrafted gold and diamond pieces.',
+  },
+  {
+    id: 24,
+    name: 'Lumiere Diamonds',
+    category: 'Jewelry',
+    rating: 4.8,
+    verified: true,
+    startingPrice: 1200000,
+    location: 'Mandalay',
+    image:
+      'https://images.unsplash.com/photo-1518544801976-3e159e50e5bb?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Certified diamonds and bespoke bridal sets.',
+  },
+  {
+    id: 25,
+    name: 'Gilded Vow Atelier',
+    category: 'Jewelry',
+    rating: 4.7,
+    verified: true,
+    startingPrice: 840000,
+    location: 'Yangon',
+    image:
+      'https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Elegant wedding bands and bridal accessories.',
+  },
+  {
+    id: 26,
+    name: 'Solstice Fine Jewelry',
+    category: 'Jewelry',
+    rating: 4.6,
+    verified: true,
+    startingPrice: 760000,
+    location: 'Naypyidaw',
+    image:
+      'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Minimal luxury jewelry crafted for wedding moments.',
+  },
+  {
+    id: 27,
+    name: 'EverGlow Gems',
+    category: 'Jewelry',
+    rating: 4.8,
+    verified: true,
+    startingPrice: 980000,
+    location: 'Yangon',
+    image:
+      'https://images.unsplash.com/photo-1450297166380-cabe503887e5?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Bridal gem sets with premium sparkle and engraving options.',
+  },
+  {
+    id: 28,
+    name: 'Opaline Bridal Jewels',
+    category: 'Jewelry',
+    rating: 4.7,
+    verified: true,
+    startingPrice: 690000,
+    location: 'Bago',
+    image:
+      'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Pearl and gemstone bridal collections.',
+  },
+  {
+    id: 29,
+    name: 'Crown & Carat',
+    category: 'Jewelry',
+    rating: 4.9,
+    verified: true,
+    startingPrice: 1100000,
+    location: 'Yangon',
+    image:
+      'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Luxury bridal jewelry with certification and warranty.',
+  },
+  {
+    id: 30,
+    name: 'Azure Isles Travel',
+    category: 'Honeymoon',
+    rating: 4.9,
+    verified: true,
+    startingPrice: 4500000,
+    location: 'Yangon',
+    image:
+      'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Curated island honeymoon escapes with premium stays.',
+  },
+  {
+    id: 31,
+    name: 'Sunset Cove Escapes',
+    category: 'Honeymoon',
+    rating: 4.8,
+    verified: true,
+    startingPrice: 5200000,
+    location: 'Mandalay',
+    image:
+      'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Beachfront honeymoon packages with private tours.',
+  },
+  {
+    id: 32,
+    name: 'Golden Horizon Getaways',
+    category: 'Honeymoon',
+    rating: 4.7,
+    verified: true,
+    startingPrice: 4100000,
+    location: 'Yangon',
+    image:
+      'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Romantic resort stays with curated dining.',
+  },
+  {
+    id: 33,
+    name: 'Palma Vista Journeys',
+    category: 'Honeymoon',
+    rating: 4.6,
+    verified: true,
+    startingPrice: 3900000,
+    location: 'Naypyidaw',
+    image:
+      'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Tailored honeymoon itineraries with luxury transfers.',
+  },
+  {
+    id: 34,
+    name: 'Pearl Lagoon Retreats',
+    category: 'Honeymoon',
+    rating: 4.8,
+    verified: true,
+    startingPrice: 4700000,
+    location: 'Yangon',
+    image:
+      'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Private villas, spa experiences, and island tours.',
+  },
+  {
+    id: 35,
+    name: 'Serene Skies Travel',
+    category: 'Honeymoon',
+    rating: 4.7,
+    verified: true,
+    startingPrice: 4300000,
+    location: 'Bago',
+    image:
+      'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Elegant honeymoon packages with curated experiences.',
+  },
+  {
+    id: 36,
+    name: 'Indigo Coast Experiences',
+    category: 'Honeymoon',
+    rating: 4.9,
+    verified: true,
+    startingPrice: 5600000,
+    location: 'Yangon',
+    image:
+      'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Luxury coastal retreats and private tours.',
+  },
+  {
+    id: 37,
+    name: 'EverAfter Stage Co.',
+    category: 'Decor',
+    rating: 4.8,
+    verified: true,
+    startingPrice: 2100000,
+    location: 'Yangon',
+    image:
+      'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Signature stage design with modern lighting and floral styling.',
+  },
+  {
+    id: 38,
+    name: 'Luxe Scene Decor',
+    category: 'Decor',
+    rating: 4.7,
+    verified: true,
+    startingPrice: 1950000,
+    location: 'Mandalay',
+    image:
+      'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Refined decor concepts with pastel palettes and curated props.',
+  },
+  {
+    id: 39,
+    name: 'Aura Wedding Design',
+    category: 'Decor',
+    rating: 4.6,
+    verified: true,
+    startingPrice: 1700000,
+    location: 'Bago',
+    image:
+      'https://images.unsplash.com/photo-1465495976277-4387d4b0d799?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Elegant styling and stage concepts for intimate celebrations.',
+  },
+  {
+    id: 40,
+    name: 'Petal Reverie',
+    category: 'Florist',
+    rating: 4.9,
+    verified: true,
+    startingPrice: 620000,
+    location: 'Yangon',
+    image:
+      'https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Luxury floral arches, bouquets, and table styling.',
+  },
+  {
+    id: 41,
+    name: 'Bloom & Veil',
+    category: 'Florist',
+    rating: 4.7,
+    verified: true,
+    startingPrice: 540000,
+    location: 'Mandalay',
+    image:
+      'https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Soft romantic florals with seasonal blooms.',
+  },
+  {
+    id: 42,
+    name: 'Garden Grace Florals',
+    category: 'Florist',
+    rating: 4.8,
+    verified: true,
+    startingPrice: 570000,
+    location: 'Yangon',
+    image:
+      'https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Garden-inspired floral styling for wedding ceremonies.',
+  },
+  {
+    id: 43,
+    name: 'Crystal Pavilion',
+    category: 'Venue',
+    rating: 4.9,
+    verified: true,
+    startingPrice: 5200000,
+    location: 'Yangon',
+    image:
+      'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Glass pavilion venue with premium lighting and stage setup.',
+  },
+  {
+    id: 44,
+    name: 'Emerald Garden Hall',
+    category: 'Venue',
+    rating: 4.8,
+    verified: true,
+    startingPrice: 4800000,
+    location: 'Mandalay',
+    image:
+      'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Garden hall with outdoor ceremony space and reception lounge.',
+  },
+  {
+    id: 45,
+    name: 'The Ivory Terrace',
+    category: 'Venue',
+    rating: 4.7,
+    verified: true,
+    startingPrice: 4450000,
+    location: 'Yangon',
+    image:
+      'https://images.unsplash.com/photo-1465495976277-4387d4b0d799?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Elegant terrace venue with panoramic views and valet service.',
+  },
+  {
+    id: 46,
+    name: 'Starlight Ballroom',
+    category: 'Venue',
+    rating: 4.8,
+    verified: true,
+    startingPrice: 5600000,
+    location: 'Naypyidaw',
+    image:
+      'https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Premium ballroom with custom lighting and stage design.',
+  },
+  {
+    id: 47,
+    name: 'Meridian Lakehouse',
+    category: 'Venue',
+    rating: 4.6,
+    verified: true,
+    startingPrice: 3900000,
+    location: 'Bago',
+    image:
+      'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Lakehouse venue for intimate celebrations with sunset views.',
+  },
+  {
+    id: 48,
+    name: 'Royal Lotus Estate',
+    category: 'Venue',
+    rating: 4.9,
+    verified: true,
+    startingPrice: 6200000,
+    location: 'Yangon',
+    image:
+      'https://images.unsplash.com/photo-1465495976277-4387d4b0d799?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Estate venue with premium coordination and grand entrance.',
+  },
+  {
+    id: 49,
+    name: 'Saffron Feast Catering',
+    category: 'Catering',
+    rating: 4.7,
+    verified: true,
+    startingPrice: 1850000,
+    location: 'Yangon',
+    image:
+      'https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Multi-course wedding menus with live stations and desserts.',
+  },
+  {
+    id: 50,
+    name: 'Pearl Table Co.',
+    category: 'Catering',
+    rating: 4.6,
+    verified: true,
+    startingPrice: 1500000,
+    location: 'Mandalay',
+    image:
+      'https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Elegant catering with seasonal menus and service staff.',
+  },
+  {
+    id: 51,
+    name: 'Moonlight Strings Ensemble',
+    category: 'Live Music',
+    rating: 4.8,
+    verified: true,
+    startingPrice: 820000,
+    location: 'Yangon',
+    image:
+      'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'String ensemble for ceremony and reception ambiance.',
+  },
+  {
+    id: 52,
+    name: 'Velvet Harmony Band',
+    category: 'Live Music',
+    rating: 4.7,
+    verified: true,
+    startingPrice: 890000,
+    location: 'Mandalay',
+    image:
+      'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Live band with curated wedding playlists and MC support.',
+  },
+  {
+    id: 53,
+    name: 'Serenity Spa Wellness',
+    category: 'Health',
+    rating: 4.8,
+    verified: true,
+    startingPrice: 320000,
+    location: 'Yangon',
+    image:
+      'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Pre-wedding wellness rituals and relaxation therapies.',
+  },
+  {
+    id: 54,
+    name: 'Bloom Balance Therapy',
+    category: 'Health',
+    rating: 4.6,
+    verified: true,
+    startingPrice: 280000,
+    location: 'Bago',
+    image:
+      'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Mindful wellness sessions for brides and grooms.',
+  },
+  {
+    id: 55,
+    name: 'Radiant Calm Studio',
+    category: 'Health',
+    rating: 4.7,
+    verified: true,
+    startingPrice: 300000,
+    location: 'Mandalay',
+    image:
+      'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Spa treatments and relaxation care for wedding week.',
+  },
+  {
+    id: 56,
+    name: 'Paper & Lace Atelier',
+    category: 'Invitations',
+    rating: 4.8,
+    verified: true,
+    startingPrice: 220000,
+    location: 'Yangon',
+    image:
+      'https://images.unsplash.com/photo-1487843499992-df13f8b3c66f?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Custom invitations with premium paper and foil accents.',
+  },
+  {
+    id: 57,
+    name: 'Golden Script Studio',
+    category: 'Invitations',
+    rating: 4.7,
+    verified: true,
+    startingPrice: 190000,
+    location: 'Mandalay',
+    image:
+      'https://images.unsplash.com/photo-1487843499992-df13f8b3c66f?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Modern typography-led wedding invitations and RSVP cards.',
+  },
+  {
+    id: 58,
+    name: 'Ivory Press Co.',
+    category: 'Invitations',
+    rating: 4.6,
+    verified: true,
+    startingPrice: 180000,
+    location: 'Yangon',
+    image:
+      'https://images.unsplash.com/photo-1487843499992-df13f8b3c66f?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Classic letterpress invitations with wax seal options.',
+  },
+  {
+    id: 59,
+    name: 'Morning Light Photography',
+    category: 'Photography',
+    rating: 4.8,
+    verified: true,
+    startingPrice: 920,
+    location: 'Yangon',
+    image:
+      'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Bright and airy wedding photography with editorial touch.',
+  },
+  {
+    id: 60,
+    name: 'Ivory Ride Chauffeur',
+    category: 'Transport',
+    rating: 4.7,
+    verified: true,
+    startingPrice: 420,
+    location: 'Yangon',
+    image:
+      'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Luxury chauffeur service with decorated lead car.',
+  },
+  {
+    id: 61,
+    name: 'Regal Drive Services',
+    category: 'Transport',
+    rating: 4.6,
+    verified: true,
+    startingPrice: 390,
+    location: 'Mandalay',
+    image:
+      'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1400&q=80',
+    description:
+      'Wedding convoy coordination with premium vehicle options.',
+  }
+)
