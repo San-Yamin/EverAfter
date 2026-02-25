@@ -35,6 +35,9 @@ export const categories = [
   'Decor',
   'Invitations',
   'Transport',
+  'Health',
+  'Honeymoon',
+  'Jewelry',
 ]
 
 export const weddingPackages: WeddingPackage[] = [
@@ -105,6 +108,138 @@ export const weddingPackages: WeddingPackage[] = [
     priceMMK: 24500000,
     categories: ['Full Combo', 'Luxury', 'Entertainment'],
     includes: ['🎶 Live band + sound system', '🍽 Premium catering station', '📸 Drone and cinematic coverage'],
+  },
+  {
+    id: 107,
+    title: 'Couture Bridal Ensemble',
+    vendorName: 'Silk Rose Bridal',
+    verified: true,
+    image:
+      'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1400&q=80',
+    priceMMK: 3200000,
+    categories: ['Clothing', 'Luxury'],
+    includes: ['Custom gown design + fittings', 'Veil and accessory styling', 'Two alteration appointments'],
+  },
+  {
+    id: 108,
+    title: 'Modern Tailored Bride Set',
+    vendorName: 'Ivory Tailor House',
+    verified: true,
+    image:
+      'https://images.unsplash.com/photo-1594938328870-9623159c8c99?auto=format&fit=crop&w=1400&q=80',
+    priceMMK: 2850000,
+    categories: ['Clothing'],
+    includes: ['Tailored bridal suit or gown', 'Fabric consultation and swatches', 'Three fitting sessions'],
+  },
+  {
+    id: 109,
+    title: 'Aurelia Diamond Heritage Set',
+    vendorName: 'Aurelia Jewel House',
+    verified: true,
+    image:
+      'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1400&q=80',
+    priceMMK: 6800000,
+    categories: ['Jewelry', 'Luxury'],
+    includes: ['Diamond engagement ring', 'Gold wedding bands', 'Certification and warranty'],
+  },
+  {
+    id: 110,
+    title: 'Lumiere Bridal Sparkle',
+    vendorName: 'Lumiere Diamonds',
+    verified: true,
+    image:
+      'https://images.unsplash.com/photo-1518544801976-3e159e50e5bb?auto=format&fit=crop&w=1400&q=80',
+    priceMMK: 5200000,
+    categories: ['Jewelry'],
+    includes: ['Pear-cut diamond set', 'Engraving option', 'Lifetime polish service'],
+  },
+  {
+    id: 111,
+    title: 'Azure Isles Romance Escape',
+    vendorName: 'Azure Isles Travel',
+    verified: true,
+    image:
+      'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80',
+    priceMMK: 6200000,
+    categories: ['Honeymoon'],
+    includes: ['4-star ocean villa stay', 'Airport transfers', 'Daily breakfast and sunset dinner', 'Island tour'],
+  },
+  {
+    id: 112,
+    title: 'Sunset Cove Bliss Journey',
+    vendorName: 'Sunset Cove Escapes',
+    verified: true,
+    image:
+      'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80',
+    priceMMK: 7200000,
+    categories: ['Honeymoon', 'Luxury'],
+    includes: ['Private beachfront suite', 'Couples spa session', 'Guided island experience', 'Airport pickup'],
+  },
+  {
+    id: 113,
+    title: 'Ivory Ride Signature Convoy',
+    vendorName: 'Ivory Ride Chauffeur',
+    verified: true,
+    image:
+      'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1400&q=80',
+    priceMMK: 1200000,
+    categories: ['Transportation'],
+    includes: ['Decorated lead car', 'Chauffeur service (8 hours)', 'Photo-ready fleet coordination'],
+  },
+  {
+    id: 114,
+    title: 'Royal Ride Premium Fleet',
+    vendorName: 'Royal Ride Convoy',
+    verified: true,
+    image:
+      'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1400&q=80',
+    priceMMK: 1450000,
+    categories: ['Transportation'],
+    includes: ['Luxury convoy coordination', 'Red carpet arrival', 'On-day route planning'],
+  },
+  {
+    id: 115,
+    title: 'Serenity Spa Bridal Wellness',
+    vendorName: 'Serenity Spa Wellness',
+    verified: true,
+    image:
+      'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1400&q=80',
+    priceMMK: 880000,
+    categories: ['Health'],
+    includes: ['Pre-wedding spa ritual', 'Couple massage session', 'Relaxation lounge access'],
+  },
+  {
+    id: 116,
+    title: 'Radiant Calm Rituals',
+    vendorName: 'Radiant Calm Studio',
+    verified: true,
+    image:
+      'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1400&q=80',
+    priceMMK: 760000,
+    categories: ['Health'],
+    includes: ['Mindful wellness consultation', 'Hydrating facial treatment', 'Stress relief therapy'],
+  },
+  {
+    id: 117,
+    title: 'Paper & Lace Invitation Suite',
+    vendorName: 'Paper & Lace Atelier',
+    verified: true,
+    image:
+      'https://images.unsplash.com/photo-1487843499992-df13f8b3c66f?auto=format&fit=crop&w=1400&q=80',
+    priceMMK: 520000,
+    categories: ['Invitations'],
+    includes: ['Custom invitation suite', 'RSVP and details cards', 'Foil stamping accents'],
+  },
+  {
+    id: 118,
+    title: 'Golden Script Luxe Stationery',
+    vendorName: 'Golden Script Studio',
+    verified: true,
+    image:
+      'https://images.unsplash.com/photo-1487843499992-df13f8b3c66f?auto=format&fit=crop&w=1400&q=80',
+    priceMMK: 480000,
+    categories: ['Invitations'],
+    includes: ['Modern calligraphy design', 'Envelope addressing', 'Premium paper stock'],
   },
 ]
 

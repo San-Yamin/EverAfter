@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
   ArrowLeft,
+  ArrowRight,
   Bot,
   Calculator,
   Camera,
@@ -9,6 +10,8 @@ import {
   Check,
   CheckCircle2,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   Clock,
   FileText,
   Film,
@@ -37,9 +40,20 @@ import {
   WandSparkles,
   X,
 } from 'lucide-react'
-import { vendors, weddingPackages, type Vendor } from './data/mock'
+import { vendors, weddingPackages, type Vendor, type WeddingPackage } from './data/mock'
 
-type View = 'home' | 'packages' | 'packageDetail' | 'vendors' | 'vendorDetail' | 'selection' | 'profile' | 'saved'
+type View =
+  | 'home'
+  | 'packages'
+  | 'packageDetail'
+  | 'vendors'
+  | 'vendorDetail'
+  | 'selection'
+  | 'profile'
+  | 'saved'
+  | 'ai'
+  | 'orderHistory'
+  | 'orderDetail'
 
 type HomeActionItem = {
   name: string
@@ -58,7 +72,25 @@ type FilterState = {
 }
 
 type SelectedPackage = (typeof weddingPackages)[number] & { selected: boolean }
-type ProfileModalKey = 'account' | 'orders' | 'about' | 'partner' | 'terms' | 'faq'
+type ProfileModalKey = 'account' | 'about' | 'partner' | 'terms' | 'faq'
+type ProfileMenuKey = ProfileModalKey | 'orders'
+
+type OrderStatus = 'Paid' | 'Pending' | 'Failed'
+type OrderItem = {
+  id: string
+  productName: string
+  vendorName: string
+  orderDate: string
+  totalMMK: number
+  status: OrderStatus
+  bookingDate: string
+  options: string[]
+  category: string
+  location?: string
+  duration?: string
+  paymentRef: string
+  paymentDate: string
+}
 
 const MMK_MAX = 50_000_000
 const PRICE_STEP = 500_000
@@ -75,9 +107,12 @@ const filterCategories = [
   'Catering',
   'Makeup',
   'Entertainment',
-  'Transport',
+  'Transportation',
   'Invitations',
-  'Bridal Beauty',
+  'Clothing',
+  'Jewelry',
+  'Honeymoon',
+  'Health',
 ]
 
 const vendorTabs = [
@@ -96,7 +131,7 @@ const vendorTabs = [
   'Venue',
 ]
 
-const profileMenuItems = [
+const profileMenuItems: { key: ProfileMenuKey; title: string; icon: ComponentType<{ size?: number; className?: string }> }[] = [
   { key: 'account' as const, title: 'User Account', icon: User },
   { key: 'orders' as const, title: 'Order History', icon: History },
   { key: 'about' as const, title: 'About Us', icon: Info },
@@ -140,6 +175,58 @@ const heroSlides = [
 
 const searchPlaceholders = ['Search by shop...', 'Search by package...']
 
+const orderHistoryData: OrderItem[] = [
+  {
+    id: 'EVR-2026-00091',
+    productName: 'Royal Gold Combo',
+    vendorName: 'EverAfter Premium Studio',
+    orderDate: '12 Feb 2026',
+    totalMMK: 12_800_000,
+    status: 'Paid',
+    bookingDate: '20 Mar 2026',
+    options: ['Full-day photo + video', 'Catering for 300 guests', 'Stage floral styling'],
+    category: 'Full Combo',
+    location: 'Yangon',
+    duration: '12 hours',
+    paymentRef: 'KBZ-PAID-8821',
+    paymentDate: '12 Feb 2026',
+  },
+  {
+    id: 'EVR-2026-00104',
+    productName: 'Signature Photo & Glam',
+    vendorName: 'Golden Hour Studio',
+    orderDate: '02 Feb 2026',
+    totalMMK: 5_600_000,
+    status: 'Pending',
+    bookingDate: '05 Apr 2026',
+    options: ['Cinematic pre-wedding', 'HD bridal makeup', 'Highlight teaser reel'],
+    category: 'Photography',
+    location: 'Yangon',
+    duration: '8 hours',
+    paymentRef: 'KBZ-PEND-4102',
+    paymentDate: '02 Feb 2026',
+  },
+  {
+    id: 'EVR-2026-00118',
+    productName: 'Aurelia Diamond Heritage Set',
+    vendorName: 'Aurelia Jewel House',
+    orderDate: '27 Jan 2026',
+    totalMMK: 6_800_000,
+    status: 'Failed',
+    bookingDate: 'N/A',
+    options: ['Gold band set', 'Certification & warranty'],
+    category: 'Jewelry',
+    paymentRef: 'KBZ-FAIL-0933',
+    paymentDate: '27 Jan 2026',
+  },
+]
+
+const orderStatusStyles: Record<OrderStatus, string> = {
+  Paid: 'border-emerald-200 bg-emerald-50 text-emerald-700',
+  Pending: 'border-amber-200 bg-amber-50 text-amber-700',
+  Failed: 'border-rose-200 bg-rose-50 text-rose-700',
+}
+
 const fallbackHeroImage =
   'data:image/svg+xml;utf8,' +
   encodeURIComponent(
@@ -181,6 +268,12 @@ const vendorCategoryToPackageCategory: Record<string, string> = {
   Venue: 'Venue',
   Catering: 'Catering',
   'Live Music': 'Entertainment',
+  Transport: 'Transportation',
+  Jewelry: 'Jewelry',
+  Honeymoon: 'Honeymoon',
+  'Bridal Wear': 'Clothing',
+  Health: 'Health',
+  Invitations: 'Invitations',
 }
 
 const listVariants = {
@@ -213,10 +306,111 @@ const getFeatureIcon = (text: string) => {
   if (/(venue|ballroom|hall)/.test(normalized)) return MapPin
   if (/(band|music|sound)/.test(normalized)) return Music
   if (/(decor|floral|stage)/.test(normalized)) return Paintbrush
-  if (/(transport|ride|car)/.test(normalized)) return Car
-  if (/invitation/.test(normalized)) return Gift
+  if (/(transport|ride|car|chauffeur|fleet)/.test(normalized)) return Car
+  if (/(invitation|stationery|rsvp|calligraphy)/.test(normalized)) return Gift
+  if (/(jewel|diamond|gold|ring|carat|gem)/.test(normalized)) return Gem
+  if (/(dress|gown|suit|tailor|fabric|couture)/.test(normalized)) return Shirt
+  if (/(spa|wellness|health|massage|therapy|relax)/.test(normalized)) return Stethoscope
+  if (/(honeymoon|travel|flight|resort|hotel|island)/.test(normalized)) return Plane
 
   return Sparkles
+}
+
+const normalizeVendorPrice = (price: number) => (price < 10_000 ? price * 1000 : price)
+
+const buildVendorIncludes = (category: string, vendorCategory: string) => {
+  if (vendorCategory === 'Groom Styling') {
+    return ['Groom styling and hair design', 'Skin prep and touch-ups', 'On-day grooming support']
+  }
+
+  if (vendorCategory === 'Bridal Wear') {
+    return ['Custom fittings and tailoring', 'Fabric consultation', 'Accessory styling support']
+  }
+
+  if (vendorCategory === 'Florist') {
+    return ['Bridal bouquet and boutonniere', 'Ceremony floral styling', 'Table centerpiece designs']
+  }
+
+  if (vendorCategory === 'Decor') {
+    return ['Stage styling and florals', 'Lighting mood setup', 'Ceremony aisle decor']
+  }
+
+  if (vendorCategory === 'Videography') {
+    return ['Full-day cinematic coverage', 'Highlight film delivery', 'Drone shots upon request']
+  }
+
+  if (vendorCategory === 'Photography') {
+    return ['Full-day coverage', 'Edited gallery delivery', 'Cinematic highlight session']
+  }
+
+  if (vendorCategory === 'Transport') {
+    return ['Decorated lead car', 'Chauffeur service (8 hours)', 'Route planning support']
+  }
+
+  if (vendorCategory === 'Live Music') {
+    return ['Live band or DJ set', 'Sound system setup', 'MC coordination']
+  }
+
+  if (vendorCategory === 'Catering') {
+    return ['Multi-course menu tasting', 'Service staff', 'Dessert and beverage station']
+  }
+
+  switch (category) {
+    case 'Makeup':
+      return ['HD bridal makeup', 'Hair styling and prep', 'Touch-up kit included']
+    case 'Decoration':
+      return ['Stage styling and florals', 'Lighting mood setup', 'Ceremony aisle decor']
+    case 'Venue':
+      return ['Hall rental (6 hours)', 'Basic lighting setup', 'On-site coordinator']
+    case 'Clothing':
+      return ['Custom fittings and tailoring', 'Fabric consultation', 'Accessory styling support']
+    case 'Jewelry':
+      return ['Certified materials', 'Engraving options', 'Warranty and care']
+    case 'Honeymoon':
+      return ['4-star hotel stay', 'Airport transfers', 'Daily breakfast']
+    case 'Transportation':
+      return ['Decorated lead car', 'Chauffeur service (8 hours)', 'Route planning support']
+    case 'Health':
+      return ['Pre-wedding spa ritual', 'Couple massage session', 'Relaxation lounge access']
+    case 'Invitations':
+      return ['Custom invitation suite', 'RSVP cards', 'Premium paper stock']
+    default:
+      return ['Premium consultation', 'On-day coordination', 'Curated service add-ons']
+  }
+}
+
+const buildVendorPackages = (vendor: Vendor) => {
+  const baseCategory = vendorCategoryToPackageCategory[vendor.category] ?? vendor.category
+  const basePrice = normalizeVendorPrice(vendor.startingPrice)
+  const signatureIncludes = buildVendorIncludes(baseCategory, vendor.category)
+  const premiumIncludes = [
+    ...signatureIncludes.slice(0, 2),
+    'Priority coordination',
+    'On-day support team',
+  ]
+
+  return [
+    {
+      id: 1000 + vendor.id * 10 + 1,
+      title: `${vendor.name} Signature Package`,
+      vendorName: vendor.name,
+      verified: vendor.verified,
+      image: vendor.image,
+      priceMMK: Math.round(basePrice * 3),
+      categories: [baseCategory],
+      includes: signatureIncludes,
+    },
+    {
+      id: 1000 + vendor.id * 10 + 2,
+      title: `${vendor.name} Premium Experience`,
+      vendorName: vendor.name,
+      verified: vendor.verified,
+      image: vendor.image,
+      priceMMK: Math.round(basePrice * 4.5),
+      categories: [baseCategory, 'Luxury'],
+      includes: premiumIncludes,
+    },
+  ]
 }
 
 const matchesVendorCategory = (vendor: Vendor, activeCategory: string) => {
@@ -275,6 +469,7 @@ const matchesVendorCategory = (vendor: Vendor, activeCategory: string) => {
 
 function App() {
   const [view, setView] = useState<View>('home')
+  const [viewHistory, setViewHistory] = useState<View[]>(['home'])
   const [selectedVendor, setSelectedVendor] = useState<Vendor | null>(null)
   const [ripples, setRipples] = useState<number[]>([])
   const [activeSlide, setActiveSlide] = useState(0)
@@ -291,6 +486,7 @@ function App() {
   const [activeCategory, setActiveCategory] = useState('All')
   const [activeProfileModal, setActiveProfileModal] = useState<ProfileModalKey | null>(null)
   const [selectedPackageDetail, setSelectedPackageDetail] = useState<(typeof weddingPackages)[number] | null>(null)
+  const [selectedOrder, setSelectedOrder] = useState<OrderItem | null>(null)
   const [openAccordions, setOpenAccordions] = useState<Record<string, boolean>>({
     about: true,
     deliverables: false,
@@ -308,10 +504,15 @@ function App() {
   const [selectedPackages, setSelectedPackages] = useState<SelectedPackage[]>(
     weddingPackages.slice(0, 5).map((item) => ({ ...item, selected: true })),
   )
+  const [savedPackages, setSavedPackages] = useState<WeddingPackage[]>([])
   const [isRecalculating, setIsRecalculating] = useState(false)
   const [hasCalculated, setHasCalculated] = useState(false)
   const vendorTabRefs = useRef<Record<string, HTMLButtonElement | null>>({})
   const vendorTabContainerRef = useRef<HTMLDivElement | null>(null)
+  const scrollPositionsRef = useRef<Record<string, number>>({})
+  const prevViewRef = useRef<View>(view)
+
+  const preserveScrollViews = useMemo(() => new Set<View>(['vendors', 'packages']), [])
 
   useEffect(() => {
     const sliderTimer = window.setInterval(() => {
@@ -336,6 +537,19 @@ function App() {
     tab.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' })
   }, [activeCategory, view])
 
+  useLayoutEffect(() => {
+    const previousView = prevViewRef.current
+    if (previousView === view) return
+
+    if (preserveScrollViews.has(previousView)) {
+      scrollPositionsRef.current[previousView] = window.scrollY
+    }
+
+    const nextScroll = preserveScrollViews.has(view) ? scrollPositionsRef.current[view] ?? 0 : 0
+    window.scrollTo({ top: nextScroll, left: 0, behavior: 'auto' })
+    prevViewRef.current = view
+  }, [preserveScrollViews, view])
+
   const triggerCalculatorRipple = () => {
     const id = Date.now()
     setRipples((current) => [...current, id])
@@ -345,15 +559,66 @@ function App() {
     }, 520)
   }
 
+  const navigateTo = (next: View) => {
+    setViewHistory((current) => {
+      const last = current[current.length - 1]
+      if (last === next) return current
+      return [...current, next]
+    })
+    setView(next)
+  }
+
   const openSelectionPage = () => {
     triggerCalculatorRipple()
-    setView('selection')
+    navigateTo('selection')
+  }
+
+  const openSaved = () => {
+    navigateTo('saved')
+  }
+
+  const openPackages = () => {
+    navigateTo('packages')
+  }
+
+  const openAIChat = () => {
+    navigateTo('ai')
+  }
+
+  const goBack = () => {
+    setViewHistory((current) => {
+      if (current.length <= 1) return current
+      const nextHistory = current.slice(0, -1)
+      setView(nextHistory[nextHistory.length - 1])
+      return nextHistory
+    })
+  }
+
+  const openProfile = () => {
+    navigateTo('profile')
+  }
+
+  const openOrderHistory = () => {
+    navigateTo('orderHistory')
+  }
+
+  const openOrderDetail = (order: OrderItem) => {
+    setSelectedOrder(order)
+    navigateTo('orderDetail')
+  }
+
+  const goPrevSlide = () => {
+    setActiveSlide((current) => (current - 1 + heroSlides.length) % heroSlides.length)
+  }
+
+  const goNextSlide = () => {
+    setActiveSlide((current) => (current + 1) % heroSlides.length)
   }
 
   const openVendors = (category?: string) => {
     setVendorSearch('')
     setActiveCategory(category ?? 'All')
-    setView('vendors')
+    navigateTo('vendors')
   }
 
   const openFilterDrawer = () => {
@@ -376,7 +641,7 @@ function App() {
     setSelectedEngraving(false)
     setSelectedRental('Rent')
     setSelectedTravelMonth('November 2026')
-    setView('packageDetail')
+    navigateTo('packageDetail')
   }
 
   const filteredPackages = useMemo(() => {
@@ -413,14 +678,7 @@ function App() {
 
     const directMatch = weddingPackages.filter((pack) => pack.vendorName === selectedVendor.name)
     if (directMatch.length > 0) return directMatch
-
-    const mappedCategory = vendorCategoryToPackageCategory[selectedVendor.category]
-    if (mappedCategory) {
-      const categoryMatch = weddingPackages.filter((pack) => pack.categories.includes(mappedCategory))
-      if (categoryMatch.length > 0) return categoryMatch
-    }
-
-    return weddingPackages
+    return buildVendorPackages(selectedVendor)
   }, [selectedVendor])
 
   const appliedFilterCount = useMemo(() => {
@@ -505,7 +763,27 @@ function App() {
 
   const openVendorDetail = (vendor: Vendor) => {
     setSelectedVendor(vendor)
-    setView('vendorDetail')
+    navigateTo('vendorDetail')
+  }
+
+  const toggleSavedPackage = (pack: WeddingPackage) => {
+    setSavedPackages((current) => {
+      const exists = current.some((item) => item.id === pack.id)
+      return exists ? current.filter((item) => item.id !== pack.id) : [...current, pack]
+    })
+  }
+
+  const isPackageSaved = (packId: number) => savedPackages.some((pack) => pack.id === packId)
+
+  const applyBudgetPreset = (min: number, max: number) => {
+    const nextFilters = {
+      ...initialFilters,
+      priceRange: [min, max],
+    }
+    setAppliedFilters(nextFilters)
+    setDraftFilters(nextFilters)
+    setPackageSearch('')
+    navigateTo('packages')
   }
 
   const profileModalContent: Record<ProfileModalKey, { title: string; content: ReactNode }> = {
@@ -525,19 +803,6 @@ function App() {
           <p>
             <span className="font-semibold text-slate-900">BirthDate:</span> 12 Dec 1998
           </p>
-        </div>
-      ),
-    },
-    orders: {
-      title: 'Order History',
-      content: (
-        <div className="rounded-xl border border-[#CFE3FA] bg-[#F8FBFF] p-3 text-sm text-slate-700">
-          <p className="text-xs uppercase tracking-wide text-[#0D5CAB]">Completed Receipt</p>
-          <p className="mt-2 font-semibold text-slate-900">Royal Gold Combo Package</p>
-          <p>Vendor: EverAfter Premium Studio</p>
-          <p>Receipt ID: EVR-2026-00091</p>
-          <p>Status: Paid</p>
-          <p className="mt-2 font-semibold text-[#0D5CAB]">Total: 12,800,000 MMK</p>
         </div>
       ),
     },
@@ -588,22 +853,22 @@ function App() {
   }
 
   const homeActions: HomeActionItem[] = [
-    { name: 'Packages', icon: Package, onClick: () => setView('packages') },
+    { name: 'Packages', icon: Package, onClick: openPackages },
     { name: 'Shops', icon: Store, onClick: () => openVendors() },
-    { name: 'Profile', icon: User, onClick: () => setView('profile') },
-    { name: 'AI ChatBox', icon: Bot, onClick: () => setView('profile') },
+    { name: 'Profile', icon: User, onClick: openProfile },
+    { name: 'AI ChatBox', icon: Bot, onClick: openAIChat },
   ]
 
   const bottomNavItems = [
-    { key: 'home', label: 'Home', icon: Home, onClick: () => setView('home') },
+    { key: 'home', label: 'Home', icon: Home, onClick: () => navigateTo('home') },
     { key: 'shops', label: 'Shops', icon: Store, onClick: () => openVendors() },
-    { key: 'saved', label: 'Saved', icon: Heart, onClick: () => setView('saved') },
-    { key: 'profile', label: 'Profile', icon: User, onClick: () => setView('profile') },
+    { key: 'saved', label: 'Saved', icon: Heart, onClick: openSaved },
+    { key: 'profile', label: 'Profile', icon: User, onClick: openProfile },
   ]
 
   const homePage = (
     <main className="mx-auto max-w-[480px] px-4 pb-24 pt-4">
-      <section className="relative h-[30vh] min-h-[220px] overflow-hidden rounded-2xl border border-[#CFE3FA] bg-white shadow-[0_14px_30px_rgba(13,92,171,0.2)] sm:h-[34vh]">
+      <section className="relative h-[30vh] min-h-[220px] overflow-hidden rounded-3xl border border-[#CFE3FA] bg-[#E8F1FB] shadow-[0_14px_30px_rgba(13,92,171,0.2)] sm:h-[34vh]">
         <AnimatePresence mode="wait">
           <motion.img
             key={heroSlides[activeSlide].image}
@@ -613,13 +878,29 @@ function App() {
             onError={(event) => {
               event.currentTarget.src = fallbackHeroImage
             }}
-            initial={{ opacity: 0.12, scale: 1.03 }}
+            initial={{ opacity: 0, scale: 1.02 }}
             animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0.12, scale: 1.02 }}
+            exit={{ opacity: 0, scale: 1.02 }}
             transition={{ duration: 0.75, ease: 'easeInOut' }}
           />
         </AnimatePresence>
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0D5CAB]/45 via-[#0D5CAB]/20 to-[#0D5CAB]/10" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0D5CAB]/40 via-[#0D5CAB]/18 to-[#0D5CAB]/8" />
+        <button
+          type="button"
+          onClick={goPrevSlide}
+          className="absolute left-3 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-[#0D5CAB] shadow-[0_8px_18px_rgba(13,92,171,0.18)] backdrop-blur-sm transition-transform active:scale-[0.96]"
+          aria-label="Previous slide"
+        >
+          <ChevronLeft size={18} />
+        </button>
+        <button
+          type="button"
+          onClick={goNextSlide}
+          className="absolute right-3 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-[#0D5CAB] shadow-[0_8px_18px_rgba(13,92,171,0.18)] backdrop-blur-sm transition-transform active:scale-[0.96]"
+          aria-label="Next slide"
+        >
+          <ChevronRight size={18} />
+        </button>
         <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2">
           {heroSlides.map((slide, index) => (
             <span
@@ -650,7 +931,7 @@ function App() {
             From <span className="font-semibold text-[#0D5CAB]">YES</span> to EverAfter
           </p>
 
-          <label className="relative mt-4 flex h-12 items-center rounded-2xl bg-white px-4 shadow-[0_8px_18px_rgba(13,92,171,0.16)]">
+            <label className="relative mt-4 flex h-12 items-center rounded-2xl bg-white px-4 shadow-[0_8px_18px_rgba(13,92,171,0.16)]">
             <Search size={18} className="text-[#0D5CAB]" />
             <input
               value={homeSearch}
@@ -671,7 +952,7 @@ function App() {
                     transition={{ duration: 0.26, ease: 'easeOut' }}
                     className="block"
                   >
-                    {searchPlaceholders[searchHintIndex]}
+                  {searchPlaceholders[searchHintIndex]}
                   </motion.span>
                 </AnimatePresence>
               </div>
@@ -734,7 +1015,7 @@ function App() {
       <header className="relative h-[15vh] min-h-[120px] bg-gradient-to-b from-[#0D5CAB] to-[#1A73D9] px-4 pt-4 text-white">
         <button
           type="button"
-          onClick={() => setView('home')}
+          onClick={goBack}
           className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/15"
           aria-label="Back"
         >
@@ -760,7 +1041,13 @@ function App() {
               <button
                 type="button"
                 key={item.title}
-                onClick={() => setActiveProfileModal(item.key)}
+                onClick={() => {
+                  if (item.key === 'orders') {
+                    openOrderHistory()
+                  } else {
+                    setActiveProfileModal(item.key)
+                  }
+                }}
                 className="flex min-h-[86px] w-full items-center justify-between rounded-xl border border-[#CFE3FA] bg-white px-4 py-6 text-left transition hover:bg-[#E8F1FB] active:bg-[#E8F1FB]"
               >
                 <span className="inline-flex items-center gap-3">
@@ -776,14 +1063,209 @@ function App() {
     </motion.main>
   )
 
+  const orderHistoryPage = (
+    <main className="mx-auto max-w-[480px] pb-24 font-poppins">
+      <header className="rounded-b-[32px] bg-white px-4 pb-4 pt-5 shadow-[0_12px_26px_rgba(13,92,171,0.12)]">
+        <div className="relative flex items-center justify-center">
+          <button
+            type="button"
+            onClick={goBack}
+            className="absolute left-0 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#F5F7FA] text-[#0D5CAB] shadow-sm"
+            aria-label="Back"
+          >
+            <ArrowLeft size={20} />
+          </button>
+          <h1 className="text-xl font-semibold text-slate-900">Order History</h1>
+        </div>
+      </header>
+
+      <section className="space-y-4 px-4 pt-6">
+        {orderHistoryData.length === 0 ? (
+          <div className="rounded-2xl bg-white p-6 text-center text-sm text-slate-600 shadow-[0_12px_24px_rgba(15,23,42,0.08)]">
+            You have no orders yet.
+          </div>
+        ) : (
+          orderHistoryData.map((order) => (
+            <article
+              key={order.id}
+              onClick={() => openOrderDetail(order)}
+              className="cursor-pointer rounded-xl bg-white p-4 shadow-[0_12px_24px_rgba(15,23,42,0.08)] transition hover:-translate-y-0.5"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <h3 className="text-base font-semibold text-slate-900">{order.productName}</h3>
+                  <p className="mt-1 text-xs text-[#6B7A90]">{order.vendorName}</p>
+                </div>
+                <span
+                  className={`rounded-full border px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide ${orderStatusStyles[order.status]}`}
+                >
+                  {order.status}
+                </span>
+              </div>
+              <div className="mt-3 flex items-center justify-between text-xs text-[#6B7A90]">
+                <span>{order.orderDate}</span>
+                <span className="text-sm font-semibold text-[#0D5CAB]">
+                  {moneyMMK.format(order.totalMMK)} <span className="text-[10px] font-semibold text-[#0D5CAB]/60">MMK</span>
+                </span>
+              </div>
+            </article>
+          ))
+        )}
+      </section>
+    </main>
+  )
+
+  const orderDetailPage = selectedOrder ? (
+    <main className="mx-auto max-w-[480px] pb-24 font-poppins">
+      <header className="rounded-b-[32px] bg-white px-4 pb-4 pt-5 shadow-[0_12px_26px_rgba(13,92,171,0.12)]">
+        <div className="relative flex items-center justify-center">
+          <button
+            type="button"
+            onClick={goBack}
+            className="absolute left-0 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#F5F7FA] text-[#0D5CAB] shadow-sm"
+            aria-label="Back"
+          >
+            <ArrowLeft size={20} />
+          </button>
+          <h1 className="text-xl font-semibold text-slate-900">Order Detail</h1>
+        </div>
+        <p className="mt-2 text-center text-xs text-[#6B7A90]">Order ID: {selectedOrder.id}</p>
+      </header>
+
+      <section className="space-y-4 px-4 pt-6">
+        <div className="rounded-2xl bg-white p-4 shadow-[0_12px_24px_rgba(15,23,42,0.08)]">
+          <h2 className="text-sm font-semibold uppercase tracking-wide text-[#0D5CAB]">Order Summary</h2>
+          <div className="mt-3 space-y-2 text-sm text-slate-700">
+            <div className="flex items-center justify-between">
+              <span className="text-[#6B7A90]">Product</span>
+              <span className="font-medium text-slate-900">{selectedOrder.productName}</span>
+            </div>
+            <div className="flex items-center justify-between">
+              <span className="text-[#6B7A90]">Vendor</span>
+              <span className="font-medium text-slate-900">{selectedOrder.vendorName}</span>
+            </div>
+            <div className="flex items-center justify-between">
+              <span className="text-[#6B7A90]">Booking Date</span>
+              <span className="font-medium text-slate-900">{selectedOrder.bookingDate}</span>
+            </div>
+            <div>
+              <span className="text-[#6B7A90]">Selected options</span>
+              <ul className="mt-2 space-y-1 text-sm text-slate-700">
+                {selectedOrder.options.map((option) => (
+                  <li key={option} className="flex items-center gap-2">
+                    <Check size={14} className="text-[#0D5CAB]" />
+                    <span>{option}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div className="rounded-2xl bg-white p-4 shadow-[0_12px_24px_rgba(15,23,42,0.08)]">
+          <h2 className="text-sm font-semibold uppercase tracking-wide text-[#0D5CAB]">Payment Information</h2>
+          <div className="mt-3 space-y-2 text-sm text-slate-700">
+            <div className="flex items-center justify-between">
+              <span className="text-[#6B7A90]">Amount paid</span>
+              <span className="font-semibold text-[#0D5CAB]">
+                {moneyMMK.format(selectedOrder.totalMMK)} <span className="text-[10px] font-semibold text-[#0D5CAB]/60">MMK</span>
+              </span>
+            </div>
+            <div className="flex items-center justify-between">
+              <span className="text-[#6B7A90]">KBZPay reference</span>
+              <span className="font-medium text-slate-900">{selectedOrder.paymentRef}</span>
+            </div>
+            <div className="flex items-center justify-between">
+              <span className="text-[#6B7A90]">Payment date</span>
+              <span className="font-medium text-slate-900">{selectedOrder.paymentDate}</span>
+            </div>
+            <div className="flex items-center justify-between">
+              <span className="text-[#6B7A90]">Status</span>
+              <span
+                className={`inline-flex rounded-full border px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide ${
+                  selectedOrder.status === 'Paid'
+                    ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
+                    : selectedOrder.status === 'Pending'
+                      ? 'border-amber-200 bg-amber-50 text-amber-700'
+                      : 'border-rose-200 bg-rose-50 text-rose-700'
+                }`}
+              >
+                {selectedOrder.status === 'Paid' ? 'Success' : selectedOrder.status}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div className="rounded-2xl bg-white p-4 shadow-[0_12px_24px_rgba(15,23,42,0.08)]">
+          <h2 className="text-sm font-semibold uppercase tracking-wide text-[#0D5CAB]">Service Details</h2>
+          <div className="mt-3 space-y-2 text-sm text-slate-700">
+            <div className="flex items-center justify-between">
+              <span className="text-[#6B7A90]">Category</span>
+              <span className="font-medium text-slate-900">{selectedOrder.category}</span>
+            </div>
+            {selectedOrder.location && (
+              <div className="flex items-center justify-between">
+                <span className="text-[#6B7A90]">Location</span>
+                <span className="font-medium text-slate-900">{selectedOrder.location}</span>
+              </div>
+            )}
+            {selectedOrder.duration && (
+              <div className="flex items-center justify-between">
+                <span className="text-[#6B7A90]">Duration</span>
+                <span className="font-medium text-slate-900">{selectedOrder.duration}</span>
+              </div>
+            )}
+          </div>
+        </div>
+
+        <div className="grid gap-3 pt-2">
+          <button
+            type="button"
+            className="inline-flex h-12 items-center justify-center rounded-full border border-[#CFE3FA] bg-white text-sm font-semibold text-[#0D5CAB] shadow-[0_8px_16px_rgba(13,92,171,0.12)]"
+          >
+            Contact Vendor
+          </button>
+          <button
+            type="button"
+            onClick={() => navigateTo('home')}
+            className="inline-flex h-12 items-center justify-center rounded-full bg-gradient-to-r from-[#0D5CAB] to-[#1A73D9] text-sm font-semibold text-white shadow-[0_12px_24px_rgba(13,92,171,0.28)]"
+          >
+            Back to Home
+          </button>
+        </div>
+      </section>
+    </main>
+  ) : (
+    <main className="mx-auto max-w-[480px] pb-24 font-poppins">
+      <header className="rounded-b-[32px] bg-white px-4 pb-4 pt-5 shadow-[0_12px_26px_rgba(13,92,171,0.12)]">
+        <div className="relative flex items-center justify-center">
+          <button
+            type="button"
+            onClick={goBack}
+            className="absolute left-0 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#F5F7FA] text-[#0D5CAB] shadow-sm"
+            aria-label="Back"
+          >
+            <ArrowLeft size={20} />
+          </button>
+          <h1 className="text-xl font-semibold text-slate-900">Order Detail</h1>
+        </div>
+      </header>
+      <section className="px-4 pt-6">
+        <div className="rounded-2xl bg-white p-6 text-center text-sm text-slate-600 shadow-[0_12px_24px_rgba(15,23,42,0.08)]">
+          No order selected.
+        </div>
+      </section>
+    </main>
+  )
+
   const packagePage = (
     <>
-      <main className="mx-auto max-w-[480px] pb-24">
+      <main className="mx-auto max-w-[480px] pb-40">
         <header className="rounded-b-[32px] bg-white px-5 pb-5 pt-5 shadow-[0_12px_26px_rgba(13,92,171,0.12)]">
           <div className="relative flex items-center justify-center">
             <button
               type="button"
-              onClick={() => setView('home')}
+              onClick={goBack}
               className="absolute left-0 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#F5F7FA] text-[#0D5CAB] shadow-sm"
               aria-label="Back"
             >
@@ -838,11 +1320,17 @@ function App() {
                 <img src={pack.image} alt={pack.title} className="h-32 w-full object-cover" loading="lazy" />
                 <button
                   type="button"
-                  onClick={(event) => event.stopPropagation()}
+                  onClick={(event) => {
+                    event.stopPropagation()
+                    toggleSavedPackage(pack)
+                  }}
                   className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#E8F1FB]/90 text-[#0D5CAB] shadow-sm"
                   aria-label="Favorite package"
                 >
-                  <Heart size={16} />
+                  <Heart
+                    size={16}
+                    className={isPackageSaved(pack.id) ? 'fill-[#0D5CAB]/20 text-[#0D5CAB]' : 'text-[#0D5CAB]'}
+                  />
                 </button>
                 {pack.limitedTime && (
                   <span className="absolute left-3 top-3 rounded-full bg-[#FFE8EF] px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-[#B21F44]">
@@ -1011,7 +1499,7 @@ function App() {
         <div className="relative flex items-center justify-center">
           <button
             type="button"
-            onClick={() => setView('home')}
+            onClick={goBack}
             className="absolute left-0 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#F5F7FA] text-[#0D5CAB] shadow-sm"
             aria-label="Back"
           >
@@ -1121,7 +1609,7 @@ function App() {
         <div className="relative flex items-center justify-center">
           <button
             type="button"
-            onClick={() => setView('vendors')}
+            onClick={goBack}
             className="absolute left-0 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#F5F7FA] text-[#0D5CAB] shadow-sm"
             aria-label="Back"
           >
@@ -1162,69 +1650,81 @@ function App() {
             </div>
 
             <div className="grid grid-cols-2 gap-4">
-              {vendorPackages.map((pack) => (
-                <article
-                  key={pack.id}
-                  onClick={() => openPackageDetail(pack)}
-                  className="cursor-pointer overflow-hidden rounded-3xl border border-[#E8F1FB] bg-white shadow-[0_16px_32px_rgba(13,92,171,0.12)] transition-transform duration-150 hover:-translate-y-0.5"
-                >
-                  <div className="relative">
-                    <img src={pack.image} alt={pack.title} className="h-32 w-full object-cover" loading="lazy" />
-                    <button
-                      type="button"
-                      onClick={(event) => event.stopPropagation()}
-                      className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#E8F1FB]/90 text-[#0D5CAB] shadow-sm"
-                      aria-label="Favorite package"
-                    >
-                      <Heart size={16} />
-                    </button>
-                    {pack.limitedTime && (
-                      <span className="absolute left-3 top-3 rounded-full bg-[#FFE8EF] px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-[#B21F44]">
-                        Limited
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="p-3">
-                    <h3 className="line-clamp-2 text-sm font-semibold leading-snug text-slate-900">{pack.title}</h3>
-                    <div className="mt-1 flex flex-wrap items-center gap-1 text-[11px] text-[#6B7A90]">
-                      <span>{pack.vendorName}</span>
-                      {pack.verified && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-[#E8F1FB] px-2 py-0.5 text-[10px] font-semibold text-[#0D5CAB]">
-                          <CheckCircle2 size={10} /> Verified
+              {vendorPackages.length === 0 ? (
+                <div className="col-span-2 rounded-2xl bg-white p-4 text-center text-sm text-slate-600 shadow-[0_12px_24px_rgba(13,92,171,0.1)]">
+                  No curated packages match this shop yet.
+                </div>
+              ) : (
+                vendorPackages.map((pack) => (
+                  <article
+                    key={pack.id}
+                    onClick={() => openPackageDetail(pack)}
+                    className="cursor-pointer overflow-hidden rounded-3xl border border-[#E8F1FB] bg-white shadow-[0_16px_32px_rgba(13,92,171,0.12)] transition-transform duration-150 hover:-translate-y-0.5"
+                  >
+                    <div className="relative">
+                      <img src={pack.image} alt={pack.title} className="h-32 w-full object-cover" loading="lazy" />
+                      <button
+                        type="button"
+                        onClick={(event) => {
+                          event.stopPropagation()
+                          toggleSavedPackage(pack)
+                        }}
+                        className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#E8F1FB]/90 text-[#0D5CAB] shadow-sm"
+                        aria-label="Favorite package"
+                      >
+                        <Heart
+                          size={16}
+                          className={isPackageSaved(pack.id) ? 'fill-[#0D5CAB]/20 text-[#0D5CAB]' : 'text-[#0D5CAB]'}
+                        />
+                      </button>
+                      {pack.limitedTime && (
+                        <span className="absolute left-3 top-3 rounded-full bg-[#FFE8EF] px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-[#B21F44]">
+                          Limited
                         </span>
                       )}
                     </div>
 
-                    <ul className="mt-2 space-y-1.5 text-[11px] font-medium text-[#6B7A90]">
-                      {pack.includes.slice(0, 2).map((item) => {
-                        const Icon = getFeatureIcon(item)
-                        return (
-                          <li key={item} className="flex items-start gap-2">
-                            <Icon size={14} className="mt-0.5 text-[#7A93B8]" />
-                            <span className="line-clamp-2">{cleanFeatureText(item)}</span>
-                          </li>
-                        )
-                      })}
-                    </ul>
+                    <div className="p-3">
+                      <h3 className="line-clamp-2 text-sm font-semibold leading-snug text-slate-900">{pack.title}</h3>
+                      <div className="mt-1 flex flex-wrap items-center gap-1 text-[11px] text-[#6B7A90]">
+                        <span>{pack.vendorName}</span>
+                        {pack.verified && (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-[#E8F1FB] px-2 py-0.5 text-[10px] font-semibold text-[#0D5CAB]">
+                            <CheckCircle2 size={10} /> Verified
+                          </span>
+                        )}
+                      </div>
 
-                    <div className="mt-4 flex items-center justify-between">
-                      <p className="text-lg font-bold text-[#0D5CAB]">
-                        {moneyMMK.format(pack.priceMMK)}
-                        <span className="text-[10px] font-semibold text-[#0D5CAB]/60"> MMK</span>
-                      </p>
+                      <ul className="mt-2 space-y-1.5 text-[11px] font-medium text-[#6B7A90]">
+                        {pack.includes.slice(0, 2).map((item) => {
+                          const Icon = getFeatureIcon(item)
+                          return (
+                            <li key={item} className="flex items-start gap-2">
+                              <Icon size={14} className="mt-0.5 text-[#7A93B8]" />
+                              <span className="line-clamp-2">{cleanFeatureText(item)}</span>
+                            </li>
+                          )
+                        })}
+                      </ul>
+
+                      <div className="mt-4 flex items-center justify-between">
+                        <p className="text-lg font-bold text-[#0D5CAB]">
+                          {moneyMMK.format(pack.priceMMK)}
+                          <span className="text-[10px] font-semibold text-[#0D5CAB]/60"> MMK</span>
+                        </p>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={(event) => event.stopPropagation()}
+                        className="mt-3 inline-flex h-9 w-full items-center justify-center rounded-full bg-gradient-to-r from-[#0D5CAB] to-[#1A73D9] text-xs font-semibold text-white shadow-[0_10px_20px_rgba(13,92,171,0.28)] transition-transform duration-150 hover:scale-[1.01] active:scale-[0.98]"
+                      >
+                        Add to Cart
+                      </button>
                     </div>
-
-                    <button
-                      type="button"
-                      onClick={(event) => event.stopPropagation()}
-                      className="mt-3 inline-flex h-9 w-full items-center justify-center rounded-full bg-gradient-to-r from-[#0D5CAB] to-[#1A73D9] text-xs font-semibold text-white shadow-[0_10px_20px_rgba(13,92,171,0.28)] transition-transform duration-150 hover:scale-[1.01] active:scale-[0.98]"
-                    >
-                      Add to Cart
-                    </button>
-                  </div>
-                </article>
-              ))}
+                  </article>
+                ))
+              )}
             </div>
           </div>
         </section>
@@ -1238,7 +1738,7 @@ function App() {
         <div className="relative flex items-center justify-center">
           <button
             type="button"
-            onClick={() => setView('home')}
+            onClick={goBack}
             className="absolute left-0 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#F5F7FA] text-[#0D5CAB] shadow-sm"
             aria-label="Back"
           >
@@ -1249,34 +1749,78 @@ function App() {
       </header>
 
       <section className="px-4 pt-6">
-        <div className="rounded-2xl bg-white p-6 text-center shadow-[0_12px_24px_rgba(15,23,42,0.08)]">
-          <div className="mx-auto mb-3 inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#E8F1FB] text-[#0D5CAB]">
-            <Heart size={26} />
+        {savedPackages.length === 0 ? (
+          <div className="rounded-2xl bg-white p-6 text-center shadow-[0_12px_24px_rgba(15,23,42,0.08)]">
+            <div className="mx-auto mb-3 inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#E8F1FB] text-[#0D5CAB]">
+              <Heart size={26} />
+            </div>
+            <p className="text-sm font-medium text-slate-700">No saved items yet.</p>
+            <p className="mt-1 text-xs text-slate-500">Tap the heart on packages to save them here.</p>
           </div>
-          <p className="text-sm font-medium text-slate-700">No saved items yet.</p>
-          <p className="mt-1 text-xs text-slate-500">Tap the heart on packages to save them here.</p>
-        </div>
+        ) : (
+          <div className="grid grid-cols-2 gap-4">
+            {savedPackages.map((pack) => (
+              <article
+                key={pack.id}
+                onClick={() => openPackageDetail(pack)}
+                className="cursor-pointer overflow-hidden rounded-3xl border border-[#E8F1FB] bg-white shadow-[0_16px_32px_rgba(13,92,171,0.12)] transition-transform duration-150 hover:-translate-y-0.5"
+              >
+                <div className="relative">
+                  <img src={pack.image} alt={pack.title} className="h-28 w-full object-cover" loading="lazy" />
+                  <button
+                    type="button"
+                    onClick={(event) => {
+                      event.stopPropagation()
+                      toggleSavedPackage(pack)
+                    }}
+                    className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#E8F1FB]/90 text-[#0D5CAB] shadow-sm"
+                    aria-label="Remove from saved"
+                  >
+                    <Heart size={16} className="fill-[#0D5CAB]/20 text-[#0D5CAB]" />
+                  </button>
+                </div>
+
+                <div className="p-3">
+                  <h3 className="line-clamp-2 text-sm font-semibold leading-snug text-slate-900">{pack.title}</h3>
+                  <p className="mt-1 text-[11px] text-[#6B7A90]">{pack.vendorName}</p>
+                  <p className="mt-3 text-base font-bold text-[#0D5CAB]">
+                    {moneyMMK.format(pack.priceMMK)}
+                    <span className="text-[10px] font-semibold text-[#0D5CAB]/60"> MMK</span>
+                  </p>
+                  <button
+                    type="button"
+                    onClick={(event) => event.stopPropagation()}
+                    className="mt-3 inline-flex h-8 w-full items-center justify-center rounded-full bg-gradient-to-r from-[#0D5CAB] to-[#1A73D9] text-[11px] font-semibold text-white shadow-[0_10px_20px_rgba(13,92,171,0.28)] transition-transform duration-150 hover:scale-[1.01] active:scale-[0.98]"
+                  >
+                    View Detail
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
       </section>
     </main>
   )
 
-  const packageDetailPage = selectedPackageDetail && (() => {
-    const category = selectedPackageDetail.categories[0] ?? 'Package'
-    const isServiceDetail = ['Makeup', 'Decoration', 'Venue', 'Bridal Beauty'].includes(category)
+  const renderPackageDetailPage = (pack: WeddingPackage) => {
+    const category = pack.categories[0] ?? 'Package'
+    const isProductCategory = ['Clothing', 'Jewelry'].includes(category)
+    const isHoneymoon = category === 'Honeymoon'
+    const isServiceDetail = !isProductCategory && !isHoneymoon
     const isClothing = category === 'Clothing'
     const isJewelry = category === 'Jewelry'
-    const isHoneymoon = category === 'Honeymoon'
     const detailTitle = isServiceDetail ? 'Service Detail' : 'Package Detail'
     const ctaLabel = isHoneymoon ? 'Book Package' : isServiceDetail ? 'Book Now' : 'Add to Cart'
 
     const heroImages = [
-      selectedPackageDetail.image,
+      pack.image,
       heroSlides[1].image,
       heroSlides[2].image,
     ]
 
     const serviceIncludes = [
-      ...selectedPackageDetail.includes,
+      ...pack.includes,
       'Dedicated coordinator',
       'On-day support',
       'Premium styling guidance',
@@ -1294,7 +1838,7 @@ function App() {
           <div className="flex items-center justify-between rounded-full bg-white/90 px-3 py-2 shadow-[0_10px_24px_rgba(13,92,171,0.12)]">
             <button
               type="button"
-              onClick={() => setView('packages')}
+              onClick={goBack}
               className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#F5F7FA] text-[#0D5CAB]"
               aria-label="Back"
             >
@@ -1303,10 +1847,18 @@ function App() {
             <span className="text-sm font-semibold text-slate-700">{detailTitle}</span>
             <button
               type="button"
+              onClick={() => toggleSavedPackage(pack)}
               className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#F5F7FA] text-[#0D5CAB]"
               aria-label="Save package"
             >
-              <Heart size={18} />
+              <Heart
+                size={18}
+                className={
+                  isPackageSaved(pack.id)
+                    ? 'fill-[#0D5CAB]/20 text-[#0D5CAB]'
+                    : 'text-[#0D5CAB]'
+                }
+              />
             </button>
           </div>
         </header>
@@ -1316,7 +1868,7 @@ function App() {
             <div className="relative">
               <img
                 src={heroImages[0]}
-                alt={selectedPackageDetail.title}
+                alt={pack.title}
                 className="h-64 w-full object-cover"
                 onError={(event) => {
                   event.currentTarget.src = fallbackHeroImage
@@ -1331,7 +1883,7 @@ function App() {
                   />
                 ))}
               </div>
-              {selectedPackageDetail.verified && (
+              {pack.verified && (
                 <div className="absolute left-4 top-4 inline-flex items-center gap-1 rounded-full bg-[#E8F1FB] px-3 py-1 text-xs font-semibold text-[#0D5CAB]">
                   <CheckCircle2 size={12} /> Verified
                 </div>
@@ -1343,15 +1895,15 @@ function App() {
           </article>
 
           <div className="mt-4 rounded-3xl bg-white p-5 shadow-[0_14px_30px_rgba(13,92,171,0.1)]">
-            <h1 className="text-2xl font-semibold text-slate-900">{selectedPackageDetail.title}</h1>
-            <p className="mt-1 text-sm text-[#6B7A90]">{selectedPackageDetail.vendorName}</p>
+            <h1 className="text-2xl font-semibold text-slate-900">{pack.title}</h1>
+            <p className="mt-1 text-sm text-[#6B7A90]">{pack.vendorName}</p>
             <div className="mt-3 flex flex-wrap items-center gap-3 text-sm text-slate-600">
               <span className="inline-flex items-center gap-1 text-[#0D5CAB]">
                 <Star size={14} className="fill-[#F4C430] text-[#F4C430]" /> 4.9 (120 reviews)
               </span>
               <span className="text-[#6B7A90]">Starting from</span>
               <span className="text-lg font-semibold text-[#0D5CAB]">
-                {moneyMMK.format(selectedPackageDetail.priceMMK)} <span className="text-xs font-semibold text-[#0D5CAB]/60">MMK</span>
+                {moneyMMK.format(pack.priceMMK)} <span className="text-xs font-semibold text-[#0D5CAB]/60">MMK</span>
               </span>
             </div>
 
@@ -1549,7 +2101,7 @@ function App() {
               {
                 key: 'about',
                 title: 'About Service',
-                body: `A tailored experience by ${selectedPackageDetail.vendorName}, designed for an elegant celebration with thoughtful details.`,
+                body: `A tailored experience by ${pack.vendorName}, designed for an elegant celebration with thoughtful details.`,
               },
               { key: 'deliverables', title: 'Deliverables', body: 'Digital gallery, highlight film, styling coordination, and on-day support.' },
               { key: 'timeline', title: 'Timeline', body: 'Planning starts 8–10 weeks prior. Final delivery within 14 days after event.' },
@@ -1604,7 +2156,7 @@ function App() {
             <div>
               <p className="text-xs text-[#6B7A90]">Total price</p>
               <p className="text-lg font-semibold text-[#0D5CAB]">
-                {moneyMMK.format(selectedPackageDetail.priceMMK)}
+                {moneyMMK.format(pack.priceMMK)}
                 <span className="text-[10px] font-semibold text-[#0D5CAB]/60"> MMK</span>
               </p>
             </div>
@@ -1618,7 +2170,33 @@ function App() {
         </div>
       </main>
     )
-  })()
+  }
+
+  const packageDetailPage = selectedPackageDetail ? (
+    renderPackageDetailPage(selectedPackageDetail)
+  ) : (
+    <main className="mx-auto max-w-[480px] pb-24 font-poppins">
+      <header className="rounded-b-[32px] bg-white px-4 pb-4 pt-5 shadow-[0_12px_26px_rgba(13,92,171,0.12)]">
+        <div className="relative flex items-center justify-center">
+          <button
+            type="button"
+            onClick={goBack}
+            className="absolute left-0 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#F5F7FA] text-[#0D5CAB] shadow-sm"
+            aria-label="Back"
+          >
+            <ArrowLeft size={20} />
+          </button>
+          <h1 className="text-xl font-semibold text-slate-900">Package Detail</h1>
+        </div>
+      </header>
+
+      <section className="px-4 pt-6">
+        <div className="rounded-2xl bg-white p-6 text-center text-sm text-slate-600 shadow-[0_12px_24px_rgba(15,23,42,0.08)]">
+          No package selected.
+        </div>
+      </section>
+    </main>
+  )
 
   const selectionPage = (
     <main className="mx-auto max-w-[480px] pb-40">
@@ -1626,7 +2204,7 @@ function App() {
         <div className="relative flex items-center justify-center">
           <button
             type="button"
-            onClick={() => setView('home')}
+            onClick={goBack}
             className="absolute left-0 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/20"
             aria-label="Back"
           >
@@ -1724,6 +2302,127 @@ function App() {
     </main>
   )
 
+  const aiChatPage = (() => {
+    const aiSuggestions = weddingPackages.slice(0, 4)
+    const budgetPresets = [
+      { label: 'Under 5,000,000 MMK', min: 0, max: 5_000_000 },
+      { label: '5–10 Million MMK', min: 5_000_000, max: 10_000_000 },
+      { label: '10 Million+ MMK', min: 10_000_000, max: MMK_MAX },
+    ]
+
+    return (
+      <main className="mx-auto max-w-[480px] pb-24 font-poppins">
+        <header className="rounded-b-[32px] bg-white px-4 pb-4 pt-5 shadow-[0_12px_26px_rgba(13,92,171,0.12)]">
+          <div className="relative flex items-center justify-center">
+            <button
+              type="button"
+              onClick={goBack}
+              className="absolute left-0 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#F5F7FA] text-[#0D5CAB] shadow-sm"
+              aria-label="Back"
+            >
+              <ArrowLeft size={20} />
+            </button>
+            <h1 className="text-xl font-semibold text-slate-900">AI Planner</h1>
+          </div>
+        </header>
+
+        <section className="space-y-6 px-4 pt-6">
+          <div className="rounded-3xl bg-white p-5 shadow-[0_14px_30px_rgba(13,92,171,0.12)]">
+            <div className="flex items-start gap-3">
+              <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E8F1FB] text-[#0D5CAB]">
+                <Bot size={22} />
+              </div>
+              <div>
+                <h2 className="text-base font-semibold text-slate-900">Your wedding assistant</h2>
+                <p className="mt-1 text-sm text-[#6B7A90]">
+                  I can suggest curated packages, help balance your budget, and take you straight to booking details.
+                </p>
+              </div>
+            </div>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {['Plan a 10M wedding', 'Show romantic photo packages', 'Find premium venues'].map((prompt) => (
+                <span
+                  key={prompt}
+                  className="rounded-full bg-[#F5F7FA] px-3 py-1 text-xs font-medium text-[#6B7A90]"
+                >
+                  {prompt}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <div className="mb-3 flex items-center justify-between">
+              <h2 className="text-sm font-semibold uppercase tracking-wide text-[#0D5CAB]">Suggested Packages</h2>
+              <button type="button" onClick={openPackages} className="text-xs font-semibold text-[#0D5CAB]">
+                View all
+              </button>
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              {aiSuggestions.map((pack) => (
+                <article
+                  key={pack.id}
+                  onClick={() => openPackageDetail(pack)}
+                  className="cursor-pointer overflow-hidden rounded-3xl border border-[#E8F1FB] bg-white shadow-[0_16px_32px_rgba(13,92,171,0.12)] transition-transform duration-150 hover:-translate-y-0.5"
+                >
+                  <img src={pack.image} alt={pack.title} className="h-24 w-full object-cover" />
+                  <div className="p-3">
+                    <h3 className="line-clamp-2 text-sm font-semibold text-slate-900">{pack.title}</h3>
+                    <p className="mt-1 text-[11px] text-[#6B7A90]">{pack.vendorName}</p>
+                    <p className="mt-3 text-base font-bold text-[#0D5CAB]">
+                      {moneyMMK.format(pack.priceMMK)}
+                      <span className="text-[10px] font-semibold text-[#0D5CAB]/60"> MMK</span>
+                    </p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          <div className="rounded-3xl bg-white p-5 shadow-[0_14px_30px_rgba(13,92,171,0.12)]">
+            <h2 className="text-sm font-semibold uppercase tracking-wide text-[#0D5CAB]">Budget Helper</h2>
+            <p className="mt-2 text-sm text-[#6B7A90]">
+              Pick a range and I will filter packages that fit your budget.
+            </p>
+            <div className="mt-4 grid gap-3">
+              {budgetPresets.map((preset) => (
+                <button
+                  key={preset.label}
+                  type="button"
+                  onClick={() => applyBudgetPreset(preset.min, preset.max)}
+                  className="flex items-center justify-between rounded-2xl border border-[#E8F1FB] bg-[#F8FAFF] px-4 py-3 text-left text-sm font-medium text-slate-700 shadow-[0_8px_18px_rgba(13,92,171,0.1)] transition hover:-translate-y-0.5"
+                >
+                  {preset.label}
+                  <ArrowRight size={16} className="text-[#0D5CAB]" />
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="rounded-3xl bg-white p-5 shadow-[0_14px_30px_rgba(13,92,171,0.12)]">
+            <h2 className="text-sm font-semibold uppercase tracking-wide text-[#0D5CAB]">Quick Actions</h2>
+            <div className="mt-4 flex gap-3">
+              <button
+                type="button"
+                onClick={openSelectionPage}
+                className="inline-flex flex-1 items-center justify-center rounded-full bg-gradient-to-r from-[#0D5CAB] to-[#1A73D9] py-3 text-sm font-semibold text-white shadow-[0_10px_20px_rgba(13,92,171,0.28)]"
+              >
+                Open Budget Builder
+              </button>
+              <button
+                type="button"
+                onClick={openPackages}
+                className="inline-flex flex-1 items-center justify-center rounded-full border border-[#E8F1FB] bg-white py-3 text-sm font-semibold text-[#0D5CAB]"
+              >
+                Browse Packages
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+    )
+  })()
+
   return (
     <div className="min-h-screen bg-[#F5F7FA]">
       {view === 'home' && homePage}
@@ -1732,7 +2431,10 @@ function App() {
       {view === 'vendorDetail' && vendorDetailPage}
       {view === 'selection' && selectionPage}
       {view === 'profile' && profilePage}
+      {view === 'orderHistory' && orderHistoryPage}
+      {view === 'orderDetail' && orderDetailPage}
       {view === 'saved' && savedPage}
+      {view === 'ai' && aiChatPage}
       {view === 'packageDetail' && packageDetailPage}
 
       <AnimatePresence>
@@ -1769,7 +2471,7 @@ function App() {
         )}
       </AnimatePresence>
 
-      {view === 'vendorDetail' && (
+      {(view === 'vendorDetail' || view === 'packages') && (
         <>
           <nav className="fixed bottom-4 left-1/2 z-40 w-full max-w-[480px] -translate-x-1/2 px-4 font-poppins">
             <div className="rounded-3xl border border-white/70 bg-white/85 px-5 pb-4 pt-7 shadow-[0_18px_40px_rgba(13,92,171,0.12)] backdrop-blur-lg">
