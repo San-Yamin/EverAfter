@@ -97,6 +97,7 @@ const MMK_MAX = 50_000_000
 const PRICE_STEP = 500_000
 
 const moneyMMK = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 })
+const moneyMMKDecimal = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 const shopNameHints = vendors.map((vendor) => vendor.name)
 
 const filterCategories = [
@@ -607,7 +608,6 @@ function App() {
     }
 
     setHomeSearchError('')
-    setHomeSearch(match.name)
     openVendorDetail(match)
   }
 
@@ -2340,35 +2340,37 @@ function App() {
   )
 
   const selectionPage = (() => {
+    const paymentPreviewItem = selectedPackages[0]
+
     if (paymentStep === 'success') {
       return (
-        <main className="mx-auto flex min-h-screen max-w-[480px] flex-col bg-white px-4 pb-10 pt-5">
-          <h1 className="text-2xl font-bold text-slate-900">Hotel Yangon</h1>
-          <p className="mt-4 text-sm font-semibold text-slate-800">Transaction Details</p>
+        <main className="mx-auto flex min-h-screen max-w-[480px] flex-col bg-white px-5 pb-7 pt-5">
+          <h1 className="text-3xl font-bold text-slate-900">Hotel Yangon</h1>
+          <p className="mt-5 text-sm font-semibold text-slate-800">Transaction Details</p>
 
-          <div className="mt-10 text-center">
-            <div className="mx-auto inline-flex h-16 w-16 items-center justify-center rounded-full bg-[#0D5CAB] text-white">
-              <Check size={34} />
+          <div className="mt-14 text-center">
+            <div className="mx-auto inline-flex h-20 w-20 items-center justify-center rounded-full bg-[#0D5CAB] text-white">
+              <Check size={38} />
             </div>
             <p className="mt-4 text-base font-medium text-slate-700">Payment Successful</p>
-            <p className="text-4xl font-bold text-slate-900">
-              -{moneyMMK.format(grandTotal)} <span className="text-sm font-semibold text-slate-500">Ks</span>
+            <p className="mt-1 text-[44px] font-semibold leading-none text-slate-900">
+              -{moneyMMKDecimal.format(grandTotal)} <span className="ml-1 text-base font-medium text-slate-500">Ks</span>
             </p>
           </div>
 
-          <div className="mt-8 border-t border-slate-200 pt-5 text-sm">
+          <div className="mt-12 border-t border-slate-200 pt-6 text-xs">
             {[
               ['Transaction Time', transactionTime],
               ['Transaction No.', transactionNo],
               ['Transaction Type', 'Online Payment'],
-              ['Transfer To', 'Hotel Yangon'],
-              ['Amount', `-${moneyMMK.format(grandTotal)} Ks`],
+              ['Transfer To', '7010092872618 - 91817628 Hotel Yangon'],
+              ['Amount', `-${moneyMMKDecimal.format(grandTotal)} Ks`],
               ['Service Fee', '0.00 Ks'],
-              ['Total Amount', `-${moneyMMK.format(grandTotal)} Ks`],
+              ['Total Amount', `-${moneyMMKDecimal.format(grandTotal)} Ks`],
             ].map(([label, value]) => (
-              <div key={label} className="mb-3 flex items-center justify-between gap-4 text-slate-600">
+              <div key={label} className="mb-2 flex items-center justify-between gap-4 text-slate-500">
                 <span>{label}</span>
-                <span className="font-semibold text-slate-900">{value}</span>
+                <span className="max-w-[57%] text-right font-medium text-slate-800">{value}</span>
               </div>
             ))}
           </div>
@@ -2376,7 +2378,7 @@ function App() {
           <button
             type="button"
             onClick={goHomeAfterPayment}
-            className="mt-auto inline-flex h-12 w-full items-center justify-center rounded-xl bg-[#0D5CAB] text-sm font-semibold text-white"
+            className="mt-auto inline-flex h-11 w-full items-center justify-center rounded-md bg-[#0D5CAB] text-sm font-semibold text-white"
           >
             Go to Home
           </button>
@@ -2580,16 +2582,18 @@ function App() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 z-[66] flex items-end bg-slate-900/40 p-4"
+              className="fixed inset-0 z-[66] flex items-center justify-center bg-slate-900/40 p-4"
+              onClick={closePaymentFlow}
             >
               <motion.div
-                initial={{ y: 28, opacity: 0 }}
+                initial={{ y: 22, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
-                exit={{ y: 28, opacity: 0 }}
+                exit={{ y: 22, opacity: 0 }}
                 transition={{ duration: 0.2, ease: 'easeOut' }}
-                className="w-full rounded-3xl bg-[#F4F4F7] p-4"
+                className="w-full max-w-[420px] rounded-2xl bg-[#F4F4F7] p-4"
+                onClick={(event) => event.stopPropagation()}
               >
-                <div className="mb-2 flex items-center justify-between">
+                <div className="mb-4 flex items-center justify-between">
                   <button
                     type="button"
                     onClick={closePaymentFlow}
@@ -2598,31 +2602,27 @@ function App() {
                   >
                     <X size={18} />
                   </button>
-
-                  <img src={getPackageImage(item)} alt={item.title} className="h-14 w-14 rounded-xl object-cover" />
-
-                  <div className="min-w-0 flex-1">
-                    <h3 className="truncate text-sm font-semibold text-slate-900">{item.title}</h3>
-                    <p className="truncate text-xs text-slate-600">{item.vendorName}</p>
-                    {!item.selected && <p className="mt-0.5 text-xs font-medium text-[#FF0000]">Deselected</p>}
                   <button type="button" className="text-sm font-semibold text-[#0D5CAB]">
                     Use Face ID
                   </button>
                 </div>
-                <p className="text-center text-sm text-slate-600">Pay for Hotel Yangon</p>
-                <p className="mt-1 text-center text-4xl font-semibold text-slate-900">
-                  {moneyMMK.format(grandTotal)} <span className="text-base font-medium text-slate-500">Ks</span>
+
+                <p className="text-center text-[15px] text-slate-700">Pay for Hotel Yangon</p>
+                <p className="mt-1 text-center text-[42px] font-semibold leading-none text-slate-900">
+                  {moneyMMKDecimal.format(grandTotal)} <span className="ml-1 text-base font-medium text-slate-500">Ks</span>
                 </p>
-                <div className="mt-5 space-y-3">
-                  <div className="flex items-center justify-between rounded-xl bg-white px-3 py-3 text-sm text-slate-600">
-                    <span>Discount Type</span>
+
+                <div className="mt-6 space-y-3">
+                  <div className="flex items-center justify-between rounded-lg bg-white px-3 py-3 text-sm text-slate-600">
+                    <span className="text-slate-500">Discount Type</span>
                     <span className="flex items-center gap-1 font-medium text-amber-600">
-                      200 Ks Gift Card <ChevronRight size={14} />
+                      200 Ks Gift Card... <ChevronRight size={14} />
                     </span>
                   </div>
-                  <div className="flex items-center justify-between rounded-xl bg-white px-3 py-3 text-sm text-slate-600">
-                    <span>Payment Method</span>
+                  <div className="flex items-center justify-between rounded-lg bg-white px-3 py-3 text-sm text-slate-600">
+                    <span className="text-slate-500">Payment Method</span>
                     <span className="flex items-center gap-1 font-medium text-slate-900">
+                      <span className="inline-flex h-2.5 w-2.5 rounded-full bg-[#0D5CAB]" />
                       Balance <ChevronRight size={14} />
                     </span>
                   </div>
@@ -2630,10 +2630,15 @@ function App() {
                 <button
                   type="button"
                   onClick={proceedToPin}
-                  className="mt-5 inline-flex h-11 w-full items-center justify-center rounded-xl bg-[#0D5CAB] text-sm font-semibold text-white"
+                  className="mt-4 inline-flex h-11 w-full items-center justify-center rounded-md bg-[#0D5CAB] text-sm font-semibold text-white"
                 >
                   Pay Now
                 </button>
+                {paymentPreviewItem && (
+                  <p className="mt-3 text-center text-xs text-slate-500">
+                    {paymentPreviewItem.title} by {paymentPreviewItem.vendorName}
+                  </p>
+                )}
               </motion.div>
             </motion.div>
           )}
@@ -2652,52 +2657,53 @@ function App() {
                 animate={{ y: 0, opacity: 1 }}
                 exit={{ y: 16, opacity: 0 }}
                 transition={{ duration: 0.2, ease: 'easeOut' }}
-                className="mx-auto mt-[20vh] w-[92%] max-w-[440px] rounded-2xl bg-white p-4"
+                className="mx-auto mt-[18vh] w-[92%] max-w-[440px] rounded-2xl bg-white p-4"
               >
-                <button
-                  type="button"
-                  onClick={closePaymentFlow}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-full text-slate-500"
-                  aria-label="Close PIN modal"
-                >
-                  <X size={18} />
-                </button>
-                <p className="text-center text-sm text-slate-600">Enter PIN</p>
+                <div className="mb-1 flex items-center justify-between">
+                  <button
+                    type="button"
+                    onClick={closePaymentFlow}
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-full text-slate-500"
+                    aria-label="Close PIN modal"
+                  >
+                    <X size={18} />
+                  </button>
+                  <p className="pr-2 text-sm text-slate-700">Enter PIN</p>
+                  <span className="h-8 w-8" />
+                </div>
                 <p className="mt-3 text-center text-sm text-slate-700">Pay for Hotel Yangon</p>
-                <p className="mt-1 text-center text-4xl font-semibold text-slate-900">
-                  {moneyMMK.format(grandTotal)} <span className="text-base font-medium text-slate-500">Ks</span>
+                <p className="mt-1 text-center text-[42px] font-semibold leading-none text-slate-900">
+                  {moneyMMKDecimal.format(grandTotal)} <span className="ml-1 text-base font-medium text-slate-500">Ks</span>
                 </p>
-                <div className="mt-5 flex items-center justify-center gap-2">
+                <div className="mt-6 flex items-center justify-center gap-2">
                   {Array.from({ length: 6 }).map((_, index) => (
                     <span
                       key={index}
-                      className={`h-4 w-8 rounded-sm ${index < pinCode.length ? 'bg-[#0D5CAB]' : 'bg-slate-200'}`}
+                      className={`h-6 w-7 rounded-sm ${index < pinCode.length ? 'bg-[#0D5CAB]' : 'bg-slate-200'}`}
                     />
                   ))}
                 </div>
               </motion.div>
 
-              <div className="fixed bottom-0 left-1/2 grid w-full max-w-[480px] -translate-x-1/2 grid-cols-3 bg-white text-3xl font-medium text-slate-800">
+              <div className="fixed bottom-0 left-1/2 grid w-full max-w-[480px] -translate-x-1/2 grid-cols-3 bg-white text-4xl font-normal text-slate-800">
                 {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((digit) => (
                   <button
                     key={digit}
                     type="button"
                     onClick={() => onPinKeyPress(String(digit))}
-                    className="h-16 border border-slate-100"
+                    className="h-[54px] border border-slate-100"
                   >
                     {digit}
                   </button>
                 ))}
-                <button type="button" className="h-16 border border-slate-100 text-base text-slate-400">
-                  .
-                </button>
-                <button type="button" onClick={() => onPinKeyPress('0')} className="h-16 border border-slate-100">
+                <div className="h-[54px] border border-slate-100 bg-slate-50" />
+                <button type="button" onClick={() => onPinKeyPress('0')} className="h-[54px] border border-slate-100">
                   0
                 </button>
                 <button
                   type="button"
                   onClick={() => onPinKeyPress('backspace')}
-                  className="h-16 border border-slate-100 text-sm font-semibold text-slate-500"
+                  className="h-[54px] border border-slate-100 text-sm font-medium text-slate-500"
                 >
                   Del
                 </button>
