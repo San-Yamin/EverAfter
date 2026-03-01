@@ -97,6 +97,7 @@ const MMK_MAX = 50_000_000
 const PRICE_STEP = 500_000
 
 const moneyMMK = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 })
+const shopNameHints = vendors.map((vendor) => vendor.name)
 
 const filterCategories = [
   'Photography',
@@ -174,7 +175,6 @@ const heroSlides = [
   },
 ]
 
-const searchPlaceholders = ['Search by shop...', 'Search by package...']
 
 const orderHistoryData: OrderItem[] = [
   {
@@ -243,6 +243,33 @@ const fallbackHeroImage =
       <circle cx="1120" cy="260" r="180" fill="rgba(13,92,171,0.1)"/>
     </svg>`,
   )
+
+const packageImageByCategory: Record<string, string> = {
+  Photography:
+    'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=80',
+  Venue:
+    'https://images.unsplash.com/photo-1465495976277-4387d4b0d799?auto=format&fit=crop&w=1400&q=80',
+  Decoration:
+    'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1400&q=80',
+  Catering:
+    'https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1400&q=80',
+  Entertainment:
+    'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1400&q=80',
+  Transportation:
+    'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1400&q=80',
+  Invitations:
+    'https://images.unsplash.com/photo-1487843499992-df13f8b3c66f?auto=format&fit=crop&w=1400&q=80',
+  Clothing:
+    'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1400&q=80',
+  Jewelry:
+    'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1400&q=80',
+  Honeymoon:
+    'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80',
+  Health:
+    'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1400&q=80',
+  Makeup:
+    'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1400&q=80',
+}
 
 const homeCategories: HomeCategoryItem[] = [
   { name: 'Bridal Beauty', icon: Sparkles },
@@ -318,6 +345,11 @@ const getFeatureIcon = (text: string) => {
 }
 
 const normalizeVendorPrice = (price: number) => (price < 10_000 ? price * 1000 : price)
+
+const getPackageImage = (pack: WeddingPackage) => {
+  const matchedCategory = pack.categories.find((category) => packageImageByCategory[category])
+  return packageImageByCategory[matchedCategory ?? ''] ?? pack.image ?? fallbackHeroImage
+}
 
 const buildVendorIncludes = (category: string, vendorCategory: string) => {
   if (vendorCategory === 'Groom Styling') {
@@ -430,7 +462,7 @@ const matchesVendorCategory = (vendor: Vendor, activeCategory: string) => {
   }
 
   if (activeCategory === 'Decoration') {
-    return ['Decor', 'Florist'].includes(vendor.category)
+    return vendor.category === 'Decor'
   }
 
   if (activeCategory === 'Entertainment') {
@@ -476,7 +508,7 @@ function App() {
   const [activeSlide, setActiveSlide] = useState(0)
   const [searchHintIndex, setSearchHintIndex] = useState(0)
   const [homeSearch, setHomeSearch] = useState('')
-  const [homeSearchFocused, setHomeSearchFocused] = useState(false)
+  const [homeSearchError, setHomeSearchError] = useState('')
 
   const [packageSearch, setPackageSearch] = useState('')
   const [isFilterOpen, setIsFilterOpen] = useState(false)
@@ -530,12 +562,54 @@ function App() {
   }, [])
 
   useEffect(() => {
+    if (shopNameHints.length === 0) return
     const searchTimer = window.setInterval(() => {
-      setSearchHintIndex((current) => (current + 1) % searchPlaceholders.length)
-    }, 3000)
+      setSearchHintIndex((current) => (current + 1) % shopNameHints.length)
+    }, 2400)
 
     return () => window.clearInterval(searchTimer)
   }, [])
+
+  const findBestVendorMatch = (query: string) => {
+    const normalized = query.trim().toLowerCase()
+    if (!normalized) return null
+
+    const candidates = vendors.filter((vendor) => {
+      const name = vendor.name.toLowerCase()
+      const category = vendor.category.toLowerCase()
+      return name.includes(normalized) || category.includes(normalized)
+    })
+
+    if (candidates.length === 0) return null
+
+    return candidates.sort((a, b) => {
+      const nameA = a.name.toLowerCase()
+      const nameB = b.name.toLowerCase()
+      const exactA = nameA === normalized
+      const exactB = nameB === normalized
+      if (exactA !== exactB) return exactA ? -1 : 1
+      const startsA = nameA.startsWith(normalized)
+      const startsB = nameB.startsWith(normalized)
+      if (startsA !== startsB) return startsA ? -1 : 1
+      return nameA.localeCompare(nameB)
+    })[0]
+  }
+
+  const handleHomeSearchSubmit = (event: React.FormEvent) => {
+    event.preventDefault()
+    const fallbackQuery = shopNameHints[searchHintIndex] ?? ''
+    const query = homeSearch.trim().length > 0 ? homeSearch : fallbackQuery
+    const match = findBestVendorMatch(query)
+
+    if (!match) {
+      setHomeSearchError('No shop found.')
+      return
+    }
+
+    setHomeSearchError('')
+    setHomeSearch(match.name)
+    openVendorDetail(match)
+  }
 
   useEffect(() => {
     if (view !== 'vendors') return
@@ -1000,33 +1074,31 @@ function App() {
             From <span className="font-semibold text-[#0D5CAB]">YES</span> to EverAfter
           </p>
 
-            <label className="relative mt-4 flex h-12 items-center rounded-2xl bg-white px-4 shadow-[0_8px_18px_rgba(13,92,171,0.16)]">
+          <form
+            onSubmit={handleHomeSearchSubmit}
+            className="relative mt-4 flex h-12 items-center rounded-2xl bg-white px-4 shadow-[0_8px_18px_rgba(13,92,171,0.16)]"
+          >
             <Search size={18} className="text-[#0D5CAB]" />
             <input
               value={homeSearch}
-              onChange={(event) => setHomeSearch(event.target.value)}
-              onFocus={() => setHomeSearchFocused(true)}
-              onBlur={() => setHomeSearchFocused(false)}
-              className="w-full bg-transparent pl-3 text-sm text-[#1F2937] outline-none"
-              aria-label="Search by shop or package"
+              onChange={(event) => {
+                setHomeSearch(event.target.value)
+                setHomeSearchError('')
+              }}
+              placeholder={shopNameHints[searchHintIndex] ?? 'Search shops...'}
+              className="w-full bg-transparent pl-3 text-sm text-[#1F2937] outline-none placeholder:text-slate-400"
+              aria-label="Search shops"
             />
-            {!homeSearch && !homeSearchFocused && (
-              <div className="pointer-events-none absolute left-11 right-4 text-sm text-slate-400">
-                <AnimatePresence mode="wait">
-                  <motion.span
-                    key={searchPlaceholders[searchHintIndex]}
-                    initial={{ opacity: 0, y: 5 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -5 }}
-                    transition={{ duration: 0.26, ease: 'easeOut' }}
-                    className="block"
-                  >
-                  {searchPlaceholders[searchHintIndex]}
-                  </motion.span>
-                </AnimatePresence>
-              </div>
-            )}
-          </label>
+            <button
+              type="submit"
+              className="ml-2 inline-flex h-8 items-center justify-center rounded-full bg-[#E8F1FB] px-3 text-xs font-semibold text-[#0D5CAB] transition hover:bg-[#D9E8FB]"
+            >
+              Search
+            </button>
+          </form>
+          {homeSearchError && (
+            <p className="mt-2 text-xs font-medium text-[#B91C1C]">{homeSearchError}</p>
+          )}
 
           <div className="mt-4 grid grid-cols-4 gap-3">
             {homeActions.map((item) => {
@@ -1386,7 +1458,7 @@ function App() {
               className="cursor-pointer overflow-hidden rounded-3xl border border-[#E8F1FB] bg-white shadow-[0_16px_32px_rgba(13,92,171,0.12)] transition-transform duration-150 hover:-translate-y-0.5"
             >
               <div className="relative">
-                <img src={pack.image} alt={pack.title} className="h-32 w-full object-cover" loading="lazy" />
+                <img src={getPackageImage(pack)} alt={pack.title} className="h-32 w-full object-cover" loading="lazy" />
                 <button
                   type="button"
                   onClick={(event) => {
@@ -1731,7 +1803,7 @@ function App() {
                     className="cursor-pointer overflow-hidden rounded-3xl border border-[#E8F1FB] bg-white shadow-[0_16px_32px_rgba(13,92,171,0.12)] transition-transform duration-150 hover:-translate-y-0.5"
                   >
                     <div className="relative">
-                      <img src={pack.image} alt={pack.title} className="h-32 w-full object-cover" loading="lazy" />
+                      <img src={getPackageImage(pack)} alt={pack.title} className="h-32 w-full object-cover" loading="lazy" />
                       <button
                         type="button"
                         onClick={(event) => {
@@ -1835,7 +1907,7 @@ function App() {
                 className="cursor-pointer overflow-hidden rounded-3xl border border-[#E8F1FB] bg-white shadow-[0_16px_32px_rgba(13,92,171,0.12)] transition-transform duration-150 hover:-translate-y-0.5"
               >
                 <div className="relative">
-                  <img src={pack.image} alt={pack.title} className="h-28 w-full object-cover" loading="lazy" />
+                  <img src={getPackageImage(pack)} alt={pack.title} className="h-28 w-full object-cover" loading="lazy" />
                   <button
                     type="button"
                     onClick={(event) => {
@@ -1883,7 +1955,7 @@ function App() {
     const ctaLabel = isHoneymoon ? 'Book Package' : isServiceDetail ? 'Book Now' : 'Add to Cart'
 
     const heroImages = [
-      pack.image,
+      getPackageImage(pack),
       heroSlides[1].image,
       heroSlides[2].image,
     ]
@@ -2526,6 +2598,13 @@ function App() {
                   >
                     <X size={18} />
                   </button>
+
+                  <img src={getPackageImage(item)} alt={item.title} className="h-14 w-14 rounded-xl object-cover" />
+
+                  <div className="min-w-0 flex-1">
+                    <h3 className="truncate text-sm font-semibold text-slate-900">{item.title}</h3>
+                    <p className="truncate text-xs text-slate-600">{item.vendorName}</p>
+                    {!item.selected && <p className="mt-0.5 text-xs font-medium text-[#FF0000]">Deselected</p>}
                   <button type="button" className="text-sm font-semibold text-[#0D5CAB]">
                     Use Face ID
                   </button>
@@ -2693,7 +2772,7 @@ function App() {
                   onClick={() => openPackageDetail(pack)}
                   className="cursor-pointer overflow-hidden rounded-3xl border border-[#E8F1FB] bg-white shadow-[0_16px_32px_rgba(13,92,171,0.12)] transition-transform duration-150 hover:-translate-y-0.5"
                 >
-                  <img src={pack.image} alt={pack.title} className="h-24 w-full object-cover" />
+                  <img src={getPackageImage(pack)} alt={pack.title} className="h-24 w-full object-cover" />
                   <div className="p-3">
                     <h3 className="line-clamp-2 text-sm font-semibold text-slate-900">{pack.title}</h3>
                     <p className="mt-1 text-[11px] text-[#6B7A90]">{pack.vendorName}</p>
