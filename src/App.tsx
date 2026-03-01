@@ -520,6 +520,7 @@ function App() {
   const [activeCategory, setActiveCategory] = useState('All')
   const [activeProfileModal, setActiveProfileModal] = useState<ProfileModalKey | null>(null)
   const [selectedPackageDetail, setSelectedPackageDetail] = useState<(typeof weddingPackages)[number] | null>(null)
+  const [detailSlideIndex, setDetailSlideIndex] = useState(0)
   const [selectedOrder, setSelectedOrder] = useState<OrderItem | null>(null)
   const [openAccordions, setOpenAccordions] = useState<Record<string, boolean>>({
     about: true,
@@ -631,6 +632,21 @@ function App() {
     prevViewRef.current = view
   }, [preserveScrollViews, view])
 
+  useEffect(() => {
+    if (view !== 'home') return
+    setHomeSearch('')
+    setHomeSearchError('')
+  }, [view])
+
+  useEffect(() => {
+    if (view !== 'packageDetail') return
+    const slideTimer = window.setInterval(() => {
+      setDetailSlideIndex((current) => (current + 1) % 3)
+    }, 4200)
+
+    return () => window.clearInterval(slideTimer)
+  }, [view, selectedPackageDetail?.id])
+
   const triggerCalculatorRipple = () => {
     const id = Date.now()
     setRipples((current) => [...current, id])
@@ -709,6 +725,7 @@ function App() {
 
   const openPackageDetail = (pack: (typeof weddingPackages)[number]) => {
     setSelectedPackageDetail(pack)
+    setDetailSlideIndex(0)
     setOpenAccordions({
       about: true,
       deliverables: false,
@@ -1085,10 +1102,25 @@ function App() {
                 setHomeSearch(event.target.value)
                 setHomeSearchError('')
               }}
-              placeholder={shopNameHints[searchHintIndex] ?? 'Search shops...'}
               className="w-full bg-transparent pl-3 text-sm text-[#1F2937] outline-none placeholder:text-slate-400"
               aria-label="Search shops"
             />
+            {!homeSearch && (
+              <div className="pointer-events-none absolute left-11 right-20 text-sm text-slate-400">
+                <AnimatePresence mode="wait">
+                  <motion.span
+                    key={shopNameHints[searchHintIndex] ?? 'Search shops...'}
+                    initial={{ opacity: 0, y: 4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    transition={{ duration: 0.35, ease: 'easeOut' }}
+                    className="block"
+                  >
+                    {shopNameHints[searchHintIndex] ?? 'Search shops...'}
+                  </motion.span>
+                </AnimatePresence>
+              </div>
+            )}
             <button
               type="submit"
               className="ml-2 inline-flex h-8 items-center justify-center rounded-full bg-[#E8F1FB] px-3 text-xs font-semibold text-[#0D5CAB] transition hover:bg-[#D9E8FB]"
@@ -1954,11 +1986,7 @@ function App() {
     const detailTitle = isServiceDetail ? 'Service Detail' : 'Package Detail'
     const ctaLabel = isHoneymoon ? 'Book Package' : isServiceDetail ? 'Book Now' : 'Add to Cart'
 
-    const heroImages = [
-      getPackageImage(pack),
-      heroSlides[1].image,
-      heroSlides[2].image,
-    ]
+    const heroImages = [getPackageImage(pack), heroSlides[1].image, heroSlides[2].image]
 
     const serviceIncludes = [
       ...pack.includes,
@@ -2008,7 +2036,7 @@ function App() {
           <article className="overflow-hidden rounded-3xl bg-white shadow-[0_18px_36px_rgba(13,92,171,0.12)]">
             <div className="relative">
               <img
-                src={heroImages[0]}
+                src={heroImages[detailSlideIndex % heroImages.length]}
                 alt={pack.title}
                 className="h-64 w-full object-cover"
                 onError={(event) => {
@@ -2020,7 +2048,9 @@ function App() {
                 {heroImages.map((_, index) => (
                   <span
                     key={index}
-                    className={`h-1.5 w-1.5 rounded-full ${index === 0 ? 'w-5 bg-white' : 'bg-white/60'}`}
+                    className={`h-1.5 w-1.5 rounded-full ${
+                      index === detailSlideIndex ? 'w-5 bg-white' : 'bg-white/60'
+                    }`}
                   />
                 ))}
               </div>
