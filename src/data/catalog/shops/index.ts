@@ -5,10 +5,12 @@ import { clothingFashionShops } from './clothing-fashion'
 import { decorationFloralShops } from './decoration-floral'
 import { entertainmentHostingShops } from './entertainment-hosting'
 import { healthFitnessShops } from './health-fitness'
+import { honeymoonShops } from './honeymoon'
 import { invitationShops } from './invitations'
 import { jewelryShops } from './jewelry'
 import { photographyShops } from './photography'
 import { transportationShops } from './transportation'
+import { venueShops } from './venue'
 
 const normalizeShop = (shop: {
   id: string
@@ -43,8 +45,10 @@ export const shops: Shop[] = [
   ...decorationFloralShops,
   ...entertainmentHostingShops,
   ...healthFitnessShops,
+  ...honeymoonShops,
   ...invitationShops,
   ...jewelryShops,
   ...photographyShops,
   ...transportationShops,
+  ...venueShops,
 ].map(normalizeShop)

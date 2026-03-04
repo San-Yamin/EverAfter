@@ -382,12 +382,12 @@ function App() {
       Decoration: ['deco-floral', 'decoration-floral'],
       Entertainment: ['entertainment-hosting'],
       Health: ['health-fitness'],
-      Honeymoon: ['honeymoon-travel'],
+      Honeymoon: ['honeymoon-travel', 'honeymoon'],
       Invitations: ['favors-invitations'],
       Jewelry: ['jewelry'],
       Photography: ['photo-video', 'photography'],
       Transportation: ['transportation'],
-      Venue: ['venue-setup'],
+      Venue: ['venue-setup', 'venue'],
     }
 
     const mappedIds = categoryMap[activeTab] ?? []
@@ -771,20 +771,49 @@ function App() {
     },
     faq: {
       title: 'FAQ',
-      content: (
-        <div className="space-y-2 text-sm text-slate-700">
-          <p>
-            <span className="font-semibold text-slate-900">How do I book?</span> Select a package or vendor, then complete KBZPay
-            checkout.
-          </p>
-          <p>
-            <span className="font-semibold text-slate-900">Can I cancel?</span> Yes, based on vendor cancellation terms.
-          </p>
-          <p>
-            <span className="font-semibold text-slate-900">How do I contact support?</span> Use in-app chat from the bookings page.
-          </p>
-        </div>
-      ),
+        content: (
+  <div className="space-y-2 text-sm text-slate-700">
+    <p>
+      <span className="font-semibold text-slate-900">How do I book a service?</span> Open a shop, choose a package, review the
+      details, then tap <span className="font-medium">Book Now</span> and complete the payment through KBZPay.
+    </p>
+
+    <p>
+      <span className="font-semibold text-slate-900">Do I need to pay a deposit?</span> Yes. Most vendors require a deposit
+      (usually 30–40%) to confirm your booking. The remaining balance is paid before the event date.
+    </p>
+
+    <p>
+      <span className="font-semibold text-slate-900">Can I customize packages?</span> Some vendors allow add-ons such as
+      decoration upgrades, extra services, or extended hours. These options appear on the package detail page.
+    </p>
+
+    <p>
+      <span className="font-semibold text-slate-900">Can I cancel or change my booking?</span> Yes, depending on the vendor’s
+      cancellation policy. Refund eligibility varies based on how many days before the event you cancel.
+    </p>
+
+    <p>
+      <span className="font-semibold text-slate-900">How do I check vendor availability?</span> Select your preferred package
+      and choose an event date during booking. The system will notify you if the vendor is unavailable.
+    </p>
+
+    <p>
+      <span className="font-semibold text-slate-900">What does “Verified Vendor” mean?</span> Verified vendors have completed
+      identity and business verification checks to ensure reliable services and secure transactions.
+    </p>
+
+    <p>
+      <span className="font-semibold text-slate-900">Where can I see my bookings?</span> You can view all your confirmed
+      bookings and payment receipts in <span className="font-medium">Profile → Order History</span>.
+    </p>
+
+    <p>
+      <span className="font-semibold text-slate-900">How do I contact support?</span> Use the in-app chat from the booking
+      page or vendor page to communicate with the vendor or support team.
+    </p>
+  </div>
+),
     },
   }
 

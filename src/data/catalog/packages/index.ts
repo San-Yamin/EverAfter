@@ -5,10 +5,12 @@ import { clothingFashionPackages } from './clothing-fashion'
 import { decorationFloralPackages } from './decoration-floral'
 import { entertainmentHostingPackages } from './entertainment-hosting'
 import { healthFitnessPackages } from './health-fitness'
+import { honeymoonPackages } from './honeymoon'
 import { invitationPackages } from './invitations'
 import { jewelryPackages } from './jewelry'
 import { photographyPackages } from './photography'
 import { transportationPackages } from './transportation'
+import { venuePackages } from './venue'
 
 const normalizePackage = (pkg: {
   id: string
@@ -69,10 +71,12 @@ export const packages: Package[] = [
   ...decorationFloralPackages,
   ...entertainmentHostingPackages,
   ...healthFitnessPackages,
+  ...honeymoonPackages,
   ...invitationPackages,
   ...jewelryPackages,
   ...photographyPackages,
   ...transportationPackages,
+  ...venuePackages,
 ].map(normalizePackage)
 
 export const getPackagesByShopId = (shopId: string) => packages.filter((item) => item.shopId === shopId)
