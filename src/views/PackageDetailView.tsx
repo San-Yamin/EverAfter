@@ -162,9 +162,10 @@ export function PackageDetailView({
           <AddOnGroups
             groups={pkg.addOnGroups}
             selected={selectedServiceOptions}
-            onToggle={(id) => {
+            onSelect={(groupItemIds, id) => {
               setSelectedServiceOptions((current) => ({
                 ...current,
+                ...Object.fromEntries(groupItemIds.map((groupId) => [groupId, false])),
                 [id]: !current[id],
               }))
             }}
