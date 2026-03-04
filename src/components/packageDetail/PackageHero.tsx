@@ -32,9 +32,6 @@ export function PackageHero({ pkg, detailSlideIndex, fallbackHeroImage }: Packag
             <CheckCircle2 size={12} /> Verified
           </div>
         )}
-        <div className="absolute right-4 top-4 inline-flex items-center gap-2 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-[#0D5CAB]">
-          {pkg.tagline}
-        </div>
       </div>
     </article>
   )

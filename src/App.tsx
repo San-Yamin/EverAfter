@@ -39,8 +39,8 @@ import { AiView } from './views/AiView'
 import { OrderHistoryView } from './views/OrderHistoryView'
 import { OrderDetailView } from './views/OrderDetailView'
 import { categories } from './data/catalog/categories'
-import { matchesVendorCategory, shops } from './data/catalog/shops'
-import { getPackagesByShopId, packages as catalogPackages } from './data/catalog/packages'
+import { shops } from './data/catalog/shops'
+import { packages as catalogPackages } from './data/catalog/packages'
 import type { Package as CatalogPackage, Shop } from './types/catalog'
 
 type View =
@@ -371,6 +371,35 @@ function App() {
     return () => window.clearInterval(slideTimer)
   }, [view, selectedPackageDetail?.id])
 
+  const matchesVendorCategoryTab = (shop: Shop, activeTab: string) => {
+    if (activeTab === 'All') return true
+    if (activeTab === 'Bridal Beauty') return shop.categoryId === 'bridal-beauty'
+    if (activeTab === 'Catering') return shop.categoryId === 'catering-cake'
+
+    const categoryMap: Record<string, string[]> = {
+      Catering: ['catering-cake'],
+      Clothing: ['clothing-fashion'],
+      Decoration: ['deco-floral', 'decoration-floral'],
+      Entertainment: ['entertainment-hosting'],
+      Health: ['health-fitness'],
+      Honeymoon: ['honeymoon-travel'],
+      Invitations: ['favors-invitations'],
+      Jewelry: ['jewelry'],
+      Photography: ['photo-video', 'photography'],
+      Transportation: ['transportation'],
+      Venue: ['venue-setup'],
+    }
+
+    const mappedIds = categoryMap[activeTab] ?? []
+    if (mappedIds.length > 0) {
+      return mappedIds.includes(shop.categoryId)
+    }
+
+    const label = shop.vendorCategoryLabel.toLowerCase()
+    const active = activeTab.toLowerCase()
+    return label.includes(active) || active.includes(label)
+  }
+
   const findBestVendorMatch = (query: string) => {
     const normalized = query.trim().toLowerCase()
     if (!normalized) return null
@@ -508,7 +537,7 @@ function App() {
     const query = vendorSearch.trim().toLowerCase()
 
     return shops.filter((shop) => {
-      const categoryMatch = matchesVendorCategory(shop, activeCategory)
+      const categoryMatch = matchesVendorCategoryTab(shop, activeCategory)
       const searchMatch = query.length === 0 || shop.name.toLowerCase().includes(query)
 
       return categoryMatch && searchMatch
@@ -517,7 +546,13 @@ function App() {
 
   const vendorPackages = useMemo(() => {
     if (!selectedVendor) return []
-    return getPackagesByShopId(selectedVendor.id)
+    const directMatchByShop = catalogPackages.filter((pack) => pack.shopId === selectedVendor.id)
+    if (directMatchByShop.length > 0) return directMatchByShop
+
+    const directMatchByName = catalogPackages.filter((pack) => pack.vendorName === selectedVendor.name)
+    if (directMatchByName.length > 0) return directMatchByName
+
+    return []
   }, [selectedVendor])
 
   const appliedFilterCount = useMemo(() => {
