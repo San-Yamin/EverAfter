@@ -15,6 +15,7 @@ type PackagesViewProps = {
   appliedFilterCount: number
   filteredPackages: Package[]
   openPackageDetail: (pack: Package) => void
+  onBookPackage: (pack: Package) => void
   getPackageImage: (pack: Package) => string
   toggleSavedPackage: (pack: Package) => void
   isPackageSaved: (packId: string) => boolean
@@ -40,6 +41,7 @@ export function PackagesView({
   appliedFilterCount,
   filteredPackages,
   openPackageDetail,
+  onBookPackage,
   getPackageImage,
   toggleSavedPackage,
   isPackageSaved,
@@ -101,7 +103,7 @@ export function PackagesView({
           </div>
         )}
 
-        <section className="grid grid-cols-2 gap-4 px-5 pt-4">
+        <section className="grid grid-cols-1 items-start gap-6 px-5 pt-4 md:grid-cols-2 lg:grid-cols-3">
           {filteredPackages.length === 0 && (
             <article className="col-span-2 rounded-2xl bg-white p-5 text-center text-sm text-slate-600 shadow-sm">
               No packages found for your current search and filters.
@@ -112,54 +114,60 @@ export function PackagesView({
             <article
               key={pack.id}
               onClick={() => openPackageDetail(pack)}
-              className="cursor-pointer overflow-hidden rounded-3xl border border-[#E8F1FB] bg-white shadow-[0_16px_32px_rgba(13,92,171,0.12)] transition-transform duration-150 hover:-translate-y-0.5"
+              className="cursor-pointer overflow-hidden rounded-2xl border border-[#E8F1FB] bg-white shadow-lg transition-transform duration-150 hover:-translate-y-0.5"
             >
-              <div className="relative">
-                <img src={getPackageImage(pack)} alt={pack.title} className="h-32 w-full object-cover" loading="lazy" />
-                <button
-                  type="button"
-                  onClick={(event) => {
-                    event.stopPropagation()
-                    toggleSavedPackage(pack)
-                  }}
-                  className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#E8F1FB]/90 text-[#0D5CAB] shadow-sm"
-                  aria-label="Favorite package"
-                >
-                  <Heart size={16} className={isPackageSaved(pack.id) ? 'fill-[#0D5CAB]/20 text-[#0D5CAB]' : 'text-[#0D5CAB]'} />
-                </button>
+              <div className="relative h-48 overflow-hidden">
+                <img src={getPackageImage(pack)} alt={pack.title} className="h-full w-full object-cover" loading="lazy" />
+                <div className="absolute right-3 top-3">
+                  <button
+                    type="button"
+                    onClick={(event) => {
+                      event.stopPropagation()
+                      toggleSavedPackage(pack)
+                    }}
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#E8F1FB]/90 text-[#0D5CAB] shadow-sm"
+                    aria-label="Favorite package"
+                  >
+                    <Heart size={16} className={isPackageSaved(pack.id) ? 'fill-[#0D5CAB]/20 text-[#0D5CAB]' : 'text-[#0D5CAB]'} />
+                  </button>
+                </div>
               </div>
 
               <div className="p-3">
-                <h3 className="line-clamp-2 text-sm font-semibold leading-snug text-slate-900">{pack.title}</h3>
-                <div className="mt-1 flex flex-wrap items-center gap-1 text-[11px] text-[#6B7A90]">
-                  <span>{pack.vendorName}</span>
-                  {pack.verified && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-[#E8F1FB] px-2 py-0.5 text-[10px] font-semibold text-[#0D5CAB]">
-                      <CheckCircle2 size={10} /> Verified
-                    </span>
-                  )}
+                <div className="p-1">
+                  <h3 className="line-clamp-2 text-sm font-semibold leading-snug text-slate-900">{pack.title}</h3>
+                  <div className="mt-1 flex flex-wrap items-center gap-1 text-[11px] text-[#6B7A90]">
+                    <span>{pack.vendorName}</span>
+                    {pack.verified && (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[#E8F1FB] px-2 py-0.5 text-[10px] font-semibold text-[#0D5CAB]">
+                        <CheckCircle2 size={10} /> Verified
+                      </span>
+                    )}
+                  </div>
+
+                  <ul className="mt-2 space-y-1.5 text-[11px] font-medium text-[#6B7A90]">
+                    {(pack.includesGroups[0]?.items ?? []).slice(0, 2).map((item) => (
+                      <li key={item} className="line-clamp-2">{item}</li>
+                    ))}
+                  </ul>
                 </div>
 
-                <ul className="mt-2 space-y-1.5 text-[11px] font-medium text-[#6B7A90]">
-                  {(pack.includesGroups[0]?.items ?? []).slice(0, 2).map((item) => (
-                    <li key={item} className="line-clamp-2">{item}</li>
-                  ))}
-                </ul>
-
-                <div className="mt-4 flex items-center justify-between">
-                  <p className="text-lg font-bold text-[#0D5CAB]">
+                <div className="p-1 pt-0">
+                  <div className="mb-3 text-lg font-bold text-[#0D5CAB]">
                     {formatMMK(pack.priceMMK)}
                     <span className="text-[10px] font-semibold text-[#0D5CAB]/60"> MMK</span>
-                  </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={(event) => {
+                      event.stopPropagation()
+                      onBookPackage(pack)
+                    }}
+                    className="inline-flex h-9 w-full items-center justify-center rounded-full bg-gradient-to-r from-[#0D5CAB] to-[#1A73D9] text-xs font-semibold text-white shadow-[0_10px_20px_rgba(13,92,171,0.28)] transition-transform duration-150 hover:scale-[1.01] active:scale-[0.98]"
+                  >
+                    Book
+                  </button>
                 </div>
-
-                <button
-                  type="button"
-                  onClick={(event) => event.stopPropagation()}
-                  className="mt-3 inline-flex h-9 w-full items-center justify-center rounded-full bg-gradient-to-r from-[#0D5CAB] to-[#1A73D9] text-xs font-semibold text-white shadow-[0_10px_20px_rgba(13,92,171,0.28)] transition-transform duration-150 hover:scale-[1.01] active:scale-[0.98]"
-                >
-                  Add to Cart
-                </button>
               </div>
             </article>
           ))}

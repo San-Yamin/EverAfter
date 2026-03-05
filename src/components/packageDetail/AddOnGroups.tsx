@@ -3,7 +3,7 @@ import type { AddOnGroup } from '../../types/catalog'
 type AddOnGroupsProps = {
   groups: AddOnGroup[]
   selected: Record<string, boolean>
-  onSelect: (groupItemIds: string[], id: string) => void
+  onSelect: (id: string) => void
   formatMMK: (value: number) => string
 }
 
@@ -18,24 +18,22 @@ export function AddOnGroups({ groups, selected, onSelect, formatMMK }: AddOnGrou
             <div className="mt-2 space-y-2">
               {group.items.map((item) => {
                 const checked = !!selected[item.id]
-                const groupItemIds = group.items.map((groupItem) => groupItem.id)
                 return (
                   <button
                     key={item.id}
                     type="button"
-                    onClick={() => onSelect(groupItemIds, item.id)}
+                    onClick={() => onSelect(item.id)}
                     className={`flex w-full items-center justify-between rounded-2xl border px-4 py-3 text-sm font-medium transition ${
                       checked ? 'border-[#0D5CAB]/40 bg-[#E8F1FB] text-[#0D5CAB]' : 'border-[#E8F1FB] bg-white text-slate-700'
                     }`}
                   >
                     <span>{item.name}</span>
                     <span className="inline-flex items-center gap-2">
-                      <span className="text-xs font-semibold">+{formatMMK(item.addPriceMMK)} MMK</span>
+                      <span className="text-xs font-semibold">+{formatMMK(item.addPriceMMK ?? 0)} MMK</span>
                       <input
-                        type="radio"
-                        name={group.title}
+                        type="checkbox"
                         checked={checked}
-                        onChange={() => onSelect(groupItemIds, item.id)}
+                        onChange={() => onSelect(item.id)}
                         className="h-6 w-6 accent-[#0D5CAB]"
                       />
                     </span>

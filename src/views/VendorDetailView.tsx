@@ -6,6 +6,7 @@ type VendorDetailViewProps = {
   selectedVendor: Shop | null
   vendorPackages: Package[]
   openPackageDetail: (pack: Package) => void
+  onBookPackage: (pack: Package) => void
   getPackageImage: (pack: Package) => string
   toggleSavedPackage: (pack: Package) => void
   isPackageSaved: (packId: string) => boolean
@@ -17,6 +18,7 @@ export function VendorDetailView({
   selectedVendor,
   vendorPackages,
   openPackageDetail,
+  onBookPackage,
   getPackageImage,
   toggleSavedPackage,
   isPackageSaved,
@@ -68,7 +70,7 @@ export function VendorDetailView({
               <span className="text-xs text-slate-500">Curated essentials.</span>
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-2 items-start gap-4">
               {vendorPackages.length === 0 ? (
                 <div className="col-span-2 rounded-2xl bg-white p-4 text-center text-sm text-slate-600 shadow-[0_12px_24px_rgba(13,92,171,0.1)]">
                   No curated packages match this shop yet.
@@ -96,35 +98,40 @@ export function VendorDetailView({
                     </div>
 
                     <div className="p-3">
-                      <h3 className="line-clamp-2 text-sm font-semibold leading-snug text-slate-900">{pack.title}</h3>
-                      <div className="mt-1 flex flex-wrap items-center gap-1 text-[11px] text-[#6B7A90]">
-                        <span>{pack.vendorName}</span>
-                        {pack.verified && (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-[#E8F1FB] px-2 py-0.5 text-[10px] font-semibold text-[#0D5CAB]">
-                            <CheckCircle2 size={10} /> Verified
-                          </span>
-                        )}
-                      </div>
+                      <div>
+                        <h3 className="line-clamp-2 text-sm font-semibold leading-snug text-slate-900">{pack.title}</h3>
+                        <div className="mt-1 flex flex-wrap items-center gap-1 text-[11px] text-[#6B7A90]">
+                          <span>{pack.vendorName}</span>
+                          {pack.verified && (
+                            <span className="inline-flex items-center gap-1 rounded-full bg-[#E8F1FB] px-2 py-0.5 text-[10px] font-semibold text-[#0D5CAB]">
+                              <CheckCircle2 size={10} /> Verified
+                            </span>
+                          )}
+                        </div>
 
-                      <ul className="mt-2 space-y-1.5 text-[11px] font-medium text-[#6B7A90]">
-                        {(pack.includesGroups[0]?.items ?? []).slice(0, 2).map((item) => (
-                          <li key={item} className="line-clamp-2">{item}</li>
-                        ))}
-                      </ul>
+                        <ul className="mt-2 space-y-1.5 text-[11px] font-medium text-[#6B7A90]">
+                          {(pack.includesGroups[0]?.items ?? []).slice(0, 2).map((item) => (
+                            <li key={item} className="line-clamp-2">{item}</li>
+                          ))}
+                        </ul>
 
-                      <div className="mt-4 flex items-center justify-between">
-                        <p className="text-lg font-bold text-[#0D5CAB]">
-                          {formatMMK(pack.priceMMK)}
-                          <span className="text-[10px] font-semibold text-[#0D5CAB]/60"> MMK</span>
-                        </p>
+                        <div className="mt-4 flex items-center justify-between">
+                          <p className="text-lg font-bold text-[#0D5CAB]">
+                            {formatMMK(pack.priceMMK)}
+                            <span className="text-[10px] font-semibold text-[#0D5CAB]/60"> MMK</span>
+                          </p>
+                        </div>
                       </div>
 
                       <button
                         type="button"
-                        onClick={(event) => event.stopPropagation()}
+                        onClick={(event) => {
+                          event.stopPropagation()
+                          onBookPackage(pack)
+                        }}
                         className="mt-3 inline-flex h-9 w-full items-center justify-center rounded-full bg-gradient-to-r from-[#0D5CAB] to-[#1A73D9] text-xs font-semibold text-white shadow-[0_10px_20px_rgba(13,92,171,0.28)] transition-transform duration-150 hover:scale-[1.01] active:scale-[0.98]"
                       >
-                        Add to Cart
+                        Book
                       </button>
                     </div>
                   </article>

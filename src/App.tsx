@@ -35,13 +35,17 @@ import { VendorDetailView } from './views/VendorDetailView'
 import { SelectionView } from './views/SelectionView'
 import { ProfileView } from './views/ProfileView'
 import { SavedView } from './views/SavedView'
-import { AiView } from './views/AiView'
 import { OrderHistoryView } from './views/OrderHistoryView'
 import { OrderDetailView } from './views/OrderDetailView'
+import { AssistantWidget } from './components/assistant/AssistantWidget'
+import { Toast } from './components/ui/Toast'
 import { categories } from './data/catalog/categories'
 import { shops } from './data/catalog/shops'
 import { packages as catalogPackages } from './data/catalog/packages'
 import type { Package as CatalogPackage, Shop } from './types/catalog'
+import { getAssistantEnabled, setAssistantEnabled } from './features/assistant/storage'
+import { addToBudgetCart, BUDGET_CART_STORAGE_KEY, getBudgetCart, type BudgetCartItem } from './features/budgetCart/storage'
+import { useBudgetCartToast } from './hooks/useBudgetCartToast'
 
 type View =
   | 'home'
@@ -252,6 +256,14 @@ const itemVariants = {
   show: { opacity: 1, y: 0 },
 }
 
+const buildSelectedPackagesFromBudgetCart = (): SelectedPackage[] => {
+  const packageMap = new Map(catalogPackages.map((pack) => [pack.id, pack]))
+  return getBudgetCart()
+    .map((item) => packageMap.get(item.id))
+    .filter((pack): pack is CatalogPackage => Boolean(pack))
+    .map((pack) => ({ ...pack, selected: true }))
+}
+
 function App() {
   const categoryNameToId = useMemo(() => Object.fromEntries(categories.map((category) => [category.name, category.id])), [])
   const filterCategories = useMemo(() => categories.map((category) => category.name), [])
@@ -277,6 +289,9 @@ function App() {
   const [isFilterOpen, setIsFilterOpen] = useState(false)
   const [appliedFilters, setAppliedFilters] = useState<FilterState>(initialFilters)
   const [draftFilters, setDraftFilters] = useState<FilterState>(initialFilters)
+  const [assistantPackageCategoryId, setAssistantPackageCategoryId] = useState<string | null>(null)
+  const [assistantEnabled, setAssistantEnabledState] = useState<boolean>(() => getAssistantEnabled())
+  const [assistantOpen, setAssistantOpen] = useState(false)
 
   const [vendorSearch, setVendorSearch] = useState('')
   const [activeCategory, setActiveCategory] = useState('All')
@@ -300,9 +315,7 @@ function App() {
   const [selectedRental, setSelectedRental] = useState<'Rent' | 'Buy'>('Rent')
   const [selectedTravelMonth, setSelectedTravelMonth] = useState('November 2026')
 
-  const [selectedPackages, setSelectedPackages] = useState<SelectedPackage[]>(
-    catalogPackages.slice(0, 5).map((item) => ({ ...item, selected: true })),
-  )
+  const [selectedPackages, setSelectedPackages] = useState<SelectedPackage[]>(() => buildSelectedPackagesFromBudgetCart())
   const [savedPackages, setSavedPackages] = useState<CatalogPackage[]>([])
   const [isRecalculating, setIsRecalculating] = useState(false)
   const [hasCalculated, setHasCalculated] = useState(false)
@@ -312,6 +325,7 @@ function App() {
   const [pinCode, setPinCode] = useState('')
   const [transactionNo, setTransactionNo] = useState('01003877277368126989')
   const [transactionTime, setTransactionTime] = useState('07/08/2025 21:25:34')
+  const { open: toastOpen, message: toastMessage } = useBudgetCartToast()
   const vendorTabRefs = useRef<Record<string, HTMLButtonElement | null>>({})
   const vendorTabContainerRef = useRef<HTMLDivElement | null>(null)
   const scrollPositionsRef = useRef<Record<string, number>>({})
@@ -370,6 +384,31 @@ function App() {
 
     return () => window.clearInterval(slideTimer)
   }, [view, selectedPackageDetail?.id])
+
+  const syncBudgetCartSelection = () => {
+    setSelectedPackages(buildSelectedPackagesFromBudgetCart())
+  }
+
+  useEffect(() => {
+    syncBudgetCartSelection()
+
+    const onAdded = () => {
+      syncBudgetCartSelection()
+    }
+
+    const onStorage = (event: StorageEvent) => {
+      if (event.key && event.key !== BUDGET_CART_STORAGE_KEY) return
+      syncBudgetCartSelection()
+    }
+
+    window.addEventListener('everafter:budgetcart-added', onAdded as EventListener)
+    window.addEventListener('storage', onStorage)
+
+    return () => {
+      window.removeEventListener('everafter:budgetcart-added', onAdded as EventListener)
+      window.removeEventListener('storage', onStorage)
+    }
+  }, [])
 
   const matchesVendorCategoryTab = (shop: Shop, activeTab: string) => {
     if (activeTab === 'All') return true
@@ -463,8 +502,15 @@ function App() {
   }
 
   const openSaved = () => goTo('saved')
-  const openPackages = () => goTo('packages')
-  const openAIChat = () => goTo('ai')
+  const openPackages = () => {
+    setAssistantPackageCategoryId(null)
+    goTo('packages')
+  }
+  const openAIChat = () => {
+    setAssistantEnabled(true)
+    setAssistantEnabledState(true)
+    setAssistantOpen(true)
+  }
   const openProfile = () => goTo('profile')
   const openOrderHistory = () => goTo('orderHistory')
 
@@ -514,11 +560,50 @@ function App() {
     goTo('packageDetail')
   }
 
+  const handleBookPackage = (pack: CatalogPackage) => {
+    const bookingMeta = (
+      pack as CatalogPackage & {
+        meta?: {
+          basePriceMMK?: number
+          computedTotalMMK?: number
+          selectedAddOns?: { id: string; label: string; price: number }[]
+        }
+      }
+    ).meta
+
+    const item: BudgetCartItem = {
+      id: pack.id,
+      title: pack.title,
+      categoryId: pack.categoryId,
+      vendorName: pack.vendorName,
+      price: bookingMeta?.computedTotalMMK ?? pack.priceMMK,
+      basePrice: bookingMeta?.basePriceMMK ?? pack.priceMMK,
+      computedTotal: bookingMeta?.computedTotalMMK ?? pack.priceMMK,
+      selectedAddOns: bookingMeta?.selectedAddOns,
+      imageUrl: getPackageImage(pack),
+      addedAt: Date.now(),
+    }
+
+    const alreadyAdded = getBudgetCart().some((entry) => entry.id === item.id)
+    addToBudgetCart(item)
+    syncBudgetCartSelection()
+
+    window.dispatchEvent(
+      new CustomEvent('everafter:budgetcart-added', {
+        detail: {
+          item,
+          added: !alreadyAdded,
+        },
+      }),
+    )
+  }
+
   const filteredPackages = useMemo(() => {
     const query = packageSearch.trim().toLowerCase()
 
     return catalogPackages.filter((item) => {
       const inPriceRange = item.priceMMK >= appliedFilters.priceRange[0] && item.priceMMK <= appliedFilters.priceRange[1]
+      const inAssistantCategory = assistantPackageCategoryId === null || item.categoryId === assistantPackageCategoryId
       const inCategory =
         appliedFilters.categories.length === 0 ||
         appliedFilters.categories.some((selectedName) => item.categoryId === categoryNameToId[selectedName])
@@ -529,9 +614,9 @@ function App() {
         item.vendorName.toLowerCase().includes(query) ||
         item.includesGroups.flatMap((group) => group.items).join(' ').toLowerCase().includes(query)
 
-      return inPriceRange && inCategory && matchesQuery
+      return inPriceRange && inAssistantCategory && inCategory && matchesQuery
     })
-  }, [appliedFilters, packageSearch, categoryNameToId])
+  }, [appliedFilters, packageSearch, categoryNameToId, assistantPackageCategoryId])
 
   const filteredVendors = useMemo(() => {
     const query = vendorSearch.trim().toLowerCase()
@@ -659,7 +744,7 @@ function App() {
   const goHomeAfterPayment = () => {
     setPaymentStep('idle')
     setHasCalculated(false)
-    setSelectedPackages(catalogPackages.slice(0, 5).map((item) => ({ ...item, selected: true })))
+    syncBudgetCartSelection()
     goTo('home')
   }
 
@@ -689,11 +774,13 @@ function App() {
   }
 
   const applyFilters = () => {
+    setAssistantPackageCategoryId(null)
     setAppliedFilters(draftFilters)
     setIsFilterOpen(false)
   }
 
   const resetDraftFilters = () => {
+    setAssistantPackageCategoryId(null)
     setDraftFilters(initialFilters)
   }
 
@@ -710,17 +797,6 @@ function App() {
   }
 
   const isPackageSaved = (packId: string) => savedPackages.some((pack) => pack.id === packId)
-
-  const applyBudgetPreset = (min: number, max: number) => {
-    const nextFilters = {
-      ...initialFilters,
-      priceRange: [min, max] as [number, number],
-    }
-    setAppliedFilters(nextFilters)
-    setDraftFilters(nextFilters)
-    setPackageSearch('')
-    goTo('packages')
-  }
 
   const profileModalContent: Record<ProfileModalKey, { title: string; content: ReactNode }> = {
     account: {
@@ -817,6 +893,48 @@ function App() {
     },
   }
 
+  const assistantCategoryToTab: Record<string, string> = {
+    'bridal-beauty': 'Bridal Beauty',
+    'catering-cake': 'Catering',
+    'clothing-fashion': 'Clothing',
+    'deco-floral': 'Decoration',
+    'decoration-floral': 'Decoration',
+    'entertainment-hosting': 'Entertainment',
+    'health-fitness': 'Health',
+    honeymoon: 'Honeymoon',
+    'honeymoon-travel': 'Honeymoon',
+    'favors-invitations': 'Invitations',
+    invitations: 'Invitations',
+    jewelry: 'Jewelry',
+    'photo-video': 'Photography',
+    photography: 'Photography',
+    transportation: 'Transportation',
+    venue: 'Venue',
+    'venue-setup': 'Venue',
+  }
+
+  const handleAssistantNavigate = (path: string) => {
+    const shopMatch = path.match(/^\/shops\/([^/]+)$/)
+    if (shopMatch) {
+      const categoryId = decodeURIComponent(shopMatch[1])
+      const mappedTab = assistantCategoryToTab[categoryId] ?? 'All'
+      setVendorSearch('')
+      setActiveCategory(mappedTab)
+      goTo('vendors')
+      return
+    }
+
+    const packageMatch = path.match(/^\/packages\/([^/]+)$/)
+    if (packageMatch) {
+      const categoryId = decodeURIComponent(packageMatch[1])
+      setAssistantPackageCategoryId(categoryId)
+      setPackageSearch('')
+      setAppliedFilters(initialFilters)
+      setDraftFilters(initialFilters)
+      goTo('packages')
+    }
+  }
+
   const homeActions: HomeActionItem[] = [
     { name: 'Packages', icon: Package, onClick: openPackages },
     { name: 'Shops', icon: Store, onClick: () => openVendors() },
@@ -879,6 +997,7 @@ function App() {
             appliedFilterCount={appliedFilterCount}
             filteredPackages={filteredPackages}
             openPackageDetail={openPackageDetail}
+            onBookPackage={handleBookPackage}
             getPackageImage={getPackageImage}
             toggleSavedPackage={toggleSavedPackage}
             isPackageSaved={isPackageSaved}
@@ -900,6 +1019,8 @@ function App() {
         return (
           <PackageDetailView
             goBack={goBack}
+            onOpenBudgetCalculator={openSelectionPage}
+            onBookPackage={handleBookPackage}
             selectedPackageDetail={selectedPackageDetail}
             detailSlideIndex={detailSlideIndex}
             fallbackHeroImage={fallbackHeroImage}
@@ -949,6 +1070,7 @@ function App() {
             selectedVendor={selectedVendor}
             vendorPackages={vendorPackages}
             openPackageDetail={openPackageDetail}
+            onBookPackage={handleBookPackage}
             getPackageImage={getPackageImage}
             toggleSavedPackage={toggleSavedPackage}
             isPackageSaved={isPackageSaved}
@@ -998,19 +1120,7 @@ function App() {
           />
         )
       case 'ai':
-        return (
-          <AiView
-            goBack={goBack}
-            openPackages={openPackages}
-            aiSuggestions={catalogPackages.slice(0, 4)}
-            openPackageDetail={openPackageDetail}
-            getPackageImage={getPackageImage}
-            formatMMK={formatMMK}
-            applyBudgetPreset={applyBudgetPreset}
-            mmkMax={MMK_MAX}
-            openSelectionPage={openSelectionPage}
-          />
-        )
+        return null
       case 'orderHistory':
         return (
           <OrderHistoryView
@@ -1165,6 +1275,16 @@ function App() {
           </AnimatePresence>
         </motion.button>
       )}
+
+      <AssistantWidget
+        enabled={assistantEnabled}
+        open={assistantOpen}
+        onOpenChange={setAssistantOpen}
+        onNavigate={handleAssistantNavigate}
+        isHomeView={view === 'home'}
+      />
+
+      <Toast open={toastOpen} message={toastMessage} />
     </div>
   )
 }

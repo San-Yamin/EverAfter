@@ -12,6 +12,8 @@ import { CategorySections } from '../components/packageDetail/CategorySections'
 
 type PackageDetailViewProps = {
   goBack: () => void
+  onOpenBudgetCalculator: () => void
+  onBookPackage: (pack: Package) => void
   selectedPackageDetail: Package | null
   detailSlideIndex: number
   fallbackHeroImage: string
@@ -38,6 +40,8 @@ type PackageDetailViewProps = {
 
 export function PackageDetailView({
   goBack,
+  onOpenBudgetCalculator,
+  onBookPackage,
   selectedPackageDetail,
   detailSlideIndex,
   fallbackHeroImage,
@@ -91,7 +95,7 @@ export function PackageDetailView({
   const totalAddOnMMK = pkg.addOnGroups
     .flatMap((group) => group.items)
     .filter((item) => selectedServiceOptions[item.id])
-    .reduce((sum, item) => sum + item.addPriceMMK, 0)
+    .reduce((sum, item) => sum + (item.addPriceMMK ?? 0), 0)
 
   const estimatedTotalMMK = pkg.priceMMK + totalAddOnMMK
   const ctaLabel = pkg.ctaLabel ?? (pkg.template === 'TRAVEL' ? 'Book Package' : pkg.template === 'PRODUCT' ? 'Add to Cart' : 'Book Now')
@@ -162,10 +166,9 @@ export function PackageDetailView({
           <AddOnGroups
             groups={pkg.addOnGroups}
             selected={selectedServiceOptions}
-            onSelect={(groupItemIds, id) => {
+            onSelect={(id) => {
               setSelectedServiceOptions((current) => ({
                 ...current,
-                ...Object.fromEntries(groupItemIds.map((groupId) => [groupId, false])),
                 [id]: !current[id],
               }))
             }}
@@ -213,7 +216,33 @@ export function PackageDetailView({
         <Reviews reviews={pkg.reviews} />
       </section>
 
-      <StickyCTA totalMMK={estimatedTotalMMK} formatMMK={formatMMK} ctaLabel={ctaLabel} />
+      <StickyCTA
+        totalMMK={estimatedTotalMMK}
+        formatMMK={formatMMK}
+        ctaLabel={ctaLabel}
+        onOpenBudgetCalculator={onOpenBudgetCalculator}
+        onBookNow={() => {
+          const selectedAddOns = pkg.addOnGroups
+            .flatMap((group) => group.items)
+            .filter((item) => selectedServiceOptions[item.id])
+            .map((item) => ({
+              id: item.id,
+              label: item.name,
+              price: item.addPriceMMK ?? 0,
+            }))
+
+          onBookPackage({
+            ...pkg,
+            priceMMK: estimatedTotalMMK,
+            meta: {
+              ...(pkg.meta ?? {}),
+              basePriceMMK: pkg.priceMMK,
+              computedTotalMMK: estimatedTotalMMK,
+              selectedAddOns,
+            },
+          } as Package)
+        }}
+      />
     </main>
   )
 }
