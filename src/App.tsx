@@ -37,6 +37,8 @@ import { ProfileView } from './views/ProfileView'
 import { SavedView } from './views/SavedView'
 import { OrderHistoryView } from './views/OrderHistoryView'
 import { OrderDetailView } from './views/OrderDetailView'
+import { WeddingCompatibilityAIView } from './views/WeddingCompatibilityAIView'
+import { CompatibilityQuizComingSoonView } from './views/CompatibilityQuizComingSoonView'
 import { AssistantWidget } from './components/assistant/AssistantWidget'
 import { Toast } from './components/ui/Toast'
 import { categories } from './data/catalog/categories'
@@ -59,6 +61,8 @@ type View =
   | 'ai'
   | 'orderHistory'
   | 'orderDetail'
+  | 'weddingCompatibilityAI'
+  | 'compatibilityQuiz'
 
 type HomeActionItem = {
   name: string
@@ -528,6 +532,8 @@ function App() {
     setAssistantEnabledState(true)
     setAssistantOpen(true)
   }
+  const openWeddingCompatibilityAI = () => goTo('weddingCompatibilityAI')
+  const openCompatibilityQuiz = () => goTo('compatibilityQuiz')
   const openProfile = () => goTo('profile')
   const openOrderHistory = () => goTo('orderHistory')
 
@@ -994,6 +1000,7 @@ function App() {
             homeActions={homeActions}
             homeCategories={homeCategories}
             openVendors={openVendors}
+            openWeddingCompatibilityAI={openWeddingCompatibilityAI}
           />
         )
       case 'packages':
@@ -1142,6 +1149,16 @@ function App() {
         )
       case 'orderDetail':
         return <OrderDetailView selectedOrder={selectedOrder} goBack={goBack} goHome={() => goTo('home')} formatMMK={formatMMK} />
+      case 'weddingCompatibilityAI':
+        return (
+          <WeddingCompatibilityAIView
+            goBack={goBack}
+            goHome={() => goTo('home')}
+            onStartQuiz={openCompatibilityQuiz}
+          />
+        )
+      case 'compatibilityQuiz':
+        return <CompatibilityQuizComingSoonView goBack={goBack} goHome={() => goTo('home')} />
       default:
         return null
     }

@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { ChevronLeft, ChevronRight, Search, type LucideIcon } from 'lucide-react'
+import { Archive, ChevronLeft, ChevronRight, HeartHandshake, Leaf, Search, Sparkles, type LucideIcon } from 'lucide-react'
 
 type HeroSlide = {
   title: string
@@ -32,6 +32,7 @@ type HomeViewProps = {
   homeActions: HomeActionItem[]
   homeCategories: HomeCategoryItem[]
   openVendors: (category?: string) => void
+  openWeddingCompatibilityAI: () => void
 }
 
 export function HomeView({
@@ -47,9 +48,37 @@ export function HomeView({
   searchHintIndex,
   homeSearchError,
   homeActions,
-  homeCategories,
+  homeCategories: _homeCategories,
   openVendors,
+  openWeddingCompatibilityAI,
 }: HomeViewProps) {
+  const addOnMiniProjects = [
+    {
+      icon: Sparkles,
+      badge: 'AI Match',
+      title: 'Wedding Compatibility AI',
+      onClick: openWeddingCompatibilityAI,
+    },
+    {
+      icon: Archive,
+      badge: 'Memories',
+      title: 'Wedding Memory Vault',
+      onClick: () => openVendors(),
+    },
+    {
+      icon: HeartHandshake,
+      badge: 'Story',
+      title: 'Love Story Generator',
+      onClick: () => openVendors(),
+    },
+    {
+      icon: Leaf,
+      badge: 'Eco Score',
+      title: 'Sustainability Wedding Score',
+      onClick: () => openVendors(),
+    },
+  ]
+
   return (
     <main className="mx-auto max-w-[480px] px-4 pb-24 pt-4">
       <section className="relative h-[30vh] min-h-[220px] overflow-hidden rounded-3xl border border-[#CFE3FA] bg-[#E8F1FB] shadow-[0_14px_30px_rgba(13,92,171,0.2)] sm:h-[34vh]">
@@ -172,26 +201,24 @@ export function HomeView({
         </div>
       </section>
 
-      <section className="mt-5 rounded-2xl bg-[#E8F1FB] p-4">
-        <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-[#0D5CAB]">Category Explorer</h2>
-        <div className="grid grid-cols-2 gap-2.5">
-          {homeCategories.map((category) => {
-            const Icon = category.icon
-            return (
-              <motion.button
-                type="button"
-                key={category.name}
-                onClick={() => openVendors(category.name)}
-                whileTap={{ scale: 1.04 }}
-                className="flex min-h-11 flex-col items-center justify-center rounded-xl bg-white px-1 py-3 text-center"
-              >
-                <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#E8F1FB]">
-                  <Icon size={16} className="text-[#0D5CAB]" />
-                </span>
-                <span className="mt-1.5 text-[10px] font-medium leading-tight text-[#1F2937]">{category.name}</span>
-              </motion.button>
-            )
-          })}
+      <section className="mt-5 rounded-[28px] bg-[#E8F1FB] p-6 md:p-8">
+        <h2 className="mb-6 text-2xl font-bold text-[#0D5CAB] md:text-3xl">ADD-ON MINI PROJECTS</h2>
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+          {addOnMiniProjects.map((project) => (
+            <motion.button
+              key={project.title}
+              type="button"
+              onClick={project.onClick}
+              whileTap={{ scale: 0.99 }}
+              className="flex min-h-[190px] flex-col items-center justify-center rounded-[24px] bg-white p-6 text-center shadow-sm transition hover:-translate-y-1 hover:bg-[#F8FBFF] hover:shadow-md"
+            >
+              <span className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-[#CFE3FA]">
+                <project.icon className="h-8 w-8 stroke-[2.2] text-[#0D5CAB]" />
+              </span>
+              <span className="mb-4 rounded-full bg-[#E8F1FB] px-3 py-1.5 text-xs font-semibold text-[#0D5CAB]">{project.badge}</span>
+              <h3 className="max-w-[220px] text-center text-xl font-semibold leading-snug text-[#0D5CAB] md:text-2xl">{project.title}</h3>
+            </motion.button>
+          ))}
         </div>
       </section>
     </main>
