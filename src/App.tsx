@@ -44,7 +44,7 @@ import { shops } from './data/catalog/shops'
 import { packages as catalogPackages } from './data/catalog/packages'
 import type { Package as CatalogPackage, Shop } from './types/catalog'
 import { getAssistantEnabled, setAssistantEnabled } from './features/assistant/storage'
-import { addToBudgetCart, BUDGET_CART_STORAGE_KEY, getBudgetCart, type BudgetCartItem } from './features/budgetCart/storage'
+import { addToBudgetCart, BUDGET_CART_STORAGE_KEY, getBudgetCart, removeFromBudgetCart, type BudgetCartItem } from './features/budgetCart/storage'
 import { useBudgetCartToast } from './hooks/useBudgetCartToast'
 
 type View =
@@ -76,7 +76,12 @@ type FilterState = {
   categories: string[]
 }
 
-type SelectedPackage = CatalogPackage & { selected: boolean }
+type SelectedPackage = CatalogPackage & {
+  selected: boolean
+  basePriceMMK?: number
+  computedTotalMMK?: number
+  selectedAddOns?: { id: string; label: string; price: number }[]
+}
 type ProfileModalKey = 'account' | 'about' | 'partner' | 'terms' | 'faq'
 type ProfileMenuKey = ProfileModalKey | 'orders'
 
@@ -258,10 +263,22 @@ const itemVariants = {
 
 const buildSelectedPackagesFromBudgetCart = (): SelectedPackage[] => {
   const packageMap = new Map(catalogPackages.map((pack) => [pack.id, pack]))
+
   return getBudgetCart()
-    .map((item) => packageMap.get(item.id))
-    .filter((pack): pack is CatalogPackage => Boolean(pack))
-    .map((pack) => ({ ...pack, selected: true }))
+    .map((item) => {
+      const pack = packageMap.get(item.id)
+      if (!pack) return null
+
+      return {
+        ...pack,
+        priceMMK: item.computedTotal ?? item.price,
+        basePriceMMK: item.basePrice,
+        computedTotalMMK: item.computedTotal ?? item.price,
+        selectedAddOns: item.selectedAddOns ?? [],
+        selected: true,
+      }
+    })
+    .filter((pack): pack is SelectedPackage => Boolean(pack))
 }
 
 function App() {
@@ -664,16 +681,8 @@ function App() {
   }, [view])
 
   const toggleSelectedPackage = (id: string) => {
-    setSelectedPackages((current) =>
-      current.map((item) => {
-        if (item.id !== id) return item
-
-        return {
-          ...item,
-          selected: !item.selected,
-        }
-      }),
-    )
+    setSelectedPackages((current) => current.filter((item) => item.id !== id))
+    removeFromBudgetCart(id)
   }
 
   const handleCalculate = () => {

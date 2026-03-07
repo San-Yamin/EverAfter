@@ -80,10 +80,22 @@ export function addToBudgetCart(item: BudgetCartItem): BudgetCartItem[] {
   return next
 }
 
-export function removeFromBudgetCart(packageId: string): BudgetCartItem[] {
-  const next = getBudgetCart().filter((item) => item.id !== packageId)
-  writeBudgetCart(next)
-  return next
+export function removeFromBudgetCart(cartItemId: string): BudgetCartItem[] {
+  if (typeof window === 'undefined') return []
+
+  try {
+    const rawCart = JSON.parse(window.localStorage.getItem(BUDGET_CART_STORAGE_KEY) || '[]')
+    const safeCart = Array.isArray(rawCart)
+      ? rawCart.map((entry) => sanitizeItem(entry)).filter((entry): entry is BudgetCartItem => entry !== null)
+      : []
+
+    const updatedCart = safeCart.filter((item) => item.id !== cartItemId)
+    window.localStorage.setItem(BUDGET_CART_STORAGE_KEY, JSON.stringify(updatedCart))
+    return updatedCart
+  } catch {
+    window.localStorage.setItem(BUDGET_CART_STORAGE_KEY, JSON.stringify([]))
+    return []
+  }
 }
 
 export function clearBudgetCart(): void {
