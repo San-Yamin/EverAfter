@@ -2,6 +2,7 @@ import { packages as catalogPackages } from '../../data/catalog/packages'
 import { shops as catalogShops } from '../../data/catalog/shops'
 import type { AssistantLanguage } from './storage'
 import { LABELS, TEXT, t } from './i18n'
+import { toCanonicalCategoryId } from '../../data/catalog/packages/base'
 
 export type RuleStep =
   | 'START'
@@ -49,7 +50,7 @@ const categoryConfig = [
   { id: 'decoration-floral', key: 'flower' as const },
 ] as const
 
-const guestRelevantCategories = new Set(['venue', 'venue-setup', 'catering-cake'])
+const guestRelevantCategories = new Set(['venue', 'catering-cake'])
 
 const budgetOptions = [
   { id: 'budget_1000000', value: 1000000, text: 'budget1' as const },
@@ -79,19 +80,13 @@ function button(lang: AssistantLanguage, id: string, label: { en: string; mm: st
 }
 
 function isCategoryAvailable(categoryId: string): boolean {
-  return catalogShops.some((shop) => shop.categoryId === categoryId || shop.categoryId === mapCategoryAlias(categoryId))
-}
-
-function mapCategoryAlias(categoryId: string): string {
-  if (categoryId === 'honeymoon') return 'honeymoon-travel'
-  if (categoryId === 'photography') return 'photo-video'
-  return categoryId
+  const canonicalCategoryId = toCanonicalCategoryId(categoryId)
+  return catalogShops.some((shop) => shop.categoryId === canonicalCategoryId)
 }
 
 function resolveCategoryForData(categoryId: string | null): string[] {
   if (!categoryId) return []
-  const alias = mapCategoryAlias(categoryId)
-  return Array.from(new Set([categoryId, alias]))
+  return [toCanonicalCategoryId(categoryId)]
 }
 
 function parseCategory(optionId: string): string | null {

@@ -11,6 +11,7 @@ import { jewelryShops } from './jewelry'
 import { photographyShops } from './photography'
 import { transportationShops } from './transportation'
 import { venueShops } from './venue'
+import { toCanonicalCategoryId } from '../packages/base'
 
 const normalizeShop = (shop: {
   id: string
@@ -27,7 +28,7 @@ const normalizeShop = (shop: {
 }): Shop => ({
   id: shop.id,
   name: shop.name,
-  categoryId: shop.categoryId,
+  categoryId: toCanonicalCategoryId(shop.categoryId),
   vendorCategoryLabel: shop.vendorCategoryLabel,
   verified: shop.verified,
   startingPriceMMK: shop.startingPriceMMK ?? 0,

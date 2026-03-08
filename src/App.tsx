@@ -439,15 +439,15 @@ function App() {
     const categoryMap: Record<string, string[]> = {
       Catering: ['catering-cake'],
       Clothing: ['clothing-fashion'],
-      Decoration: ['deco-floral', 'decoration-floral'],
+      Decoration: ['decoration-floral'],
       Entertainment: ['entertainment-hosting'],
       Health: ['health-fitness'],
-      Honeymoon: ['honeymoon-travel', 'honeymoon'],
+      Honeymoon: ['honeymoon'],
       Invitations: ['favors-invitations'],
       Jewelry: ['jewelry'],
-      Photography: ['photo-video', 'photography'],
+      Photography: ['photography'],
       Transportation: ['transportation'],
-      Venue: ['venue-setup', 'venue'],
+      Venue: ['venue'],
     }
 
     const mappedIds = categoryMap[activeTab] ?? []
@@ -912,20 +912,15 @@ function App() {
     'bridal-beauty': 'Bridal Beauty',
     'catering-cake': 'Catering',
     'clothing-fashion': 'Clothing',
-    'deco-floral': 'Decoration',
     'decoration-floral': 'Decoration',
     'entertainment-hosting': 'Entertainment',
     'health-fitness': 'Health',
     honeymoon: 'Honeymoon',
-    'honeymoon-travel': 'Honeymoon',
     'favors-invitations': 'Invitations',
-    invitations: 'Invitations',
     jewelry: 'Jewelry',
-    'photo-video': 'Photography',
     photography: 'Photography',
     transportation: 'Transportation',
     venue: 'Venue',
-    'venue-setup': 'Venue',
   }
 
   const handleAssistantNavigate = (path: string) => {

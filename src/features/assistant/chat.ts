@@ -2,6 +2,7 @@ import botData from './bot-data.json'
 import { shops as catalogShops } from '../../data/catalog/shops'
 import { packages as catalogPackages } from '../../data/catalog/packages'
 import type { AssistantAction, AssistantLanguage } from './storage'
+import { toCanonicalCategoryId } from '../../data/catalog/packages/base'
 
 type ChatResult = {
   reply: string
@@ -308,10 +309,6 @@ function mapCategoryToExisting(categoryId: string | null): string | null {
   if (existing.has(categoryId)) return categoryId
 
   const fallbackMap: Record<string, string[]> = {
-    venue: ['venue', 'venue-setup'],
-    photography: ['photography', 'photo-video'],
-    'decoration-floral': ['decoration-floral', 'deco-floral'],
-    honeymoon: ['honeymoon', 'honeymoon-travel'],
   }
 
   const candidates = fallbackMap[categoryId] ?? []
