@@ -39,6 +39,12 @@ import { OrderHistoryView } from './views/OrderHistoryView'
 import { OrderDetailView } from './views/OrderDetailView'
 import { WeddingCompatibilityAIView } from './views/WeddingCompatibilityAIView'
 import { CompatibilityQuizComingSoonView } from './views/CompatibilityQuizComingSoonView'
+import { LoveStoryGeneratorView } from './views/LoveStoryGeneratorView'
+import { HoneymoonMatcherView } from './views/HoneymoonMatcherView'
+import { TermsAndConditionsView } from './views/TermsAndConditionsView'
+import { FAQsView } from './views/FAQsView'
+import { ShopPartnerView } from './views/ShopPartnerView'
+import { WeddingBlogView } from './views/WeddingBlogView'
 import { AssistantWidget } from './components/assistant/AssistantWidget'
 import { Toast } from './components/ui/Toast'
 import { categories } from './data/catalog/categories'
@@ -63,6 +69,12 @@ type View =
   | 'orderDetail'
   | 'weddingCompatibilityAI'
   | 'compatibilityQuiz'
+  | 'loveStoryGenerator'
+  | 'honeymoonMatcher'
+  | 'termsAndConditions'
+  | 'faqs'
+  | 'shopPartner'
+  | 'weddingBlog'
 
 type HomeActionItem = {
   name: string
@@ -86,8 +98,8 @@ type SelectedPackage = CatalogPackage & {
   computedTotalMMK?: number
   selectedAddOns?: { id: string; label: string; price: number }[]
 }
-type ProfileModalKey = 'account' | 'about' | 'partner' | 'terms' | 'faq'
-type ProfileMenuKey = ProfileModalKey | 'orders'
+type ProfileModalKey = 'account' | 'about'
+type ProfileMenuKey = ProfileModalKey | 'partner' | 'terms' | 'faq' | 'orders'
 
 type OrderStatus = 'Paid' | 'Pending' | 'Failed'
 type PaymentStep = 'idle' | 'method' | 'pin' | 'success'
@@ -135,7 +147,7 @@ const profileMenuItems: { key: ProfileMenuKey; title: string; icon: ComponentTyp
   { key: 'about', title: 'About Us', icon: Info },
   { key: 'partner', title: 'Become a Shop Partner', icon: Store },
   { key: 'terms', title: 'Terms and Conditions', icon: FileText },
-  { key: 'faq', title: 'FAQ', icon: HelpCircle },
+  { key: 'faq', title: 'FAQs', icon: HelpCircle },
 ]
 
 const heroSlides = [
@@ -532,8 +544,13 @@ function App() {
     setAssistantEnabledState(true)
     setAssistantOpen(true)
   }
+  const openTermsAndConditions = () => goTo('termsAndConditions')
+  const openFAQs = () => goTo('faqs')
+  const openShopPartner = () => goTo('shopPartner')
+  const openWeddingBlog = () => goTo('weddingBlog')
   const openWeddingCompatibilityAI = () => goTo('weddingCompatibilityAI')
-  const openCompatibilityQuiz = () => goTo('compatibilityQuiz')
+  const openLoveStoryGenerator = () => goTo('loveStoryGenerator')
+  const openHoneymoonMatcher = () => goTo('honeymoonMatcher')
   const openProfile = () => goTo('profile')
   const openOrderHistory = () => goTo('orderHistory')
 
@@ -842,70 +859,6 @@ function App() {
         </p>
       ),
     },
-    partner: {
-      title: 'Become a Shop Partner',
-      content: (
-        <div className="text-sm text-slate-700">
-          <p>Join EverAfter as a verified vendor partner.</p>
-          <p className="mt-2">Requirements: business profile, service portfolio, pricing plan, and bank/KBZPay settlement info.</p>
-        </div>
-      ),
-    },
-    terms: {
-      title: 'Terms and Conditions',
-      content: (
-        <p className="text-sm text-slate-700">
-          All bookings are subject to package terms, vendor availability, payment verification, and cancellation policies set at
-          checkout and confirmed in your digital receipt.
-        </p>
-      ),
-    },
-    faq: {
-      title: 'FAQ',
-        content: (
-  <div className="space-y-2 text-sm text-slate-700">
-    <p>
-      <span className="font-semibold text-slate-900">How do I book a service?</span> Open a shop, choose a package, review the
-      details, then tap <span className="font-medium">Book Now</span> and complete the payment through KBZPay.
-    </p>
-
-    <p>
-      <span className="font-semibold text-slate-900">Do I need to pay a deposit?</span> Yes. Most vendors require a deposit
-      (usually 30–40%) to confirm your booking. The remaining balance is paid before the event date.
-    </p>
-
-    <p>
-      <span className="font-semibold text-slate-900">Can I customize packages?</span> Some vendors allow add-ons such as
-      decoration upgrades, extra services, or extended hours. These options appear on the package detail page.
-    </p>
-
-    <p>
-      <span className="font-semibold text-slate-900">Can I cancel or change my booking?</span> Yes, depending on the vendor’s
-      cancellation policy. Refund eligibility varies based on how many days before the event you cancel.
-    </p>
-
-    <p>
-      <span className="font-semibold text-slate-900">How do I check vendor availability?</span> Select your preferred package
-      and choose an event date during booking. The system will notify you if the vendor is unavailable.
-    </p>
-
-    <p>
-      <span className="font-semibold text-slate-900">What does “Verified Vendor” mean?</span> Verified vendors have completed
-      identity and business verification checks to ensure reliable services and secure transactions.
-    </p>
-
-    <p>
-      <span className="font-semibold text-slate-900">Where can I see my bookings?</span> You can view all your confirmed
-      bookings and payment receipts in <span className="font-medium">Profile → Order History</span>.
-    </p>
-
-    <p>
-      <span className="font-semibold text-slate-900">How do I contact support?</span> Use the in-app chat from the booking
-      page or vendor page to communicate with the vendor or support team.
-    </p>
-  </div>
-),
-    },
   }
 
   const assistantCategoryToTab: Record<string, string> = {
@@ -968,6 +921,21 @@ function App() {
       return
     }
 
+    if (key === 'terms') {
+      openTermsAndConditions()
+      return
+    }
+
+    if (key === 'faq') {
+      openFAQs()
+      return
+    }
+
+    if (key === 'partner') {
+      openShopPartner()
+      return
+    }
+
     setActiveProfileModal(key)
   }
 
@@ -996,6 +964,9 @@ function App() {
             homeCategories={homeCategories}
             openVendors={openVendors}
             openWeddingCompatibilityAI={openWeddingCompatibilityAI}
+            openLoveStoryGenerator={openLoveStoryGenerator}
+            openHoneymoonMatcher={openHoneymoonMatcher}
+            openWeddingBlog={openWeddingBlog}
           />
         )
       case 'packages':
@@ -1109,7 +1080,6 @@ function App() {
             paymentStep={paymentStep}
             closePaymentFlow={closePaymentFlow}
             proceedToPin={proceedToPin}
-            paymentPreviewItem={selectedPackages[0]}
             pinCode={pinCode}
             onPinKeyPress={onPinKeyPress}
             transactionTime={transactionTime}
@@ -1149,11 +1119,22 @@ function App() {
           <WeddingCompatibilityAIView
             goBack={goBack}
             goHome={() => goTo('home')}
-            onStartQuiz={openCompatibilityQuiz}
           />
         )
       case 'compatibilityQuiz':
         return <CompatibilityQuizComingSoonView goBack={goBack} goHome={() => goTo('home')} />
+      case 'loveStoryGenerator':
+        return <LoveStoryGeneratorView goBack={goBack} goHome={() => goTo('home')} />
+      case 'honeymoonMatcher':
+        return <HoneymoonMatcherView goBack={goBack} openVendors={openVendors} />
+      case 'termsAndConditions':
+        return <TermsAndConditionsView goBack={goBack} />
+      case 'faqs':
+        return <FAQsView goBack={goBack} />
+      case 'shopPartner':
+        return <ShopPartnerView goBack={goBack} />
+      case 'weddingBlog':
+        return <WeddingBlogView goBack={goBack} />
       default:
         return null
     }

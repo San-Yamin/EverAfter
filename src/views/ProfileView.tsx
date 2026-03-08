@@ -1,8 +1,7 @@
 import { ArrowLeft, User, type LucideIcon } from 'lucide-react'
 import { motion } from 'framer-motion'
 
-type ProfileModalKey = 'account' | 'about' | 'partner' | 'terms' | 'faq'
-type ProfileMenuKey = ProfileModalKey | 'orders'
+type ProfileMenuKey = 'account' | 'about' | 'partner' | 'terms' | 'faq' | 'orders'
 
 type ProfileMenuItem = {
   key: ProfileMenuKey

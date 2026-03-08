@@ -1,10 +1,9 @@
-import { useMemo, useRef, useState } from 'react'
-import { ArrowLeft, Bot, Check, ChevronLeft, ChevronRight, Heart, Sparkles, UserRound, X } from 'lucide-react'
+import { useRef, useState } from 'react'
+import { ArrowLeft, Check, ChevronLeft, ChevronRight, Heart, Sparkles, X } from 'lucide-react'
 
 type WeddingCompatibilityAIViewProps = {
   goBack: () => void
   goHome: () => void
-  onStartQuiz: () => void
 }
 
 type QuizQuestion = {
@@ -70,24 +69,6 @@ const quizQuestions: QuizQuestion[] = [
     options: ['Small and intimate', 'Medium celebration', 'Large grand wedding'],
     suggestionKey: 'guest',
     similarGroups: [[0, 1], [1, 2]],
-  },
-]
-
-const stepCards = [
-  {
-    title: 'Step 1',
-    label: 'You answer',
-    icon: UserRound,
-  },
-  {
-    title: 'Step 2',
-    label: 'Partner answers',
-    icon: Heart,
-  },
-  {
-    title: 'Step 3',
-    label: 'Get your score',
-    icon: Sparkles,
   },
 ]
 
@@ -183,15 +164,6 @@ export function WeddingCompatibilityAIView({ goBack, goHome }: WeddingCompatibil
   const currentName = names[participantIndex] || participantLabels[participantIndex]
   const isCollectingName = !names[participantIndex]
   const canMoveForward = Boolean(selectedAnswer)
-
-  const heroStats = useMemo(
-    () => [
-      { label: 'Questions', value: `${quizQuestions.length}` },
-      { label: 'Format', value: '2 partners' },
-      { label: 'Result', value: 'Instant score' },
-    ],
-    [],
-  )
 
   const scrollToQuiz = () => {
     quizSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -294,16 +266,20 @@ export function WeddingCompatibilityAIView({ goBack, goHome }: WeddingCompatibil
               <ArrowLeft size={18} />
             </button>
             <span className="inline-flex items-center gap-2 rounded-full border border-[#B9D7FA] bg-white/90 px-3 py-1 text-xs font-semibold text-[#0D5CAB]">
-              <Bot size={14} /> AI Mini Project
+              Couple Match
             </span>
           </div>
 
-          <div className="mt-8 grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
+          <div className="mt-8">
             <div>
-              <h1 className="text-3xl font-bold tracking-tight text-[#0D5CAB] md:text-5xl">Wedding Compatibility AI</h1>
+              <h1 className="text-3xl font-bold tracking-tight text-[#0D5CAB] md:text-5xl">Couple Compatibility</h1>
               <p className="mt-4 max-w-2xl text-base text-slate-600 md:text-lg">
-                Take the quiz with your partner and discover your wedding match.
+                Take a short quiz together and get your shared wedding style.
               </p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-[#0D5CAB]">{quizQuestions.length} questions</span>
+                <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-[#0D5CAB]">2 partners</span>
+              </div>
               <div className="mt-6 flex flex-wrap gap-3">
                 <button
                   type="button"
@@ -321,46 +297,14 @@ export function WeddingCompatibilityAIView({ goBack, goHome }: WeddingCompatibil
                 </button>
               </div>
             </div>
-
-            <div className="grid grid-cols-3 gap-3 rounded-[28px] border border-white/70 bg-white/80 p-4 backdrop-blur">
-              {heroStats.map((item) => (
-                <div key={item.label} className="rounded-2xl bg-[#F6FAFF] p-4 text-center">
-                  <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#5A8FCC]">{item.label}</p>
-                  <p className="mt-2 text-sm font-semibold text-[#0D5CAB] sm:text-base">{item.value}</p>
-                </div>
-              ))}
-            </div>
           </div>
-        </section>
-
-        <section className="mt-6 grid gap-3 sm:grid-cols-3">
-          {stepCards.map(({ title, label, icon: Icon }, index) => (
-            <article
-              key={title}
-              className={`rounded-3xl border p-4 shadow-sm transition ${
-                started && participantIndex >= index
-                  ? 'border-[#B9D7FA] bg-[#EAF4FF]'
-                  : 'border-slate-200 bg-white'
-              }`}
-            >
-              <div className="flex items-center gap-3">
-                <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-[#0D5CAB] shadow-sm">
-                  <Icon size={18} />
-                </div>
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#5A8FCC]">{title}</p>
-                  <p className="text-sm font-semibold text-slate-800">{label}</p>
-                </div>
-              </div>
-            </article>
-          ))}
         </section>
 
         <section ref={quizSectionRef} className="mt-6 rounded-[32px] bg-white p-5 shadow-sm sm:p-6 md:p-8">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#5A8FCC]">Interactive Quiz</p>
-              <h2 className="mt-2 text-2xl font-bold text-slate-900">{started ? 'Answer together, one partner at a time.' : 'Ready to find your compatibility score?'}</h2>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#5A8FCC]">Compatibility Quiz</p>
+              <h2 className="mt-2 text-2xl font-bold text-slate-900">{started ? 'One partner answers at a time.' : 'Ready to start the quiz?'}</h2>
             </div>
             {started && !isCollectingName ? (
               <span className="inline-flex items-center gap-2 rounded-full bg-[#EAF4FF] px-4 py-2 text-sm font-semibold text-[#0D5CAB]">
@@ -372,7 +316,7 @@ export function WeddingCompatibilityAIView({ goBack, goHome }: WeddingCompatibil
           {!started ? (
             <div className="mt-6 rounded-3xl border border-dashed border-[#B9D7FA] bg-[#F8FBFF] px-5 py-10 text-center">
               <p className="text-lg font-semibold text-slate-900">Start when both partners are ready.</p>
-              <p className="mt-2 text-sm text-slate-600">Five quick questions, one score, instant wedding style ideas.</p>
+              <p className="mt-2 text-sm text-slate-600">Answer {quizQuestions.length} quick questions and get your match score.</p>
               <button
                 type="button"
                 onClick={handleStartQuiz}
@@ -382,47 +326,41 @@ export function WeddingCompatibilityAIView({ goBack, goHome }: WeddingCompatibil
               </button>
             </div>
           ) : isCollectingName ? (
-            <div className="mt-6 grid gap-6 lg:grid-cols-[0.75fr_1.25fr] lg:items-center">
-              <div className="rounded-3xl bg-[#F4F9FF] p-5">
-                <p className="text-sm font-semibold text-[#0D5CAB]">{participantLabels[participantIndex]}</p>
-                <h3 className="mt-2 text-2xl font-bold text-slate-900">Enter your name to begin.</h3>
-                <p className="mt-2 text-sm text-slate-600">Each partner answers privately, then the app compares your wedding preferences.</p>
-              </div>
-
-              <div className="rounded-3xl border border-slate-200 p-5">
-                <label htmlFor="partner-name" className="text-sm font-semibold text-slate-800">
-                  {participantLabels[participantIndex]} name
-                </label>
-                <input
-                  id="partner-name"
-                  value={nameDraft}
-                  onChange={(event) => setNameDraft(event.target.value)}
-                  onKeyDown={(event) => {
-                    if (event.key === 'Enter') {
-                      handleNameSubmit()
-                    }
-                  }}
-                  placeholder={participantIndex === 0 ? 'Enter Partner 1 name' : 'Enter Partner 2 name'}
-                  className="mt-3 h-12 w-full rounded-2xl border border-slate-200 px-4 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#7EB8F5] focus:ring-4 focus:ring-[#D8EBFF]"
-                />
-                <div className="mt-4 flex flex-wrap gap-3">
+            <div className="mt-6 rounded-3xl border border-slate-200 p-5">
+              <p className="text-sm font-semibold text-[#0D5CAB]">{participantLabels[participantIndex]}</p>
+              <h3 className="mt-2 text-2xl font-bold text-slate-900">Enter your name to begin.</h3>
+              <label htmlFor="partner-name" className="mt-4 block text-sm font-semibold text-slate-800">
+                {participantLabels[participantIndex]} name
+              </label>
+              <input
+                id="partner-name"
+                value={nameDraft}
+                onChange={(event) => setNameDraft(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter') {
+                    handleNameSubmit()
+                  }
+                }}
+                placeholder={participantIndex === 0 ? 'Enter Partner 1 name' : 'Enter Partner 2 name'}
+                className="mt-3 h-12 w-full rounded-2xl border border-slate-200 px-4 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#7EB8F5] focus:ring-4 focus:ring-[#D8EBFF]"
+              />
+              <div className="mt-4 flex flex-wrap gap-3">
+                <button
+                  type="button"
+                  onClick={handleNameSubmit}
+                  className="inline-flex items-center justify-center rounded-2xl bg-[#0D5CAB] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#0A4D90]"
+                >
+                  Continue
+                </button>
+                {(participantIndex === 1 || names[participantIndex]) && (
                   <button
                     type="button"
-                    onClick={handleNameSubmit}
-                    className="inline-flex items-center justify-center rounded-2xl bg-[#0D5CAB] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#0A4D90]"
+                    onClick={goToPreviousStep}
+                    className="inline-flex items-center justify-center rounded-2xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
                   >
-                    Continue
+                    Back
                   </button>
-                  {(participantIndex === 1 || names[participantIndex]) && (
-                    <button
-                      type="button"
-                      onClick={goToPreviousStep}
-                      className="inline-flex items-center justify-center rounded-2xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
-                    >
-                      Back
-                    </button>
-                  )}
-                </div>
+                )}
               </div>
             </div>
           ) : (
@@ -514,9 +452,9 @@ export function WeddingCompatibilityAIView({ goBack, goHome }: WeddingCompatibil
             <div className="flex items-start justify-between gap-4">
               <div>
                 <span className="inline-flex items-center gap-2 rounded-full bg-[#EAF4FF] px-3 py-1 text-xs font-semibold text-[#0D5CAB]">
-                  <Sparkles size={14} /> Compatibility Result
+                  <Sparkles size={14} /> Match Result
                 </span>
-                <h3 className="mt-3 text-2xl font-bold text-slate-900">Compatibility Score: {result.score}%</h3>
+                <h3 className="mt-3 text-2xl font-bold text-slate-900">Match Score: {result.score}%</h3>
               </div>
               <button
                 type="button"
@@ -532,7 +470,7 @@ export function WeddingCompatibilityAIView({ goBack, goHome }: WeddingCompatibil
             <p className="mt-2 text-sm text-slate-600">{result.summary}</p>
 
             <div className="mt-5 rounded-3xl bg-[#F8FBFF] p-5">
-              <p className="text-sm font-semibold text-[#0D5CAB]">Suggested Wedding Style</p>
+              <p className="text-sm font-semibold text-[#0D5CAB]">Recommended Picks</p>
               <ul className="mt-3 space-y-3 text-sm text-slate-700">
                 <li className="flex items-start justify-between gap-4 rounded-2xl bg-white px-4 py-3">
                   <span className="font-medium text-slate-500">Venue</span>
@@ -562,14 +500,7 @@ export function WeddingCompatibilityAIView({ goBack, goHome }: WeddingCompatibil
                 onClick={goHome}
                 className="inline-flex flex-1 items-center justify-center rounded-2xl border border-[#B9D7FA] px-5 py-3 text-sm font-semibold text-[#0D5CAB] transition hover:bg-[#F5FAFF]"
               >
-                Explore Matching Packages
-              </button>
-              <button
-                type="button"
-                onClick={() => setShowResult(false)}
-                className="inline-flex flex-1 items-center justify-center rounded-2xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
-              >
-                Close
+                Back Home
               </button>
             </div>
           </div>

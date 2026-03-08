@@ -24,7 +24,6 @@ type SelectionViewProps = {
   paymentStep: PaymentStep
   closePaymentFlow: () => void
   proceedToPin: () => void
-  paymentPreviewItem: SelectedPackage | undefined
   pinCode: string
   onPinKeyPress: (value: string) => void
   transactionTime: string
@@ -51,7 +50,6 @@ export function SelectionView({
   paymentStep,
   closePaymentFlow,
   proceedToPin,
-  paymentPreviewItem,
   pinCode,
   onPinKeyPress,
   transactionTime,
@@ -344,13 +342,8 @@ export function SelectionView({
                 onClick={proceedToPin}
                 className="mt-4 inline-flex h-11 w-full items-center justify-center rounded-md bg-[#0D5CAB] text-sm font-semibold text-white"
               >
-                Pay Now
+                Pay for EverAfter
               </button>
-              {paymentPreviewItem && (
-                <p className="mt-3 text-center text-xs text-slate-500">
-                  {paymentPreviewItem.title} by {paymentPreviewItem.vendorName}
-                </p>
-              )}
             </motion.div>
           </motion.div>
         )}

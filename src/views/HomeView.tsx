@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { Archive, ChevronLeft, ChevronRight, HeartHandshake, Leaf, Search, Sparkles, type LucideIcon } from 'lucide-react'
+import { Archive, BookOpen, ChevronLeft, ChevronRight, HeartHandshake, Leaf, Plane, Search, Sparkles, type LucideIcon } from 'lucide-react'
 
 type HeroSlide = {
   title: string
@@ -33,6 +33,9 @@ type HomeViewProps = {
   homeCategories: HomeCategoryItem[]
   openVendors: (category?: string) => void
   openWeddingCompatibilityAI: () => void
+  openLoveStoryGenerator: () => void
+  openHoneymoonMatcher: () => void
+  openWeddingBlog: () => void
 }
 
 export function HomeView({
@@ -51,31 +54,64 @@ export function HomeView({
   homeCategories: _homeCategories,
   openVendors,
   openWeddingCompatibilityAI,
+  openLoveStoryGenerator,
+  openHoneymoonMatcher,
+  openWeddingBlog,
 }: HomeViewProps) {
   const addOnMiniProjects = [
     {
       icon: Sparkles,
-      badge: 'AI Match',
-      title: 'Wedding Compatibility AI',
+      title: 'Couple Compatibility',
+      description: 'Check how well you match.',
+      cta: 'Start',
+      iconBg: 'bg-[#DDEEFF]',
+      iconColor: 'text-[#0D5CAB]',
       onClick: openWeddingCompatibilityAI,
     },
     {
-      icon: Archive,
-      badge: 'Memories',
-      title: 'Wedding Memory Vault',
-      onClick: () => openVendors(),
+      icon: HeartHandshake,
+      title: 'Love Story Generator',
+      description: 'Turn your journey into a story.',
+      cta: 'Create',
+      iconBg: 'bg-[#FFE5F2]',
+      iconColor: 'text-[#D9468B]',
+      onClick: openLoveStoryGenerator,
     },
     {
-      icon: HeartHandshake,
-      badge: 'Story',
-      title: 'Love Story Generator',
+      icon: Archive,
+      title: 'Wedding Memories',
+      description: 'Save your special moments.',
+      cta: 'Open',
+      iconBg: 'bg-[#EEE5FF]',
+      iconColor: 'text-[#7C3AED]',
       onClick: () => openVendors(),
     },
     {
       icon: Leaf,
-      badge: 'Eco Score',
-      title: 'Sustainability Wedding Score',
+      title: 'Eco Wedding Score',
+      description: 'See your eco-friendly score.',
+      cta: 'Check',
+      iconBg: 'bg-[#E4F7EB]',
+      iconColor: 'text-[#15803D]',
       onClick: () => openVendors(),
+    },
+    {
+      icon: Plane,
+      title: 'Honeymoon Finder',
+      description: 'Find your perfect destination.',
+      cta: 'Find',
+      iconBg: 'bg-[#FFEAD5]',
+      iconColor: 'text-[#EA580C]',
+      onClick: openHoneymoonMatcher,
+    },
+    {
+      icon: BookOpen,
+      title: 'Wedding Blog',
+      description: 'Read trends, tips, and ideas.',
+      cta: 'Explore',
+      iconBg: 'bg-[#FFF8CC]',
+      iconColor: 'text-[#CA8A04]',
+      onClick: openWeddingBlog,
     },
   ]
 
@@ -201,22 +237,26 @@ export function HomeView({
         </div>
       </section>
 
-      <section className="mt-5 rounded-[28px] bg-[#E8F1FB] p-6 md:p-8">
-        <h2 className="mb-6 text-2xl font-bold text-[#0D5CAB] md:text-3xl">ADD-ON MINI PROJECTS</h2>
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+      <section className="mt-6 rounded-[24px] border border-[#E3EDF8] bg-[#F8FBFF] p-4">
+        <h2 className="text-[1.35rem] font-semibold tracking-[-0.01em] text-[#0D5CAB]">Smart Wedding Tools</h2>
+        <p className="mt-1 text-xs text-[#5B6B81]">Helpful tools for your wedding journey.</p>
+
+        <div className="mt-3.5 grid grid-cols-2 gap-2.5">
           {addOnMiniProjects.map((project) => (
             <motion.button
               key={project.title}
               type="button"
               onClick={project.onClick}
-              whileTap={{ scale: 0.99 }}
-              className="flex min-h-[190px] flex-col items-center justify-center rounded-[24px] bg-white p-6 text-center shadow-sm transition hover:-translate-y-1 hover:bg-[#F8FBFF] hover:shadow-md"
+              whileHover={{ y: -4 }}
+              whileTap={{ scale: 0.98, y: -2 }}
+              className="flex min-h-[118px] flex-col rounded-[18px] bg-white p-3 text-left shadow-[0_4px_12px_rgba(13,92,171,0.08)] transition duration-200 hover:-translate-y-1 hover:bg-[#FCFEFF] hover:shadow-[0_14px_26px_rgba(13,92,171,0.16)] active:-translate-y-0.5"
             >
-              <span className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-[#CFE3FA]">
-                <project.icon className="h-8 w-8 stroke-[2.2] text-[#0D5CAB]" />
+              <span className={`inline-flex h-9 w-9 items-center justify-center rounded-xl ${project.iconBg}`}>
+                <project.icon className={`h-[18px] w-[18px] stroke-[2.2] ${project.iconColor}`} />
               </span>
-              <span className="mb-4 rounded-full bg-[#E8F1FB] px-3 py-1.5 text-xs font-semibold text-[#0D5CAB]">{project.badge}</span>
-              <h3 className="max-w-[220px] text-center text-xl font-semibold leading-snug text-[#0D5CAB] md:text-2xl">{project.title}</h3>
+              <h3 className="mt-2 text-[13.5px] font-semibold leading-snug text-[#0D5CAB]">{project.title}</h3>
+              <p className="mt-0.5 text-[11px] leading-4 text-[#5B6B81]">{project.description}</p>
+              <span className="mt-auto pt-1.5 text-[11px] font-semibold text-[#0D5CAB]">{project.cta} →</span>
             </motion.button>
           ))}
         </div>
