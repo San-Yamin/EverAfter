@@ -24,6 +24,8 @@ export type Shop = {
   verified: boolean
   startingPriceMMK: number
   location: string
+  city?: string
+  phone?: string
   image: string
   rating: number
   reviewCount: number

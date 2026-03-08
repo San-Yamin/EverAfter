@@ -1,4 +1,4 @@
-import { ArrowLeft, CheckCircle2, Heart } from 'lucide-react'
+import { ArrowLeft, CheckCircle2, Heart, MapPin, Phone, Star } from 'lucide-react'
 import type { Package, Shop } from '../types/catalog'
 
 type VendorDetailViewProps = {
@@ -48,18 +48,50 @@ export function VendorDetailView({
               <div className="absolute inset-0 bg-gradient-to-t from-slate-900/55 via-slate-900/10 to-transparent" />
             </div>
             <div className="p-5">
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex flex-wrap items-start justify-between gap-3">
                 <h2 className="text-2xl font-semibold text-slate-900">{selectedVendor.name}</h2>
                 <span className="inline-flex items-center rounded-full bg-[#E8F1FB] px-3 py-1 text-xs font-semibold text-[#0D5CAB]">
                   {selectedVendor.vendorCategoryLabel}
                 </span>
               </div>
-              <p className="mt-3 text-sm text-slate-700">{selectedVendor.tags.join(' • ')}</p>
+              <p className="mt-3 text-sm leading-6 text-slate-600">{selectedVendor.tags.join(' • ')}</p>
               <div className="mt-5">
-                <p className="text-xs font-medium text-slate-500">Starting from</p>
-                <p className="text-xl font-semibold text-[#0D5CAB]">
+                <p className="text-xs font-medium uppercase tracking-[0.14em] text-slate-500">Starting from</p>
+                <p className="mt-1 text-2xl font-semibold tracking-tight text-[#0D5CAB]">
                   {formatMMK(selectedVendor.startingPriceMMK)} <span className="text-xs font-semibold text-[#0D5CAB]/70">MMK</span>
                 </p>
+              </div>
+
+              <div className="mt-4 border-t border-slate-200 pt-4">
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between rounded-2xl bg-slate-50 px-3 py-2.5 text-sm text-slate-700">
+                    <div className="flex items-center gap-2">
+                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white text-amber-500 shadow-sm">
+                        <Star size={16} className="fill-current" />
+                      </span>
+                      <span className="font-semibold text-slate-900">{selectedVendor.rating.toFixed(1)} rating</span>
+                    </div>
+                    <span className="text-slate-500">{selectedVendor.reviewCount} reviews</span>
+                  </div>
+
+                  <div className="flex items-center gap-3 rounded-2xl px-1 text-sm text-slate-600">
+                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#F5F7FA] text-[#0D5CAB]">
+                      <MapPin size={16} />
+                    </span>
+                    <span className="font-medium text-slate-700">{selectedVendor.city || selectedVendor.location}</span>
+                  </div>
+
+                  {selectedVendor.phone && (
+                    <div className="flex items-center gap-3 rounded-2xl px-1 text-sm text-slate-600">
+                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#F5F7FA] text-[#0D5CAB]">
+                        <Phone size={16} />
+                      </span>
+                      <a href={`tel:${selectedVendor.phone}`} className="font-medium text-[#0D5CAB] transition hover:text-[#0A4D90]">
+                        {selectedVendor.phone}
+                      </a>
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
           </article>

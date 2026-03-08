@@ -21,6 +21,8 @@ const normalizeShop = (shop: {
   verified: boolean
   startingPriceMMK: number
   location: string | null
+  city?: string | null
+  phone?: string | null
   image: string
   rating: number | null
   reviewCount: number | null
@@ -33,6 +35,8 @@ const normalizeShop = (shop: {
   verified: shop.verified,
   startingPriceMMK: shop.startingPriceMMK ?? 0,
   location: shop.location ?? '',
+  city: shop.city ?? shop.location ?? '',
+  phone: shop.phone ?? '',
   image: shop.image,
   rating: shop.rating ?? 0,
   reviewCount: shop.reviewCount ?? 0,

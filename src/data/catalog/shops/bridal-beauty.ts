@@ -18,7 +18,9 @@ export const bridalBeautyShops: BridalBeautyShop[] = [
     rating: 4.8,
     reviewCount: 124,
     startingPriceMMK: 420000,
-    location: 'Bahan Township, Yangon',
+    location: 'Yangon',
+    city: 'Yangon',
+    phone: '+959 765 123 456',
     serviceTypeText: 'Studio & On-site available',
     shortDescription:
       'Luxury HD bridal makeup and modern hair styling tailored for wedding day, engagement, and photoshoot moments.',
