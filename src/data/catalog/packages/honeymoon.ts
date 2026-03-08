@@ -148,7 +148,7 @@ export const honeymoonPackages = [
       travelInsuranceIncluded: false,
       internationalAvailable: true,
     },
-    heroImage: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1400&q=80',
+    heroImage: '/images/packages/honeymoon-01.jpg',
     tags: ['Beach', 'Bali', 'Flight Included', 'Spa', 'Romantic Dinner'],
   }),
   createHoneymoonPackage({
@@ -178,7 +178,7 @@ export const honeymoonPackages = [
       travelInsuranceIncluded: true,
       internationalAvailable: true,
     },
-    heroImage: 'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1400&q=80',
+    heroImage: '/images/packages/honeymoon-02.jpg',
     tags: ['Luxury', 'Beach', 'Villa', 'Visa Included', 'Flight Included'],
   }),
   createHoneymoonPackage({
@@ -208,7 +208,7 @@ export const honeymoonPackages = [
       travelInsuranceIncluded: false,
       internationalAvailable: true,
     },
-    heroImage: 'https://images.unsplash.com/photo-1573843981267-be1999ff37cd?auto=format&fit=crop&w=1400&q=80',
+    heroImage: '/images/packages/honeymoon-03.jpg',
     tags: ['Island', 'Phuket', 'Flight Included', '6 Days'],
   }),
   createHoneymoonPackage({
@@ -238,7 +238,7 @@ export const honeymoonPackages = [
       travelInsuranceIncluded: true,
       internationalAvailable: true,
     },
-    heroImage: 'https://images.unsplash.com/photo-1549692520-acc6669e2f0c?auto=format&fit=crop&w=1400&q=80',
+    heroImage: '/images/packages/honeymoon-04.jpg',
     tags: ['City', 'Korea', 'Visa Included', 'Winter'],
   }),
   createHoneymoonPackage({
@@ -268,7 +268,7 @@ export const honeymoonPackages = [
       travelInsuranceIncluded: false,
       internationalAvailable: false,
     },
-    heroImage: 'https://images.unsplash.com/photo-1590664216212-62e763768cae?auto=format&fit=crop&w=1400&q=80',
+    heroImage: '/images/packages/honeymoon-01.jpg',
     tags: ['Domestic', '3-day honeymoon', 'Myanmar', 'Romantic Dinner'],
   }),
 
@@ -299,7 +299,7 @@ export const honeymoonPackages = [
       travelInsuranceIncluded: false,
       internationalAvailable: false,
     },
-    heroImage: 'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1400&q=80',
+    heroImage: '/images/packages/honeymoon-02.jpg',
     tags: ['Domestic only', 'Beach honeymoon', '3-day honeymoon'],
   }),
   createHoneymoonPackage({
@@ -329,7 +329,7 @@ export const honeymoonPackages = [
       travelInsuranceIncluded: false,
       internationalAvailable: true,
     },
-    heroImage: 'https://images.unsplash.com/photo-1468413253725-0d5181091126?auto=format&fit=crop&w=1400&q=80',
+    heroImage: '/images/packages/honeymoon-03.jpg',
     tags: ['Island', 'Flight Included', 'Beach honeymoon'],
   }),
   createHoneymoonPackage({
@@ -359,7 +359,7 @@ export const honeymoonPackages = [
       travelInsuranceIncluded: true,
       internationalAvailable: true,
     },
-    heroImage: 'https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=1400&q=80',
+    heroImage: '/images/packages/honeymoon-04.jpg',
     tags: ['Bali', 'Spa', 'Romantic Dinner', 'Flight Included'],
   }),
   createHoneymoonPackage({
@@ -389,7 +389,7 @@ export const honeymoonPackages = [
       travelInsuranceIncluded: true,
       internationalAvailable: true,
     },
-    heroImage: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=80',
+    heroImage: '/images/packages/honeymoon-01.jpg',
     tags: ['Luxury package', 'Villa room', 'Visa Included', 'Flight Included'],
   }),
 
@@ -420,7 +420,7 @@ export const honeymoonPackages = [
       travelInsuranceIncluded: false,
       internationalAvailable: false,
     },
-    heroImage: 'https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1400&q=80',
+    heroImage: '/images/packages/honeymoon-02.jpg',
     tags: ['Domestic only', '3-day honeymoon', 'Myanmar'],
   }),
   createHoneymoonPackage({
@@ -450,7 +450,7 @@ export const honeymoonPackages = [
       travelInsuranceIncluded: false,
       internationalAvailable: true,
     },
-    heroImage: 'https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=1400&q=80',
+    heroImage: '/images/packages/honeymoon-03.jpg',
     tags: ['Island', 'Flight Included', 'Duration ≤ 4 days'],
   }),
   createHoneymoonPackage({
@@ -480,7 +480,7 @@ export const honeymoonPackages = [
       travelInsuranceIncluded: false,
       internationalAvailable: true,
     },
-    heroImage: 'https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1400&q=80',
+    heroImage: '/images/packages/honeymoon-04.jpg',
     tags: ['Beach honeymoon', 'Spa', 'Romantic Dinner', 'Bali'],
   }),
   createHoneymoonPackage({
@@ -510,7 +510,7 @@ export const honeymoonPackages = [
       travelInsuranceIncluded: true,
       internationalAvailable: true,
     },
-    heroImage: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1400&q=80',
+    heroImage: '/images/packages/honeymoon-01.jpg',
     tags: ['Luxury package', 'Villa room', 'Beach honeymoon', 'Visa Included'],
   }),
 
@@ -541,7 +541,7 @@ export const honeymoonPackages = [
       travelInsuranceIncluded: false,
       internationalAvailable: false,
     },
-    heroImage: 'https://images.unsplash.com/photo-1470246973918-29a93221c455?auto=format&fit=crop&w=1400&q=80',
+    heroImage: '/images/packages/honeymoon-02.jpg',
     tags: ['Domestic only', '3-day honeymoon', 'Price ≤ 1,000,000'],
   }),
   createHoneymoonPackage({
@@ -571,7 +571,7 @@ export const honeymoonPackages = [
       travelInsuranceIncluded: false,
       internationalAvailable: true,
     },
-    heroImage: 'https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1400&q=80',
+    heroImage: '/images/packages/honeymoon-03.jpg',
     tags: ['City', 'Beach honeymoon', 'Flight Included', 'Thailand'],
   }),
   createHoneymoonPackage({
@@ -601,7 +601,7 @@ export const honeymoonPackages = [
       travelInsuranceIncluded: false,
       internationalAvailable: true,
     },
-    heroImage: 'https://images.unsplash.com/photo-1506953823976-52e1fdc0149a?auto=format&fit=crop&w=1400&q=80',
+    heroImage: '/images/packages/honeymoon-04.jpg',
     tags: ['Bali', 'Spa', 'Romantic Dinner', 'Flight Included'],
   }),
   createHoneymoonPackage({
@@ -631,7 +631,7 @@ export const honeymoonPackages = [
       travelInsuranceIncluded: true,
       internationalAvailable: true,
     },
-    heroImage: 'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1400&q=80',
+    heroImage: '/images/packages/honeymoon-01.jpg',
     tags: ['Luxury package', 'Villa room', 'Visa Included', 'Include spa'],
   }),
 
@@ -662,7 +662,7 @@ export const honeymoonPackages = [
       travelInsuranceIncluded: false,
       internationalAvailable: false,
     },
-    heroImage: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80',
+    heroImage: '/images/packages/honeymoon-02.jpg',
     tags: ['Domestic only', '3-day honeymoon', 'Price ≤ 1,000,000'],
   }),
   createHoneymoonPackage({
@@ -692,7 +692,7 @@ export const honeymoonPackages = [
       travelInsuranceIncluded: false,
       internationalAvailable: true,
     },
-    heroImage: 'https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1400&q=80',
+    heroImage: '/images/packages/honeymoon-03.jpg',
     tags: ['Island', 'Flight Included', 'Phuket'],
   }),
   createHoneymoonPackage({
@@ -722,7 +722,7 @@ export const honeymoonPackages = [
       travelInsuranceIncluded: false,
       internationalAvailable: true,
     },
-    heroImage: 'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1400&q=80',
+    heroImage: '/images/packages/honeymoon-04.jpg',
     tags: ['Bali', 'Include spa', 'Romantic Dinner', 'Beach honeymoon'],
   }),
   createHoneymoonPackage({
@@ -752,7 +752,7 @@ export const honeymoonPackages = [
       travelInsuranceIncluded: true,
       internationalAvailable: true,
     },
-    heroImage: 'https://images.unsplash.com/photo-1519822473474-53f2f6f2480d?auto=format&fit=crop&w=1400&q=80',
+    heroImage: '/images/packages/honeymoon-01.jpg',
     tags: ['Luxury package', 'Villa room', 'Visa Included', 'Flight Included'],
   }),
 ] as const

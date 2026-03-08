@@ -15,8 +15,7 @@ export const decorationFloralShops = [
     payment: {
       inAppAllowed: false,
     },
-    image:
-      'https://images.unsplash.com/photo-1478145046317-39f10e56b5e9?auto=format&fit=crop&w=1200&q=80',
+    image: '/images/vendors/decoration-floral-01.jpg',
   },
   {
     id: 'petalset',
@@ -34,8 +33,7 @@ export const decorationFloralShops = [
     payment: {
       inAppAllowed: false,
     },
-    image:
-      'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1200&q=80',
+    image: '/images/vendors/decoration-floral-02.jpg',
   },
   {
     id: 'glowcraft',
@@ -53,7 +51,6 @@ export const decorationFloralShops = [
     payment: {
       inAppAllowed: false,
     },
-    image:
-      'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=80',
+    image: '/images/vendors/decoration-floral-03.jpg',
   },
 ] as const

@@ -97,7 +97,7 @@ export const venuePackages = [
     guestRange: 'Up to 200 guests',
     durationHours: 5,
     venueType: 'Outdoor',
-    heroImage: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1400&q=80',
+    heroImage: '/images/packages/venue-01.jpg',
     tags: ['Outdoor', 'Garden', '200 guests', '5h'],
   }),
   createVenuePackage({
@@ -111,7 +111,7 @@ export const venuePackages = [
     guestRange: 'Up to 350 guests',
     durationHours: 6,
     venueType: 'Indoor/Outdoor',
-    heroImage: 'https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&w=1400&q=80',
+    heroImage: '/images/packages/venue-02.jpg',
     tags: ['Indoor/Outdoor', 'Premium', '350 guests', '6h'],
   }),
   createVenuePackage({
@@ -125,7 +125,7 @@ export const venuePackages = [
     guestRange: 'Up to 500 guests',
     durationHours: 8,
     venueType: 'Luxury Hall',
-    heroImage: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1400&q=80',
+    heroImage: '/images/packages/venue-03.jpg',
     tags: ['Luxury', '500 guests', '8h', 'Grand'],
   }),
   createVenuePackage({
@@ -139,7 +139,7 @@ export const venuePackages = [
     guestRange: 'Up to 400 guests',
     durationHours: 6,
     venueType: 'Premium Hall',
-    heroImage: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1400&q=80',
+    heroImage: '/images/packages/venue-04.jpg',
     tags: ['Premium', '400 guests', '6h'],
   }),
 
@@ -154,7 +154,7 @@ export const venuePackages = [
     guestRange: 'Up to 180 guests',
     durationHours: 5,
     venueType: 'Indoor Hall',
-    heroImage: 'https://images.unsplash.com/photo-1478146896981-b80fe463b330?auto=format&fit=crop&w=1400&q=80',
+    heroImage: '/images/packages/venue-01.jpg',
     tags: ['Hall', 'Entry', '180 guests'],
   }),
   createVenuePackage({
@@ -168,7 +168,7 @@ export const venuePackages = [
     guestRange: 'Up to 300 guests',
     durationHours: 6,
     venueType: 'Indoor Hall',
-    heroImage: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1400&q=80',
+    heroImage: '/images/packages/venue-02.jpg',
     tags: ['Hall', '300 guests', '6h'],
   }),
   createVenuePackage({
@@ -182,7 +182,7 @@ export const venuePackages = [
     guestRange: 'Up to 420 guests',
     durationHours: 7,
     venueType: 'Premium Hall',
-    heroImage: 'https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=1400&q=80',
+    heroImage: '/images/packages/venue-03.jpg',
     tags: ['Premium', '420 guests', '7h'],
   }),
   createVenuePackage({
@@ -196,7 +196,7 @@ export const venuePackages = [
     guestRange: 'Up to 550 guests',
     durationHours: 8,
     venueType: 'Grand Hall',
-    heroImage: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1400&q=80',
+    heroImage: '/images/packages/venue-04.jpg',
     tags: ['Grand', '550 guests', '8h', 'Luxury'],
   }),
 
@@ -211,7 +211,7 @@ export const venuePackages = [
     guestRange: 'Up to 200 guests',
     durationHours: 5,
     venueType: 'Royal Hall',
-    heroImage: 'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1400&q=80',
+    heroImage: '/images/packages/venue-01.jpg',
     tags: ['Royal', '200 guests', '5h'],
   }),
   createVenuePackage({
@@ -225,7 +225,7 @@ export const venuePackages = [
     guestRange: 'Up to 330 guests',
     durationHours: 6,
     venueType: 'Royal Hall',
-    heroImage: 'https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=1400&q=80',
+    heroImage: '/images/packages/venue-02.jpg',
     tags: ['Royal', 'Gold', '330 guests'],
   }),
   createVenuePackage({
@@ -239,7 +239,7 @@ export const venuePackages = [
     guestRange: 'Up to 480 guests',
     durationHours: 7,
     venueType: 'Royal Luxury Hall',
-    heroImage: 'https://images.unsplash.com/photo-1472653431158-6364773b2a56?auto=format&fit=crop&w=1400&q=80',
+    heroImage: '/images/packages/venue-03.jpg',
     tags: ['Royal', 'Diamond', '480 guests', 'Luxury'],
   }),
   createVenuePackage({
@@ -253,7 +253,7 @@ export const venuePackages = [
     guestRange: 'Up to 650 guests',
     durationHours: 8,
     venueType: 'Imperial Grand Hall',
-    heroImage: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1400&q=80',
+    heroImage: '/images/packages/venue-04.jpg',
     tags: ['Imperial', 'Elite', '650 guests', 'Luxury'],
   }),
 
@@ -268,7 +268,7 @@ export const venuePackages = [
     guestRange: 'Up to 150 guests',
     durationHours: 5,
     venueType: 'Indoor Hall',
-    heroImage: 'https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&w=1400&q=80',
+    heroImage: '/images/packages/venue-01.jpg',
     tags: ['Affordable', '150 guests', 'Hall'],
   }),
   createVenuePackage({
@@ -282,7 +282,7 @@ export const venuePackages = [
     guestRange: 'Up to 260 guests',
     durationHours: 6,
     venueType: 'Indoor Hall',
-    heroImage: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1400&q=80',
+    heroImage: '/images/packages/venue-02.jpg',
     tags: ['Hall', '260 guests', '6h'],
   }),
   createVenuePackage({
@@ -296,7 +296,7 @@ export const venuePackages = [
     guestRange: 'Up to 380 guests',
     durationHours: 7,
     venueType: 'Premium Hall',
-    heroImage: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1400&q=80',
+    heroImage: '/images/packages/venue-03.jpg',
     tags: ['Luxe', '380 guests', '7h'],
   }),
   createVenuePackage({
@@ -310,7 +310,7 @@ export const venuePackages = [
     guestRange: 'Up to 500 guests',
     durationHours: 8,
     venueType: 'Grand Hall',
-    heroImage: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1400&q=80',
+    heroImage: '/images/packages/venue-04.jpg',
     tags: ['Dream', '500 guests', '8h', 'Grand'],
   }),
 
@@ -325,7 +325,7 @@ export const venuePackages = [
     guestRange: 'Up to 190 guests',
     durationHours: 5,
     venueType: 'Indoor Hall',
-    heroImage: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1400&q=80',
+    heroImage: '/images/packages/venue-01.jpg',
     tags: ['Golden', '190 guests', 'Entry'],
   }),
   createVenuePackage({
@@ -339,7 +339,7 @@ export const venuePackages = [
     guestRange: 'Up to 320 guests',
     durationHours: 6,
     venueType: 'Indoor Hall',
-    heroImage: 'https://images.unsplash.com/photo-1478146896981-b80fe463b330?auto=format&fit=crop&w=1400&q=80',
+    heroImage: '/images/packages/venue-02.jpg',
     tags: ['Golden', '320 guests', '6h'],
   }),
   createVenuePackage({
@@ -353,7 +353,7 @@ export const venuePackages = [
     guestRange: 'Up to 450 guests',
     durationHours: 7,
     venueType: 'Premium Hall',
-    heroImage: 'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1400&q=80',
+    heroImage: '/images/packages/venue-03.jpg',
     tags: ['Golden', 'Premium', '450 guests'],
   }),
   createVenuePackage({
@@ -367,7 +367,7 @@ export const venuePackages = [
     guestRange: 'Up to 620 guests',
     durationHours: 8,
     venueType: 'Grand Hall',
-    heroImage: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1400&q=80',
+    heroImage: '/images/packages/venue-04.jpg',
     tags: ['Golden', 'Dynasty', '620 guests', 'Grand'],
   }),
 ] as const

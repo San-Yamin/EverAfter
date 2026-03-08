@@ -14,8 +14,7 @@ export const transportationShops = [
     payment: {
       inAppAllowed: true,
     },
-    image:
-      'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1200&q=80',
+    image: '/images/vendors/transportation-01.jpg',
     tags: ['Transportation', 'Luxury', 'Chauffeur', 'Wedding Cars'],
   },
   {
@@ -33,8 +32,7 @@ export const transportationShops = [
     payment: {
       inAppAllowed: true,
     },
-    image:
-      'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80',
+    image: '/images/vendors/transportation-02.jpg',
     tags: ['Transportation', 'Vintage', 'Traditional', 'Ceremony'],
   },
   {
@@ -52,8 +50,7 @@ export const transportationShops = [
     payment: {
       inAppAllowed: true,
     },
-    image:
-      'https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=1200&q=80',
+    image: '/images/vendors/transportation-01.jpg',
     tags: ['Transportation', 'Electric', 'City Transfer', 'Guest Shuttle'],
   },
 ] as const

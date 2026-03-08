@@ -7,8 +7,7 @@ export const cateringCakeShops = [
     verified: true,
     startingPriceMMK: 18000,
     location: 'Kamayut Township, Yangon',
-    image:
-      'https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1200&q=80',
+    image: '/images/vendors/catering-cake-01.jpg',
     rating: 4.8,
     reviewCount: 146,
     tags: ['Catering', 'Buffet', 'Myanmar', 'Wedding'],
@@ -21,8 +20,7 @@ export const cateringCakeShops = [
     verified: true,
     startingPriceMMK: 280000,
     location: 'Botahtaung Township, Yangon',
-    image:
-      'https://images.unsplash.com/photo-1464349153735-7db50ed83c84?auto=format&fit=crop&w=1200&q=80',
+    image: '/images/vendors/catering-cake-02.jpg',
     rating: 4.7,
     reviewCount: 121,
     tags: ['Cake', 'Dessert', 'Fondant', 'Wedding'],
@@ -35,8 +33,7 @@ export const cateringCakeShops = [
     verified: true,
     startingPriceMMK: 24000,
     location: 'Mayangone Township, Yangon',
-    image:
-      'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80',
+    image: '/images/vendors/catering-cake-03.jpg',
     rating: 4.9,
     reviewCount: 178,
     tags: ['Catering', 'Fine Dining', 'International', 'Wedding'],

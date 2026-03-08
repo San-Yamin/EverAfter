@@ -27,8 +27,7 @@ export const bridalBeautyShops: BridalBeautyShop[] = [
     payment: {
       inAppAllowed: true,
     },
-    image:
-      'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1200&q=80',
+    image: '/images/vendors/bridal-beauty-01.jpg',
     tags: ['Bridal', 'Makeup', 'Hair', 'Studio', 'On-site'],
   },
   {
@@ -46,8 +45,7 @@ export const bridalBeautyShops: BridalBeautyShop[] = [
     payment: {
       inAppAllowed: true,
     },
-    image:
-      'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=1200&q=80',
+    image: '/images/vendors/bridal-beauty-02.jpg',
     tags: ['Bridal', 'Natural', 'Trial'],
   },
   {
@@ -65,8 +63,7 @@ export const bridalBeautyShops: BridalBeautyShop[] = [
     payment: {
       inAppAllowed: true,
     },
-    image:
-      'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1200&q=80',
+    image: '/images/vendors/bridal-beauty-03.jpg',
     tags: ['Bridal', 'Soft Glam', 'Hair'],
   },
   {
@@ -84,8 +81,7 @@ export const bridalBeautyShops: BridalBeautyShop[] = [
     payment: {
       inAppAllowed: true,
     },
-    image:
-      'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1200&q=80',
+    image: '/images/vendors/bridal-beauty-04.jpg',
     tags: ['Premium', 'Bridal', 'On-site'],
   },
   {
@@ -103,8 +99,7 @@ export const bridalBeautyShops: BridalBeautyShop[] = [
     payment: {
       inAppAllowed: true,
     },
-    image:
-      'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1200&q=80',
+    image: '/images/vendors/bridal-beauty-01.jpg',
     tags: ['Bridal', 'Photoshoot', 'Groom Add-on'],
   },
 ]

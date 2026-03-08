@@ -7,8 +7,7 @@ export const clothingFashionShops = [
     verified: true,
     startingPriceMMK: 60000,
     location: 'Yangon',
-    image:
-      'https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=1200&q=80',
+    image: '/images/vendors/clothing-fashion-01.jpg',
     rating: 4.5,
     reviewCount: 48,
     serviceTypeText: 'Myanmar Ready-to-Wear Clothing',
@@ -27,8 +26,7 @@ export const clothingFashionShops = [
     verified: true,
     startingPriceMMK: 4000,
     location: 'Yangon',
-    image:
-      'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=80',
+    image: '/images/vendors/clothing-fashion-02.jpg',
     rating: 4.4,
     reviewCount: 37,
     serviceTypeText: 'Fabric Shop (Per Yard Pricing)',
@@ -47,8 +45,7 @@ export const clothingFashionShops = [
     verified: true,
     startingPriceMMK: 250000,
     location: 'Yangon',
-    image:
-      'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=1200&q=80',
+    image: '/images/vendors/clothing-fashion-03.jpg',
     rating: 4.8,
     reviewCount: 72,
     serviceTypeText: 'Wedding & Dinner Dress Collection',

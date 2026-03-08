@@ -109,7 +109,10 @@ export function VendorsView({
                   variants={itemVariants}
                   className="flex items-center gap-4 rounded-xl bg-white p-4 shadow-[0_12px_24px_rgba(15,23,42,0.08)]"
                 >
-                  <img src={vendor.image} alt={vendor.name} className="h-16 w-16 rounded-xl object-cover" loading="lazy" />
+                  <div className="relative w-24 shrink-0 overflow-hidden rounded-2xl aspect-[4/3]">
+                    <img src={vendor.image} alt={vendor.name} className="h-full w-full object-cover" loading="lazy" />
+                    <div className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-slate-950/30 to-transparent" />
+                  </div>
 
                   <div className="min-w-0 flex-1">
                     <h3 className="truncate text-base font-semibold text-slate-900">{vendor.name}</h3>

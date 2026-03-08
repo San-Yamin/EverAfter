@@ -14,8 +14,7 @@ export const healthFitnessShops = [
     payment: {
       inAppAllowed: true,
     },
-    image:
-      'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1200&q=80',
+    image: '/images/vendors/health-fitness-01.jpg',
     tags: ['Medical Check', 'Wellness', 'Cardio', 'Lab Tests'],
   },
   {
@@ -33,8 +32,7 @@ export const healthFitnessShops = [
     payment: {
       inAppAllowed: true,
     },
-    image:
-      'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1200&q=80',
+    image: '/images/vendors/health-fitness-02.jpg',
     tags: ['Aesthetic', 'Skin Care', 'Bridal Glow', 'Anti-Aging'],
   },
   {
@@ -52,8 +50,7 @@ export const healthFitnessShops = [
     payment: {
       inAppAllowed: true,
     },
-    image:
-      'https://images.unsplash.com/photo-1666214280391-8ff5bd3c0bf0?auto=format&fit=crop&w=1200&q=80',
+    image: '/images/vendors/health-fitness-03.jpg',
     tags: ['Family Care', 'Children', 'Senior Wellness', 'Comprehensive Pack'],
   },
 ] as const

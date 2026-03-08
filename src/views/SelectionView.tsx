@@ -147,7 +147,7 @@ export function SelectionView({
                     <Check size={16} />
                   </button>
 
-                  <img src={item.heroImages[0]} alt={item.title} className="h-14 w-14 rounded-xl object-cover" />
+                  <div className="relative h-14 w-14 overflow-hidden rounded-xl"><img src={item.heroImages[0]} alt={item.title} className="h-full w-full object-cover" /><div className="absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-slate-950/25 to-transparent" /></div>
 
                   <div className="min-w-0 flex-1">
                     <h3 className="truncate text-sm font-semibold text-slate-900">{item.title}</h3>

@@ -1,4 +1,5 @@
-import { ArrowLeft, CheckCircle2, Heart, MapPin, Phone, Star } from 'lucide-react'
+import { useMemo, useState } from 'react'
+import { ArrowLeft, CheckCircle2, Heart, MapPin, Phone, Star, X } from 'lucide-react'
 import type { Package, Shop } from '../types/catalog'
 
 type VendorDetailViewProps = {
@@ -24,6 +25,20 @@ export function VendorDetailView({
   isPackageSaved,
   formatMMK,
 }: VendorDetailViewProps) {
+  const [isGalleryOpen, setIsGalleryOpen] = useState(false)
+
+  const galleryImages = useMemo(() => {
+    const fallbackImages = [
+      '/images/gallery/romantic-gallery-01.jpg',
+      '/images/gallery/romantic-gallery-02.jpg',
+      '/images/gallery/romantic-gallery-03.jpg',
+    ]
+
+    return Array.from(new Set([selectedVendor?.image, ...vendorPackages.flatMap((pack) => pack.heroImages), ...fallbackImages].filter(Boolean) as string[])).slice(0, 9)
+  }, [selectedVendor, vendorPackages])
+
+  const heroGalleryImages = galleryImages.slice(0, 3)
+
   return (
     <main className="mx-auto max-w-[480px] pb-44 font-poppins">
       <header className="rounded-b-[32px] bg-white px-4 pb-4 pt-5 shadow-[0_12px_26px_rgba(13,92,171,0.12)]">
@@ -43,10 +58,39 @@ export function VendorDetailView({
       {selectedVendor && (
         <section className="space-y-4 px-4 pt-4">
           <article className="overflow-hidden rounded-3xl border border-[#E8F1FB] bg-white shadow-[0_10px_22px_rgba(13,92,171,0.12)]">
-            <div className="relative h-52">
-              <img src={selectedVendor.image} alt={selectedVendor.name} className="h-full w-full object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-900/55 via-slate-900/10 to-transparent" />
+            <div className="relative p-2">
+              <div className="grid h-[320px] grid-cols-3 grid-rows-2 gap-2 overflow-hidden rounded-[22px] bg-slate-100">
+                <button
+                  type="button"
+                  onClick={() => setIsGalleryOpen(true)}
+                  className="group relative col-span-2 row-span-2 overflow-hidden text-left"
+                >
+                  <img src={heroGalleryImages[0]} alt={selectedVendor.name} className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]" />
+                  <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/55 to-transparent" />
+                </button>
+
+                {heroGalleryImages.slice(1, 3).map((image, index) => (
+                  <button
+                    key={`${image}-${index}`}
+                    type="button"
+                    onClick={() => setIsGalleryOpen(true)}
+                    className="group relative overflow-hidden text-left"
+                  >
+                    <img src={image} alt={`${selectedVendor.name} gallery ${index + 2}`} className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]" />
+                    <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/40 to-transparent" />
+                  </button>
+                ))}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setIsGalleryOpen(true)}
+                className="absolute bottom-5 right-5 rounded-xl bg-black/60 px-3 py-1.5 text-sm font-medium text-white backdrop-blur-sm"
+              >
+                View All Photos
+              </button>
             </div>
+
             <div className="p-5">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <h2 className="text-2xl font-semibold text-slate-900">{selectedVendor.name}</h2>
@@ -114,8 +158,9 @@ export function VendorDetailView({
                     onClick={() => openPackageDetail(pack)}
                     className="cursor-pointer overflow-hidden rounded-3xl border border-[#E8F1FB] bg-white shadow-[0_16px_32px_rgba(13,92,171,0.12)] transition-transform duration-150 hover:-translate-y-0.5"
                   >
-                    <div className="relative">
-                      <img src={getPackageImage(pack)} alt={pack.title} className="h-32 w-full object-cover" loading="lazy" />
+                    <div className="relative aspect-[4/3] overflow-hidden rounded-b-none rounded-t-3xl">
+                      <img src={getPackageImage(pack)} alt={pack.title} className="h-full w-full object-cover" loading="lazy" />
+                      <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-slate-950/40 to-transparent" />
                       <button
                         type="button"
                         onClick={(event) => {
@@ -171,6 +216,36 @@ export function VendorDetailView({
               )}
             </div>
           </div>
+
+          {isGalleryOpen && (
+            <div className="fixed inset-0 z-50 bg-slate-950/80 px-4 py-6 backdrop-blur-sm">
+              <div className="mx-auto flex h-full max-w-[480px] flex-col overflow-hidden rounded-[28px] bg-white shadow-[0_24px_60px_rgba(15,23,42,0.35)]">
+                <div className="flex items-center justify-between border-b border-slate-200 px-4 py-4">
+                  <div>
+                    <h2 className="text-base font-semibold text-slate-900">{selectedVendor.name} Photos</h2>
+                    <p className="text-xs text-slate-500">Curated gallery preview</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setIsGalleryOpen(false)}
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-slate-700"
+                    aria-label="Close gallery"
+                  >
+                    <X size={18} />
+                  </button>
+                </div>
+
+                <div className="grid flex-1 grid-cols-2 gap-3 overflow-y-auto p-4">
+                  {galleryImages.map((image, index) => (
+                    <div key={`${image}-${index}`} className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-slate-100">
+                      <img src={image} alt={`${selectedVendor.name} photo ${index + 1}`} className="h-full w-full object-cover" />
+                      <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-slate-950/30 to-transparent" />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
         </section>
       )}
     </main>

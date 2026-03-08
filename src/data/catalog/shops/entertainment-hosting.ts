@@ -15,8 +15,7 @@ export const entertainmentHostingShops = [
     payment: {
       inAppAllowed: false,
     },
-    image:
-      'https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=1200&q=80',
+    image: '/images/vendors/entertainment-hosting-01.jpg',
   },
   {
     id: 'partynest',
@@ -34,8 +33,7 @@ export const entertainmentHostingShops = [
     payment: {
       inAppAllowed: false,
     },
-    image:
-      'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=80',
+    image: '/images/vendors/entertainment-hosting-02.jpg',
   },
   {
     id: 'funvows',
@@ -53,7 +51,6 @@ export const entertainmentHostingShops = [
     payment: {
       inAppAllowed: false,
     },
-    image:
-      'https://images.unsplash.com/photo-1464375117522-1311d6a5b81f?auto=format&fit=crop&w=1200&q=80',
+    image: '/images/vendors/entertainment-hosting-01.jpg',
   },
 ] as const
