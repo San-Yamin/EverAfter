@@ -47,7 +47,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'EverAfter Premium Studio',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-01.jpg',
     priceMMK: 12800000,
     categories: ['Full Combo', 'Luxury', 'Photography', 'Venue'],
     includes: ['🍽 Catering for 300 guests', '📸 Full-day photo + video', '💄 Bridal makeup + touch-up'],
@@ -59,7 +59,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Lotus Wedding Collective',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1465495976277-4387d4b0d799?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-02.jpg',
     priceMMK: 8200000,
     categories: ['Full Combo', 'Budget-Friendly', 'Venue'],
     includes: ['🏛 Ballroom venue setup', '🍽 Standard catering menu', '🎀 Stage and floral decoration'],
@@ -70,7 +70,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Golden Hour Studio',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-03.jpg',
     priceMMK: 5600000,
     categories: ['Photography', 'Luxury', 'Makeup'],
     includes: ['📸 Cinematic pre-wedding photos', '🎥 Highlight teaser reel', '💄 HD bridal makeup session'],
@@ -81,7 +81,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Royal Hall Events',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-04.jpg',
     priceMMK: 16900000,
     categories: ['Venue', 'Luxury', 'Decoration'],
     includes: ['🏛 Premium ballroom + lighting', '🌸 Floral tunnel entrance', '🎤 Live emcee coordination'],
@@ -93,7 +93,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Mingalar Services',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1478145046317-39f10e56b5e9?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-05.jpg',
     priceMMK: 3900000,
     categories: ['Budget-Friendly', 'Catering', 'Decoration'],
     includes: ['🍽 Catering for 150 guests', '🎀 Essential stage decor', '🚗 Bride transport arrangement'],
@@ -104,7 +104,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'KBZ Signature Partners',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-06.jpg',
     priceMMK: 24500000,
     categories: ['Full Combo', 'Luxury', 'Entertainment'],
     includes: ['🎶 Live band + sound system', '🍽 Premium catering station', '📸 Drone and cinematic coverage'],
@@ -115,7 +115,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Silk Rose Bridal',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-01.jpg',
     priceMMK: 3200000,
     categories: ['Clothing', 'Luxury'],
     includes: ['Custom gown design + fittings', 'Veil and accessory styling', 'Two alteration appointments'],
@@ -126,7 +126,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Ivory Tailor House',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1594938328870-9623159c8c99?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-02.jpg',
     priceMMK: 2850000,
     categories: ['Clothing'],
     includes: ['Tailored bridal suit or gown', 'Fabric consultation and swatches', 'Three fitting sessions'],
@@ -137,7 +137,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'EverGem',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-03.jpg',
     priceMMK: 6800000,
     categories: ['Jewelry', 'Luxury'],
     includes: ['Diamond engagement ring', 'Gold wedding bands', 'Certification and warranty'],
@@ -148,7 +148,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'LuxeRing',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1518544801976-3e159e50e5bb?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-04.jpg',
     priceMMK: 5200000,
     categories: ['Jewelry'],
     includes: ['Pear-cut diamond set', 'Engraving option', 'Lifetime polish service'],
@@ -159,7 +159,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Azure Isles Travel',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-05.jpg',
     priceMMK: 6200000,
     categories: ['Honeymoon'],
     includes: ['4-star ocean villa stay', 'Airport transfers', 'Daily breakfast and sunset dinner', 'Island tour'],
@@ -170,7 +170,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Sunset Cove Escapes',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-06.jpg',
     priceMMK: 7200000,
     categories: ['Honeymoon', 'Luxury'],
     includes: ['Private beachfront suite', 'Couples spa session', 'Guided island experience', 'Airport pickup'],
@@ -181,7 +181,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Ivory Ride Chauffeur',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-01.jpg',
     priceMMK: 1200000,
     categories: ['Transportation'],
     includes: ['Decorated lead car', 'Chauffeur service (8 hours)', 'Photo-ready fleet coordination'],
@@ -192,7 +192,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'LuxRide',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-02.jpg',
     priceMMK: 1200000,
     categories: ['Transportation'],
     includes: ['Chauffeur included', 'Decor option available'],
@@ -203,7 +203,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'LuxRide',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-03.jpg',
     priceMMK: 1500000,
     categories: ['Transportation'],
     includes: ['Spacious bridal ride', 'Chauffeur included'],
@@ -214,7 +214,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'LuxRide',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-04.jpg',
     priceMMK: 1800000,
     categories: ['Transportation'],
     includes: ['Perfect for couple grand entrance', 'Chauffeur included'],
@@ -225,7 +225,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'LuxRide',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-05.jpg',
     priceMMK: 2400000,
     categories: ['Transportation'],
     includes: ['VIP couple + family ride', 'Chauffeur included'],
@@ -236,7 +236,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'LuxRide',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-06.jpg',
     priceMMK: 1600000,
     categories: ['Transportation'],
     includes: ['Modern eco-luxury option', 'Chauffeur included'],
@@ -247,7 +247,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'LuxRide',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-01.jpg',
     priceMMK: 900000,
     categories: ['Transportation'],
     includes: ['Fresh flowers / ribbon / custom theme'],
@@ -258,7 +258,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'LuxRide',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-02.jpg',
     priceMMK: 1100000,
     categories: ['Transportation'],
     includes: ['For overseas guests', 'Chauffeur included'],
@@ -269,7 +269,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'LuxRide',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-03.jpg',
     priceMMK: 950000,
     categories: ['Transportation'],
     includes: ['Flexible booking (3–8 hours)'],
@@ -280,7 +280,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'RoyalMove',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-04.jpg',
     priceMMK: 2000000,
     categories: ['Transportation'],
     includes: ['Royal theme decoration'],
@@ -291,7 +291,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'RoyalMove',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-05.jpg',
     priceMMK: 1800000,
     categories: ['Transportation'],
     includes: ['Retro elegant entrance'],
@@ -302,7 +302,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'RoyalMove',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-06.jpg',
     priceMMK: 2400000,
     categories: ['Transportation'],
     includes: ['Fairytale royal entrance'],
@@ -313,7 +313,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'RoyalMove',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-01.jpg',
     priceMMK: 1600000,
     categories: ['Transportation'],
     includes: ['Red & gold theme option'],
@@ -324,7 +324,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'RoyalMove',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-02.jpg',
     priceMMK: 1800000,
     categories: ['Transportation'],
     includes: ['20–40 passenger transport'],
@@ -335,7 +335,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'RoyalMove',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-03.jpg',
     priceMMK: 2200000,
     categories: ['Transportation'],
     includes: ['3–5 car coordination'],
@@ -346,7 +346,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'RoyalMove',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-04.jpg',
     priceMMK: 1900000,
     categories: ['Transportation'],
     includes: ['Decorated groom entrance'],
@@ -357,7 +357,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'RoyalMove',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-05.jpg',
     priceMMK: 1500000,
     categories: ['Transportation'],
     includes: ['Chinese / Indian / Myanmar theme'],
@@ -368,7 +368,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'SwiftCar',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-06.jpg',
     priceMMK: 450000,
     categories: ['Transportation'],
     includes: ['Chauffeur included'],
@@ -379,7 +379,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'SwiftCar',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-01.jpg',
     priceMMK: 650000,
     categories: ['Transportation'],
     includes: ['Family-friendly transport'],
@@ -390,7 +390,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'SwiftCar',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-02.jpg',
     priceMMK: 750000,
     categories: ['Transportation'],
     includes: ['10–15 passenger van'],
@@ -401,7 +401,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'SwiftCar',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-03.jpg',
     priceMMK: 900000,
     categories: ['Transportation'],
     includes: ['Guest transfer service'],
@@ -412,7 +412,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'SwiftCar',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-04.jpg',
     priceMMK: 600000,
     categories: ['Transportation'],
     includes: ['Pickup & return service'],
@@ -423,7 +423,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'SwiftCar',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-05.jpg',
     priceMMK: 550000,
     categories: ['Transportation'],
     includes: ['Flexible time booking'],
@@ -434,7 +434,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'SwiftCar',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-06.jpg',
     priceMMK: 500000,
     categories: ['Transportation'],
     includes: ['Use client’s own car'],
@@ -445,7 +445,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'SwiftCar',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-01.jpg',
     priceMMK: 700000,
     categories: ['Transportation'],
     includes: ['Safe transport after wedding'],
@@ -456,7 +456,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Serenity Spa Wellness',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-02.jpg',
     priceMMK: 880000,
     categories: ['Health'],
     includes: ['Pre-wedding spa ritual', 'Couple massage session', 'Relaxation lounge access'],
@@ -467,7 +467,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Radiant Calm Studio',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-03.jpg',
     priceMMK: 760000,
     categories: ['Health'],
     includes: ['Mindful wellness consultation', 'Hydrating facial treatment', 'Stress relief therapy'],
@@ -478,7 +478,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Paper & Lace Atelier',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1487843499992-df13f8b3c66f?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-04.jpg',
     priceMMK: 520000,
     categories: ['Invitations'],
     includes: ['Custom invitation suite', 'RSVP and details cards', 'Foil stamping accents'],
@@ -489,7 +489,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Golden Script Studio',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1487843499992-df13f8b3c66f?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-05.jpg',
     priceMMK: 480000,
     categories: ['Invitations'],
     includes: ['Modern calligraphy design', 'Envelope addressing', 'Premium paper stock'],
@@ -500,7 +500,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Starlight Beauty Studio',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-06.jpg',
     priceMMK: 1260000,
     categories: ['Makeup'],
     includes: [
@@ -518,7 +518,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Starlight Beauty Studio',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-01.jpg',
     priceMMK: 1890000,
     categories: ['Makeup'],
     includes: [
@@ -536,7 +536,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Starlight Beauty Studio',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-02.jpg',
     priceMMK: 2200000,
     categories: ['Makeup'],
     includes: [
@@ -553,7 +553,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Starlight Beauty Studio',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-03.jpg',
     priceMMK: 3000000,
     categories: ['Makeup'],
     includes: [
@@ -570,7 +570,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Starlight Beauty Studio',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-04.jpg',
     priceMMK: 650000,
     categories: ['Makeup'],
     includes: [
@@ -586,7 +586,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Starlight Beauty Studio',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-05.jpg',
     priceMMK: 850000,
     categories: ['Makeup'],
     includes: [
@@ -603,7 +603,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Starlight Beauty Studio',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-06.jpg',
     priceMMK: 250000,
     categories: ['Makeup'],
     includes: [
@@ -619,7 +619,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Starlight Beauty Studio',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-01.jpg',
     priceMMK: 180000,
     categories: ['Makeup'],
     includes: [
@@ -635,7 +635,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Crystal Garden',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1465495976277-4387d4b0d799?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-02.jpg',
     priceMMK: 3500000,
     categories: ['Venue'],
     includes: [
@@ -654,7 +654,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Crystal Garden',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-03.jpg',
     priceMMK: 6000000,
     categories: ['Venue'],
     includes: [
@@ -674,7 +674,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Crystal Garden',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-04.jpg',
     priceMMK: 10000000,
     categories: ['Venue'],
     includes: [
@@ -695,7 +695,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Crystal Garden',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-05.jpg',
     priceMMK: 7800000,
     categories: ['Venue'],
     includes: [
@@ -718,7 +718,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'HoneyGo Travel Agency',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-06.jpg',
     priceMMK: 4500000,
     categories: ['Honeymoon'],
     includes: [
@@ -737,7 +737,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'HoneyGo Travel Agency',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-01.jpg',
     priceMMK: 9000000,
     categories: ['Honeymoon'],
     includes: [
@@ -756,7 +756,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'HoneyGo Travel Agency',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-02.jpg',
     priceMMK: 5500000,
     categories: ['Honeymoon'],
     includes: [
@@ -774,7 +774,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'HoneyGo Travel Agency',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-03.jpg',
     priceMMK: 6800000,
     categories: ['Honeymoon'],
     includes: [
@@ -793,7 +793,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'HoneyGo Travel Agency',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1526779259212-939e64788e3c?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-04.jpg',
     priceMMK: 1800000,
     categories: ['Honeymoon'],
     includes: [
@@ -811,7 +811,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Achit Kayee Travel',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-05.jpg',
     priceMMK: 1200000,
     categories: ['Honeymoon'],
     includes: [
@@ -828,7 +828,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Achit Kayee Travel',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-06.jpg',
     priceMMK: 2800000,
     categories: ['Honeymoon'],
     includes: [
@@ -845,7 +845,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Achit Kayee Travel',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-01.jpg',
     priceMMK: 5500000,
     categories: ['Honeymoon'],
     includes: [
@@ -862,7 +862,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Achit Kayee Travel',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-02.jpg',
     priceMMK: 12000000,
     categories: ['Honeymoon'],
     includes: [
@@ -879,7 +879,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Romance Route',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-03.jpg',
     priceMMK: 1000000,
     categories: ['Honeymoon'],
     includes: [
@@ -895,7 +895,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Romance Route',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-04.jpg',
     priceMMK: 2500000,
     categories: ['Honeymoon'],
     includes: [
@@ -911,7 +911,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Romance Route',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-05.jpg',
     priceMMK: 4800000,
     categories: ['Honeymoon'],
     includes: [
@@ -927,7 +927,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Romance Route',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-06.jpg',
     priceMMK: 11500000,
     categories: ['Honeymoon'],
     includes: [
@@ -943,7 +943,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Love You More Travel',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1526779259212-939e64788e3c?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-01.jpg',
     priceMMK: 950000,
     categories: ['Honeymoon'],
     includes: [
@@ -958,7 +958,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Love You More Travel',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-02.jpg',
     priceMMK: 2200000,
     categories: ['Honeymoon'],
     includes: [
@@ -973,7 +973,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Love You More Travel',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-03.jpg',
     priceMMK: 4900000,
     categories: ['Honeymoon'],
     includes: [
@@ -989,7 +989,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Love You More Travel',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-04.jpg',
     priceMMK: 11800000,
     categories: ['Honeymoon'],
     includes: [
@@ -1005,7 +1005,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'LoveLoop Travel',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1526779259212-939e64788e3c?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-05.jpg',
     priceMMK: 900000,
     categories: ['Honeymoon'],
     includes: [
@@ -1020,7 +1020,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'LoveLoop Travel',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-06.jpg',
     priceMMK: 2600000,
     categories: ['Honeymoon'],
     includes: [
@@ -1035,7 +1035,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'LoveLoop Travel',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-01.jpg',
     priceMMK: 5200000,
     categories: ['Honeymoon'],
     includes: [
@@ -1051,7 +1051,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'LoveLoop Travel',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-02.jpg',
     priceMMK: 12500000,
     categories: ['Honeymoon'],
     includes: [
@@ -1068,7 +1068,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Achit Kabar Venue',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1465495976277-4387d4b0d799?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-03.jpg',
     priceMMK: 2800000,
     categories: ['Venue'],
     includes: [
@@ -1084,7 +1084,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Achit Kabar Venue',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-04.jpg',
     priceMMK: 4900000,
     categories: ['Venue'],
     includes: [
@@ -1101,7 +1101,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Achit Kabar Venue',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-05.jpg',
     priceMMK: 7500000,
     categories: ['Venue'],
     includes: [
@@ -1118,7 +1118,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Achit Kabar Venue',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-06.jpg',
     priceMMK: 10500000,
     categories: ['Venue'],
     includes: [
@@ -1135,7 +1135,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'ChitChin Nan Taw',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1465495976277-4387d4b0d799?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-01.jpg',
     priceMMK: 3500000,
     categories: ['Venue'],
     includes: [
@@ -1151,7 +1151,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'ChitChin Nan Taw',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-02.jpg',
     priceMMK: 6000000,
     categories: ['Venue'],
     includes: [
@@ -1167,7 +1167,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'ChitChin Nan Taw',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-03.jpg',
     priceMMK: 9500000,
     categories: ['Venue'],
     includes: [
@@ -1183,7 +1183,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'ChitChin Nan Taw',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-04.jpg',
     priceMMK: 14000000,
     categories: ['Venue'],
     includes: [
@@ -1199,7 +1199,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Cherry Kabar Hall',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-05.jpg',
     priceMMK: 2200000,
     categories: ['Venue'],
     includes: [
@@ -1215,7 +1215,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Cherry Kabar Hall',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1465495976277-4387d4b0d799?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-06.jpg',
     priceMMK: 3800000,
     categories: ['Venue'],
     includes: [
@@ -1231,7 +1231,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Cherry Kabar Hall',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-01.jpg',
     priceMMK: 6500000,
     categories: ['Venue'],
     includes: [
@@ -1247,7 +1247,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Cherry Kabar Hall',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-02.jpg',
     priceMMK: 8800000,
     categories: ['Venue'],
     includes: [
@@ -1263,7 +1263,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Shwe Lat Twal',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-03.jpg',
     priceMMK: 3000000,
     categories: ['Venue'],
     includes: [
@@ -1279,7 +1279,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Shwe Lat Twal',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1465495976277-4387d4b0d799?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-04.jpg',
     priceMMK: 5200000,
     categories: ['Venue'],
     includes: [
@@ -1295,7 +1295,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Shwe Lat Twal',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-05.jpg',
     priceMMK: 7900000,
     categories: ['Venue'],
     includes: [
@@ -1311,7 +1311,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Shwe Lat Twal',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-06.jpg',
     priceMMK: 11800000,
     categories: ['Venue'],
     includes: [
@@ -1327,7 +1327,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'EverGlow Bridal Studio',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-01.jpg',
     priceMMK: 450000,
     categories: ['Makeup'],
     includes: ['Bridal makeup (HD)', 'Simple hairstyle', 'Basic veil setting', 'Touch-up kit'],
@@ -1338,7 +1338,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'EverGlow Bridal Studio',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-02.jpg',
     priceMMK: 750000,
     categories: ['Makeup'],
     includes: [
@@ -1355,7 +1355,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'EverGlow Bridal Studio',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-03.jpg',
     priceMMK: 1200000,
     categories: ['Makeup'],
     includes: [
@@ -1372,7 +1372,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'EverGlow Bridal Studio',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-04.jpg',
     priceMMK: 1800000,
     categories: ['Makeup'],
     includes: [
@@ -1389,7 +1389,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Blush & Bloom Bridal',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-05.jpg',
     priceMMK: 400000,
     categories: ['Makeup'],
     includes: ['Natural bridal makeup', 'Simple hair bun', 'Basic flower accessory'],
@@ -1400,7 +1400,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Blush & Bloom Bridal',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-06.jpg',
     priceMMK: 680000,
     categories: ['Makeup'],
     includes: ['HD makeup', 'Romantic wave hairstyle', 'Premium lashes', '2-hour touch-up support'],
@@ -1411,7 +1411,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Blush & Bloom Bridal',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-01.jpg',
     priceMMK: 1100000,
     categories: ['Makeup'],
     includes: ['Airbrush makeup', 'Custom floral hair styling', 'Skin glow prep', 'Groom light makeup'],
@@ -1422,7 +1422,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Blush & Bloom Bridal',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-02.jpg',
     priceMMK: 1700000,
     categories: ['Makeup'],
     includes: [
@@ -1439,7 +1439,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Aura Beauty',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-03.jpg',
     priceMMK: 420000,
     categories: ['Makeup'],
     includes: ['HD bridal makeup', 'Minimal hairstyle', 'Lash application'],
@@ -1450,7 +1450,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Aura Beauty',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-04.jpg',
     priceMMK: 720000,
     categories: ['Makeup'],
     includes: ['HD glow makeup', 'Soft glam hairstyle', 'Skin hydration prep', '3-hour touch-up'],
@@ -1461,7 +1461,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Aura Beauty',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-05.jpg',
     priceMMK: 1150000,
     categories: ['Makeup'],
     includes: ['Airbrush makeup', 'Custom bridal styling', 'Groom styling', 'Half-day assistant'],
@@ -1472,7 +1472,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Aura Beauty',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-06.jpg',
     priceMMK: 1900000,
     categories: ['Makeup'],
     includes: [
@@ -1489,7 +1489,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Golden Hour Bridal Studio',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-01.jpg',
     priceMMK: 480000,
     categories: ['Makeup'],
     includes: ['HD warm-tone makeup', 'Simple hairstyle', 'Basic touch-up'],
@@ -1500,7 +1500,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Golden Hour Bridal Studio',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-02.jpg',
     priceMMK: 800000,
     categories: ['Makeup'],
     includes: ['HD glow makeup', 'Elegant bun / wave styling', 'Premium lashes', '3-hour touch-up'],
@@ -1511,7 +1511,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Golden Hour Bridal Studio',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-03.jpg',
     priceMMK: 1250000,
     categories: ['Makeup'],
     includes: ['Airbrush bridal makeup', 'Custom golden-hour style look', 'Groom styling', 'Half-day assistant'],
@@ -1522,7 +1522,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Golden Hour Bridal Studio',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-04.jpg',
     priceMMK: 2000000,
     categories: ['Makeup'],
     includes: [
@@ -1539,7 +1539,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Chic Studio',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-05.jpg',
     priceMMK: 280000,
     categories: ['Makeup'],
     includes: [
@@ -1555,7 +1555,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Chic Studio',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-06.jpg',
     priceMMK: 450000,
     categories: ['Makeup'],
     includes: [
@@ -1571,7 +1571,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Chic Studio',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-01.jpg',
     priceMMK: 750000,
     categories: ['Makeup'],
     includes: [
@@ -1587,7 +1587,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Chic Studio',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-02.jpg',
     priceMMK: 1100000,
     categories: ['Makeup'],
     includes: [
@@ -1603,7 +1603,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'PureGlow Bride',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-03.jpg',
     priceMMK: 300000,
     categories: ['Makeup'],
     includes: [
@@ -1619,7 +1619,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'PureGlow Bride',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-04.jpg',
     priceMMK: 520000,
     categories: ['Makeup'],
     includes: [
@@ -1635,7 +1635,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'PureGlow Bride',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-05.jpg',
     priceMMK: 860000,
     categories: ['Makeup'],
     includes: [
@@ -1651,7 +1651,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'PureGlow Bride',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-06.jpg',
     priceMMK: 1200000,
     categories: ['Makeup'],
     includes: [
@@ -1667,7 +1667,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Ivory Crown Beauty',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-01.jpg',
     priceMMK: 320000,
     categories: ['Makeup'],
     includes: [
@@ -1683,7 +1683,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Ivory Crown Beauty',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-02.jpg',
     priceMMK: 580000,
     categories: ['Makeup'],
     includes: [
@@ -1699,7 +1699,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Ivory Crown Beauty',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-03.jpg',
     priceMMK: 900000,
     categories: ['Makeup'],
     includes: [
@@ -1715,7 +1715,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Ivory Crown Beauty',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-04.jpg',
     priceMMK: 1400000,
     categories: ['Makeup'],
     includes: [
@@ -1731,7 +1731,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Grace & Glam Bridal',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-05.jpg',
     priceMMK: 450000,
     categories: ['Makeup'],
     includes: [
@@ -1747,7 +1747,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Grace & Glam Bridal',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-06.jpg',
     priceMMK: 700000,
     categories: ['Makeup'],
     includes: [
@@ -1763,7 +1763,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Grace & Glam Bridal',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-01.jpg',
     priceMMK: 1100000,
     categories: ['Makeup'],
     includes: [
@@ -1779,7 +1779,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Grace & Glam Bridal',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-02.jpg',
     priceMMK: 1600000,
     categories: ['Makeup'],
     includes: [
@@ -1795,7 +1795,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'LoveLight Beauty Studio',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-03.jpg',
     priceMMK: 480000,
     categories: ['Makeup'],
     includes: [
@@ -1811,7 +1811,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'LoveLight Beauty Studio',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-04.jpg',
     priceMMK: 750000,
     categories: ['Makeup'],
     includes: [
@@ -1827,7 +1827,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'LoveLight Beauty Studio',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-05.jpg',
     priceMMK: 1150000,
     categories: ['Makeup'],
     includes: [
@@ -1843,7 +1843,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'LoveLight Beauty Studio',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-06.jpg',
     priceMMK: 1700000,
     categories: ['Makeup'],
     includes: [
@@ -1859,7 +1859,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Coral Kiss Travel',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-01.jpg',
     priceMMK: 1600000,
     categories: ['Honeymoon'],
     includes: [
@@ -1875,7 +1875,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Coral Kiss Travel',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-02.jpg',
     priceMMK: 3600000,
     categories: ['Honeymoon'],
     includes: [
@@ -1891,7 +1891,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Coral Kiss Travel',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-03.jpg',
     priceMMK: 5200000,
     categories: ['Honeymoon'],
     includes: [
@@ -1907,7 +1907,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Coral Kiss Travel',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-04.jpg',
     priceMMK: 9800000,
     categories: ['Honeymoon'],
     includes: [
@@ -1923,7 +1923,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'GlowTrip Co.',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1526779259212-939e64788e3c?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-05.jpg',
     priceMMK: 1200000,
     categories: ['Honeymoon'],
     includes: [
@@ -1939,7 +1939,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'GlowTrip Co.',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1526779259212-939e64788e3c?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-06.jpg',
     priceMMK: 1800000,
     categories: ['Honeymoon'],
     includes: [
@@ -1955,7 +1955,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'GlowTrip Co.',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1526779259212-939e64788e3c?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-01.jpg',
     priceMMK: 2200000,
     categories: ['Honeymoon'],
     includes: [
@@ -1971,7 +1971,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'GlowTrip Co.',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1526779259212-939e64788e3c?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-02.jpg',
     priceMMK: 2400000,
     categories: ['Honeymoon'],
     includes: [
@@ -1987,7 +1987,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Paradise Whisper Co.',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1526779259212-939e64788e3c?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-03.jpg',
     priceMMK: 1100000,
     categories: ['Honeymoon'],
     includes: [
@@ -2003,7 +2003,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Paradise Whisper Co.',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1526779259212-939e64788e3c?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-04.jpg',
     priceMMK: 1700000,
     categories: ['Honeymoon'],
     includes: [
@@ -2019,7 +2019,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Paradise Whisper Co.',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1526779259212-939e64788e3c?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-05.jpg',
     priceMMK: 2100000,
     categories: ['Honeymoon'],
     includes: [
@@ -2035,7 +2035,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Paradise Whisper Co.',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1526779259212-939e64788e3c?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-06.jpg',
     priceMMK: 2300000,
     categories: ['Honeymoon'],
     includes: [
@@ -2051,7 +2051,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Eternal Tide Getaways',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-01.jpg',
     priceMMK: 2400000,
     categories: ['Honeymoon'],
     includes: [
@@ -2067,7 +2067,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Eternal Tide Getaways',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-02.jpg',
     priceMMK: 3800000,
     categories: ['Honeymoon'],
     includes: [
@@ -2083,7 +2083,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Eternal Tide Getaways',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-03.jpg',
     priceMMK: 9200000,
     categories: ['Honeymoon'],
     includes: [
@@ -2099,7 +2099,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Eternal Tide Getaways',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-04.jpg',
     priceMMK: 12000000,
     categories: ['Honeymoon'],
     includes: [
@@ -2115,7 +2115,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Drift Together',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1526779259212-939e64788e3c?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-05.jpg',
     priceMMK: 2000000,
     categories: ['Honeymoon'],
     includes: [
@@ -2131,7 +2131,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Drift Together',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-06.jpg',
     priceMMK: 3600000,
     categories: ['Honeymoon'],
     includes: [
@@ -2147,7 +2147,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Drift Together',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-01.jpg',
     priceMMK: 5200000,
     categories: ['Honeymoon'],
     includes: [
@@ -2163,7 +2163,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Drift Together',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-02.jpg',
     priceMMK: 9800000,
     categories: ['Honeymoon'],
     includes: [
@@ -2179,7 +2179,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Shwe Mingalar Hall',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-03.jpg',
     priceMMK: 3900000,
     categories: ['Venue'],
     includes: [
@@ -2195,7 +2195,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Shwe Mingalar Hall',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1465495976277-4387d4b0d799?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-04.jpg',
     priceMMK: 5600000,
     categories: ['Venue'],
     includes: [
@@ -2211,7 +2211,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'ThitSar Garden',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1465495976277-4387d4b0d799?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-05.jpg',
     priceMMK: 6200000,
     categories: ['Venue'],
     includes: [
@@ -2227,7 +2227,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'ThitSar Garden',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-06.jpg',
     priceMMK: 8800000,
     categories: ['Venue'],
     includes: [
@@ -2243,7 +2243,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'White Garden Venue',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-01.jpg',
     priceMMK: 5100000,
     categories: ['Venue'],
     includes: [
@@ -2259,7 +2259,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'White Garden Venue',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1465495976277-4387d4b0d799?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-02.jpg',
     priceMMK: 7400000,
     categories: ['Venue'],
     includes: [
@@ -2275,7 +2275,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Thiri Mingalar Venue',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1465495976277-4387d4b0d799?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-03.jpg',
     priceMMK: 4700000,
     categories: ['Venue'],
     includes: [
@@ -2291,7 +2291,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Thiri Mingalar Venue',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-04.jpg',
     priceMMK: 6900000,
     categories: ['Venue'],
     includes: [
@@ -2307,7 +2307,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Nova Hall',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-05.jpg',
     priceMMK: 5400000,
     categories: ['Venue'],
     includes: [
@@ -2323,7 +2323,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Nova Hall',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-06.jpg',
     priceMMK: 7900000,
     categories: ['Venue'],
     includes: [
@@ -2339,7 +2339,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Shwe Table',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-01.jpg',
     priceMMK: 1200000,
     categories: ['Catering'],
     includes: [
@@ -2357,7 +2357,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Shwe Table',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-02.jpg',
     priceMMK: 2800000,
     categories: ['Catering'],
     includes: [
@@ -2375,7 +2375,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Shwe Table',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-03.jpg',
     priceMMK: 5500000,
     categories: ['Catering'],
     includes: [
@@ -2394,7 +2394,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Shwe Table',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-04.jpg',
     priceMMK: 8800000,
     categories: ['Catering'],
     includes: [
@@ -2415,7 +2415,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Velvet Cake Studio',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1542826438-bd32f43d626f?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-05.jpg',
     priceMMK: 650000,
     categories: ['Catering'],
     includes: [
@@ -2432,7 +2432,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Velvet Cake Studio',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1542826438-bd32f43d626f?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-06.jpg',
     priceMMK: 1600000,
     categories: ['Catering'],
     includes: [
@@ -2450,7 +2450,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Velvet Cake Studio',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1542826438-bd32f43d626f?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-01.jpg',
     priceMMK: 3500000,
     categories: ['Catering'],
     includes: [
@@ -2469,7 +2469,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Velvet Cake Studio',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1542826438-bd32f43d626f?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-02.jpg',
     priceMMK: 5800000,
     categories: ['Catering'],
     includes: [
@@ -2490,7 +2490,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Grand Élite Cuisine',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-03.jpg',
     priceMMK: 2400000,
     categories: ['Catering'],
     includes: [
@@ -2507,7 +2507,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Grand Élite Cuisine',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-04.jpg',
     priceMMK: 4500000,
     categories: ['Catering'],
     includes: [
@@ -2525,7 +2525,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Grand Élite Cuisine',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-05.jpg',
     priceMMK: 7500000,
     categories: ['Catering'],
     includes: [
@@ -2544,7 +2544,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Grand Élite Cuisine',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-06.jpg',
     priceMMK: 11000000,
     categories: ['Catering'],
     includes: [
@@ -2565,7 +2565,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'DreamDecor',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-01.jpg',
     priceMMK: 2400000,
     categories: ['Decoration'],
     includes: [
@@ -2583,7 +2583,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'DreamDecor',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-02.jpg',
     priceMMK: 6800000,
     categories: ['Decoration'],
     includes: [
@@ -2603,7 +2603,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'PetalSet',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-03.jpg',
     priceMMK: 2200000,
     categories: ['Decoration'],
     includes: [
@@ -2621,7 +2621,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'PetalSet',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-04.jpg',
     priceMMK: 5500000,
     categories: ['Decoration'],
     includes: [
@@ -2640,7 +2640,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'GlowCraft',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-05.jpg',
     priceMMK: 2600000,
     categories: ['Decoration'],
     includes: [
@@ -2657,7 +2657,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'GlowCraft',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-06.jpg',
     priceMMK: 7200000,
     categories: ['Decoration'],
     includes: [
@@ -2676,7 +2676,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'EventVibe',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-01.jpg',
     priceMMK: 2200000,
     categories: ['Entertainment'],
     includes: [
@@ -2694,7 +2694,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'EventVibe',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-02.jpg',
     priceMMK: 3200000,
     categories: ['Entertainment'],
     includes: [
@@ -2713,7 +2713,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'EventVibe',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-03.jpg',
     priceMMK: 3800000,
     categories: ['Entertainment'],
     includes: [
@@ -2731,7 +2731,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'FunVows',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-04.jpg',
     priceMMK: 1800000,
     categories: ['Entertainment'],
     includes: [
@@ -2748,7 +2748,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'FunVows',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-05.jpg',
     priceMMK: 4200000,
     categories: ['Entertainment'],
     includes: [
@@ -2766,7 +2766,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'FunVows',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-06.jpg',
     priceMMK: 2300000,
     categories: ['Entertainment'],
     includes: [
@@ -2784,7 +2784,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'FunVows',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-01.jpg',
     priceMMK: 3600000,
     categories: ['Entertainment'],
     includes: [
@@ -2802,7 +2802,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'PartyNest',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-02.jpg',
     priceMMK: 2600000,
     categories: ['Entertainment'],
     includes: [
@@ -2820,7 +2820,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'PartyNest',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-03.jpg',
     priceMMK: 2400000,
     categories: ['Entertainment'],
     includes: [
@@ -2837,7 +2837,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'PartyNest',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-04.jpg',
     priceMMK: 3900000,
     categories: ['Entertainment'],
     includes: [
@@ -2855,7 +2855,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'InviteMe',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1487843499992-df13f8b3c66f?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-05.jpg',
     priceMMK: 480000,
     categories: ['Invitations'],
     includes: [
@@ -2872,7 +2872,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'InviteMe',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1487843499992-df13f8b3c66f?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-06.jpg',
     priceMMK: 900000,
     categories: ['Invitations'],
     includes: [
@@ -2890,7 +2890,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'InviteMe',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1487843499992-df13f8b3c66f?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-01.jpg',
     priceMMK: 1500000,
     categories: ['Invitations'],
     includes: [
@@ -2908,7 +2908,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'InviteMe',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1487843499992-df13f8b3c66f?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-02.jpg',
     priceMMK: 2400000,
     categories: ['Invitations'],
     includes: [
@@ -2926,7 +2926,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'VowPrint',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1487843499992-df13f8b3c66f?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-03.jpg',
     priceMMK: 420000,
     categories: ['Invitations'],
     includes: [
@@ -2942,7 +2942,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'VowPrint',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1487843499992-df13f8b3c66f?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-04.jpg',
     priceMMK: 980000,
     categories: ['Invitations'],
     includes: [
@@ -2959,7 +2959,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'VowPrint',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1487843499992-df13f8b3c66f?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-05.jpg',
     priceMMK: 1600000,
     categories: ['Invitations'],
     includes: [
@@ -2976,7 +2976,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'VowPrint',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1487843499992-df13f8b3c66f?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-06.jpg',
     priceMMK: 2600000,
     categories: ['Invitations'],
     includes: [
@@ -2994,7 +2994,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'BlissCard',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1487843499992-df13f8b3c66f?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-01.jpg',
     priceMMK: 520000,
     categories: ['Invitations'],
     includes: [
@@ -3011,7 +3011,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'BlissCard',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1487843499992-df13f8b3c66f?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-02.jpg',
     priceMMK: 980000,
     categories: ['Invitations'],
     includes: [
@@ -3028,7 +3028,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'BlissCard',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1487843499992-df13f8b3c66f?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-03.jpg',
     priceMMK: 1700000,
     categories: ['Invitations'],
     includes: [
@@ -3045,7 +3045,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'BlissCard',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1487843499992-df13f8b3c66f?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-04.jpg',
     priceMMK: 3200000,
     categories: ['Invitations'],
     includes: [
@@ -3064,7 +3064,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'FrameLove',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-05.jpg',
     priceMMK: 3200000,
     categories: ['Photography'],
     includes: [
@@ -3082,7 +3082,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'FrameLove',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-06.jpg',
     priceMMK: 4500000,
     categories: ['Photography'],
     includes: [
@@ -3100,7 +3100,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'FrameLove',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-01.jpg',
     priceMMK: 7800000,
     categories: ['Photography'],
     includes: [
@@ -3118,7 +3118,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'FrameLove',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-02.jpg',
     priceMMK: 9600000,
     categories: ['Photography'],
     includes: [
@@ -3136,7 +3136,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'DreamClick',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-03.jpg',
     priceMMK: 2600000,
     categories: ['Photography'],
     includes: [
@@ -3152,7 +3152,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'DreamClick',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-04.jpg',
     priceMMK: 4200000,
     categories: ['Photography'],
     includes: [
@@ -3169,7 +3169,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'DreamClick',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-05.jpg',
     priceMMK: 7200000,
     categories: ['Photography'],
     includes: [
@@ -3186,7 +3186,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'DreamClick',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-06.jpg',
     priceMMK: 8800000,
     categories: ['Photography'],
     includes: [
@@ -3203,7 +3203,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'PixelVows',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-01.jpg',
     priceMMK: 1200000,
     categories: ['Photography'],
     includes: [
@@ -3221,7 +3221,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'PixelVows',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-02.jpg',
     priceMMK: 2400000,
     categories: ['Photography'],
     includes: [
@@ -3239,7 +3239,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'PixelVows',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-03.jpg',
     priceMMK: 4800000,
     categories: ['Photography'],
     includes: [
@@ -3257,7 +3257,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'PixelVows',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-04.jpg',
     priceMMK: 9800000,
     categories: ['Photography'],
     includes: [
@@ -3276,7 +3276,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'SilkAura',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-05.jpg',
     priceMMK: 100000,
     categories: ['Clothing'],
     includes: ['Ready-to-wear longyi set', 'Traditional styling', 'Sizes available'],
@@ -3287,7 +3287,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'SilkAura',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-06.jpg',
     priceMMK: 120000,
     categories: ['Clothing'],
     includes: ['Ready-to-wear pasoe', 'Classic Myanmar fit', 'Sizes available'],
@@ -3298,7 +3298,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'SilkAura',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-01.jpg',
     priceMMK: 150000,
     categories: ['Clothing'],
     includes: ['Traditional jacket', 'Classic styling', 'Sizes available'],
@@ -3309,7 +3309,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'SilkAura',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-02.jpg',
     priceMMK: 60000,
     categories: ['Clothing'],
     includes: ['Casual traditional tops', 'Everyday wear', 'Multiple colors'],
@@ -3320,7 +3320,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'SilkAura',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-03.jpg',
     priceMMK: 170000,
     categories: ['Clothing'],
     includes: ['Thamee dress set', 'Traditional styling', 'Sizes available'],
@@ -3331,7 +3331,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'SilkAura',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-04.jpg',
     priceMMK: 100000,
     categories: ['Clothing'],
     includes: ['Shan-inspired outfit', 'Cotton fabric', 'Lightweight wear'],
@@ -3342,7 +3342,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'SilkAura',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-05.jpg',
     priceMMK: 80000,
     categories: ['Clothing'],
     includes: ['Kids traditional set', 'Comfort fit', 'Sizes for children'],
@@ -3353,7 +3353,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'SilkAura',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-06.jpg',
     priceMMK: 190000,
     categories: ['Clothing'],
     includes: ['Festival wear set', 'Traditional styling', 'Multiple color options'],
@@ -3364,7 +3364,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'LaceLane',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-01.jpg',
     priceMMK: 35000,
     categories: ['Clothing'],
     includes: ['Per yard pricing', 'Multiple lace patterns', 'Bridal-grade quality'],
@@ -3375,7 +3375,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'LaceLane',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-02.jpg',
     priceMMK: 65000,
     categories: ['Clothing'],
     includes: ['Per yard pricing', 'Satin or raw silk', 'Multiple colors'],
@@ -3386,7 +3386,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'LaceLane',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-03.jpg',
     priceMMK: 15000,
     categories: ['Clothing'],
     includes: ['Per yard pricing', 'Soft breathable cotton', 'Multiple colors'],
@@ -3397,7 +3397,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'LaceLane',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-04.jpg',
     priceMMK: 25000,
     categories: ['Clothing'],
     includes: ['Per yard pricing', 'Lightweight chiffon/organza', 'Wedding-ready'],
@@ -3408,7 +3408,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'LaceLane',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-05.jpg',
     priceMMK: 85000,
     categories: ['Clothing'],
     includes: ['Per yard pricing', 'Premium patterns', 'Rich texture'],
@@ -3419,7 +3419,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'LaceLane',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-06.jpg',
     priceMMK: 75000,
     categories: ['Clothing'],
     includes: ['Per yard pricing', 'Soft velvet finish', 'Premium quality'],
@@ -3430,7 +3430,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'LaceLane',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-01.jpg',
     priceMMK: 12000,
     categories: ['Clothing'],
     includes: ['Per yard pricing', 'Smooth lining', 'Multiple colors'],
@@ -3441,7 +3441,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'LaceLane',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-02.jpg',
     priceMMK: 4000,
     categories: ['Clothing'],
     includes: ['Buttons, zips, ribbons', 'Needles & threads', 'Accessory sets'],
@@ -3452,7 +3452,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'VowStyle',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-03.jpg',
     priceMMK: 1000000,
     categories: ['Clothing'],
     includes: ['Purchase option', 'Premium fittings', 'Optional rental available'],
@@ -3463,7 +3463,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'VowStyle',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-04.jpg',
     priceMMK: 1200000,
     categories: ['Clothing'],
     includes: ['Traditional bridal set', 'Custom styling', 'Fitting session included'],
@@ -3474,7 +3474,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'VowStyle',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-05.jpg',
     priceMMK: 250000,
     categories: ['Clothing'],
     includes: ['Per dress pricing', 'Multiple colors', 'Sizing available'],
@@ -3485,7 +3485,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'VowStyle',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-06.jpg',
     priceMMK: 600000,
     categories: ['Clothing'],
     includes: ['Elegant evening styles', 'Multiple designs', 'Tailoring available'],
@@ -3496,7 +3496,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'VowStyle',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-01.jpg',
     priceMMK: 750000,
     categories: ['Clothing'],
     includes: ['Suit set', 'Tailoring included', 'Modern cuts'],
@@ -3507,7 +3507,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'VowStyle',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-02.jpg',
     priceMMK: 1000000,
     categories: ['Clothing'],
     includes: ['Tuxedo set', 'Fittings included', 'Classic and modern styles'],
@@ -3518,7 +3518,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'VowStyle',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-03.jpg',
     priceMMK: 1800000,
     categories: ['Clothing'],
     includes: ['Matching couple outfits', 'Custom styling', 'Fittings included'],
@@ -3529,7 +3529,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'VowStyle',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-04.jpg',
     priceMMK: 800000,
     categories: ['Clothing'],
     includes: ['Reception look change set', 'Tailoring available', 'Styling support'],
@@ -3540,7 +3540,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'EverCare Medicare Center',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-05.jpg',
     priceMMK: 80000,
     categories: ['Health'],
     includes: [
@@ -3555,7 +3555,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'EverCare Medicare Center',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-06.jpg',
     priceMMK: 160000,
     categories: ['Health'],
     includes: [
@@ -3570,7 +3570,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'EverCare Medicare Center',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-01.jpg',
     priceMMK: 200000,
     categories: ['Health'],
     includes: [
@@ -3585,7 +3585,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'EverCare Medicare Center',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-02.jpg',
     priceMMK: 380000,
     categories: ['Health'],
     includes: [
@@ -3600,7 +3600,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'PureLife Clinic',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-03.jpg',
     priceMMK: 120000,
     categories: ['Health'],
     includes: [
@@ -3614,7 +3614,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'PureLife Clinic',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-04.jpg',
     priceMMK: 280000,
     categories: ['Health'],
     includes: [
@@ -3628,7 +3628,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'PureLife Clinic',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-05.jpg',
     priceMMK: 350000,
     categories: ['Health'],
     includes: [
@@ -3642,7 +3642,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'PureLife Clinic',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-06.jpg',
     priceMMK: 800000,
     categories: ['Health'],
     includes: [
@@ -3656,7 +3656,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Harmony Health Center',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-01.jpg',
     priceMMK: 280000,
     categories: ['Health'],
     includes: [
@@ -3670,7 +3670,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Harmony Health Center',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-02.jpg',
     priceMMK: 120000,
     categories: ['Health'],
     includes: [
@@ -3685,7 +3685,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Harmony Health Center',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-03.jpg',
     priceMMK: 450000,
     categories: ['Health'],
     includes: [
@@ -3700,7 +3700,7 @@ export const weddingPackages: WeddingPackage[] = [
     vendorName: 'Harmony Health Center',
     verified: true,
     image:
-      'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-04.jpg',
     priceMMK: 600000,
     categories: ['Health'],
     includes: [
@@ -3721,7 +3721,7 @@ export const vendors: Vendor[] = [
     startingPrice: 3200000,
     location: 'Yangon',
     image:
-      'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-05.jpg',
     description:
       'Romantic, emotional wedding photography with cinematic storytelling.',
   },
@@ -3734,7 +3734,7 @@ export const vendors: Vendor[] = [
     startingPrice: 3500000,
     location: 'Insein Road, Yangon',
     image:
-      'https://images.unsplash.com/photo-1465495976277-4387d4b0d799?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-06.jpg',
     description:
       'Elegant garden-style venue with crystal lighting, indoor ballroom, and full decoration support.',
   },
@@ -3747,7 +3747,7 @@ export const vendors: Vendor[] = [
     startingPrice: 420000,
     location: 'Bahan Township, Yangon',
     image:
-      'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-01.jpg',
     description:
       'Luxury HD bridal makeup with professional hair styling and long-lasting finish.',
   },
@@ -3760,7 +3760,7 @@ export const vendors: Vendor[] = [
     startingPrice: 1200000,
     location: 'Naypyidaw',
     image:
-      'https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-02.jpg',
     description:
       'Myanmar traditional wedding catering with family-style service and live stations.',
   },
@@ -3773,7 +3773,7 @@ export const vendors: Vendor[] = [
     startingPrice: 500,
     location: 'Bago',
     image:
-      'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-03.jpg',
     description:
       'Custom floral arches, bridal bouquets, and table arrangements in pastel palettes.',
   },
@@ -3786,7 +3786,7 @@ export const vendors: Vendor[] = [
     startingPrice: 2200000,
     location: 'Yangon',
     image:
-      'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-04.jpg',
     description:
       'Live music and professional entertainment with elegant wedding coordination.',
   },
@@ -3799,7 +3799,7 @@ export const vendors: Vendor[] = [
     startingPrice: 900000,
     location: 'Mawlamyine',
     image:
-      'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-05.jpg',
     description:
       'Premium luxury vehicles with chauffeur service and elegant wedding arrival styling.',
   },
@@ -3812,7 +3812,7 @@ export const vendors: Vendor[] = [
     startingPrice: 2600000,
     location: 'Yangon',
     image:
-      'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-06.jpg',
     description:
       'Modern, trendy wedding coverage with creative cinematic edits.',
   },
@@ -3828,7 +3828,7 @@ vendors.push(
     startingPrice: 60000,
     location: 'Yangon',
     image:
-      'https://images.unsplash.com/photo-1594938328870-9623159c8c99?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-01.jpg',
     description:
       'Myanmar ready-to-wear clothing with traditional and modern styles.',
   },
@@ -3841,7 +3841,7 @@ vendors.push(
     startingPrice: 2400000,
     location: 'Mandalay',
     image:
-      'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-02.jpg',
     description:
       'Romantic and elegant wedding decoration with floral staging and ambient lighting.',
   }
@@ -3858,7 +3858,7 @@ vendors.push(
     startingPrice: 520000,
     location: 'Yangon',
     image:
-      'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-03.jpg',
     description:
       'Radiant bridal artistry with skin prep, touch-up kit, and on-site styling.',
   },
@@ -3871,7 +3871,7 @@ vendors.push(
     startingPrice: 460000,
     location: 'Mandalay',
     image:
-      'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-04.jpg',
     description:
       'Airbrushed bridal makeup with soft rose palettes and HD finish.',
   },
@@ -3884,7 +3884,7 @@ vendors.push(
     startingPrice: 640000,
     location: 'Bago',
     image:
-      'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-05.jpg',
     description:
       'Luxury bridal glam with premium brands and a curated skin routine.',
   },
@@ -3897,7 +3897,7 @@ vendors.push(
     startingPrice: 390000,
     location: 'Naypyidaw',
     image:
-      'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-06.jpg',
     description:
       'Romantic bridal makeup with soft shimmer and long-wear finish.',
   },
@@ -3910,7 +3910,7 @@ vendors.push(
     startingPrice: 280000,
     location: 'Yangon',
     image:
-      'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-01.jpg',
     description:
       'Modern bridal and graduation beauty styling with soft-focus finishes.',
   },
@@ -3923,7 +3923,7 @@ vendors.push(
     startingPrice: 300000,
     location: 'Mandalay',
     image:
-      'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-02.jpg',
     description:
       'Clean, luminous bridal looks with premium products.',
   },
@@ -3936,7 +3936,7 @@ vendors.push(
     startingPrice: 320000,
     location: 'Yangon',
     image:
-      'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-03.jpg',
     description:
       'Elegant bridal beauty with soft contouring and timeless tones.',
   },
@@ -3949,7 +3949,7 @@ vendors.push(
     startingPrice: 450000,
     location: 'Yangon',
     image:
-      'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-04.jpg',
     description:
       'Graceful bridal glam with hydrating prep and long-wear finish.',
   },
@@ -3962,7 +3962,7 @@ vendors.push(
     startingPrice: 480000,
     location: 'Mandalay',
     image:
-      'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-05.jpg',
     description:
       'Romantic bridal looks with luminous skin and soft eye styling.',
   },
@@ -3975,7 +3975,7 @@ vendors.push(
     startingPrice: 4000,
     location: 'Yangon',
     image:
-      'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-06.jpg',
     description:
       'Fabric shop with lace, silk, cotton, and bridal materials per yard.',
   },
@@ -3988,7 +3988,7 @@ vendors.push(
     startingPrice: 250000,
     location: 'Mandalay',
     image:
-      'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-01.jpg',
     description:
       'Wedding & dinner dress collection with purchase and rental options.',
   },
@@ -4001,7 +4001,7 @@ vendors.push(
     startingPrice: 950000,
     location: 'Yangon',
     image:
-      'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-02.jpg',
     description:
       'Fine bridal jewelry with handcrafted gold and diamond pieces.',
   },
@@ -4014,7 +4014,7 @@ vendors.push(
     startingPrice: 1200000,
     location: 'Mandalay',
     image:
-      'https://images.unsplash.com/photo-1518544801976-3e159e50e5bb?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-03.jpg',
     description:
       'Certified diamonds and bespoke bridal ring sets.',
   },
@@ -4027,7 +4027,7 @@ vendors.push(
     startingPrice: 840000,
     location: 'Yangon',
     image:
-      'https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-04.jpg',
     description:
       'Luxury wedding bands and bridal accessories with premium sparkle.',
   },
@@ -4040,7 +4040,7 @@ vendors.push(
     startingPrice: 4500000,
     location: 'Sule Township, Yangon',
     image:
-      'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-05.jpg',
     description:
       'Romantic honeymoon travel packages with hotels, transfers, and curated couple experiences.',
   },
@@ -4053,7 +4053,7 @@ vendors.push(
     startingPrice: 5200000,
     location: 'Mandalay',
     image:
-      'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-06.jpg',
     description:
       'Beachfront honeymoon packages with private tours.',
   },
@@ -4066,7 +4066,7 @@ vendors.push(
     startingPrice: 4100000,
     location: 'Yangon',
     image:
-      'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-01.jpg',
     description:
       'Romantic resort stays with curated dining.',
   },
@@ -4079,7 +4079,7 @@ vendors.push(
     startingPrice: 3900000,
     location: 'Naypyidaw',
     image:
-      'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-02.jpg',
     description:
       'Tailored honeymoon itineraries with luxury transfers.',
   },
@@ -4092,7 +4092,7 @@ vendors.push(
     startingPrice: 4700000,
     location: 'Yangon',
     image:
-      'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-03.jpg',
     description:
       'Private villas, spa experiences, and island tours.',
   },
@@ -4105,7 +4105,7 @@ vendors.push(
     startingPrice: 1600000,
     location: 'Bago',
     image:
-      'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-04.jpg',
     description:
       'Elegant honeymoon packages with curated experiences.',
   },
@@ -4118,7 +4118,7 @@ vendors.push(
     startingPrice: 1200000,
     location: 'Yangon',
     image:
-      'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-05.jpg',
     description:
       'Luxury coastal retreats and private tours.',
   },
@@ -4131,7 +4131,7 @@ vendors.push(
     startingPrice: 1100000,
     location: 'Yangon',
     image:
-      'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-06.jpg',
     description:
       'Romantic honeymoon itineraries with curated dining and private stays.',
   },
@@ -4144,7 +4144,7 @@ vendors.push(
     startingPrice: 2400000,
     location: 'Mandalay',
     image:
-      'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-01.jpg',
     description:
       'Oceanfront escapes with sunset experiences and premium transfers.',
   },
@@ -4157,7 +4157,7 @@ vendors.push(
     startingPrice: 2000000,
     location: 'Bago',
     image:
-      'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-02.jpg',
     description:
       'Intimate honeymoon journeys with boutique stays and guided tours.',
   },
@@ -4170,7 +4170,7 @@ vendors.push(
     startingPrice: 2200000,
     location: 'Yangon',
     image:
-      'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-03.jpg',
     description:
       'Modern floral and minimal decor styling with clean, romantic details.',
   },
@@ -4183,7 +4183,7 @@ vendors.push(
     startingPrice: 2600000,
     location: 'Mandalay',
     image:
-      'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-04.jpg',
     description:
       'Lighting-focused decor with creative concepts and dramatic ambience.',
   },
@@ -4196,7 +4196,7 @@ vendors.push(
     startingPrice: 620000,
     location: 'Yangon',
     image:
-      'https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-05.jpg',
     description:
       'Luxury floral arches, bouquets, and table styling.',
   },
@@ -4209,7 +4209,7 @@ vendors.push(
     startingPrice: 540000,
     location: 'Mandalay',
     image:
-      'https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-06.jpg',
     description:
       'Soft romantic florals with seasonal blooms.',
   },
@@ -4222,7 +4222,7 @@ vendors.push(
     startingPrice: 570000,
     location: 'Yangon',
     image:
-      'https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-01.jpg',
     description:
       'Garden-inspired floral styling for wedding ceremonies.',
   },
@@ -4235,7 +4235,7 @@ vendors.push(
     startingPrice: 5200000,
     location: 'Yangon',
     image:
-      'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-02.jpg',
     description:
       'Premium venue service with elegant lighting and stage setup.',
   },
@@ -4248,7 +4248,7 @@ vendors.push(
     startingPrice: 2800000,
     location: 'Mandalay',
     image:
-      'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-03.jpg',
     description:
       'Spacious hall with outdoor ceremony space and reception lounge.',
   },
@@ -4261,7 +4261,7 @@ vendors.push(
     startingPrice: 3500000,
     location: 'Yangon',
     image:
-      'https://images.unsplash.com/photo-1465495976277-4387d4b0d799?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-04.jpg',
     description:
       'Elegant venue with panoramic views and valet service.',
   },
@@ -4274,7 +4274,7 @@ vendors.push(
     startingPrice: 2200000,
     location: 'Naypyidaw',
     image:
-      'https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-05.jpg',
     description:
       'Premium hall with custom lighting and stage design.',
   },
@@ -4287,7 +4287,7 @@ vendors.push(
     startingPrice: 3900000,
     location: 'Bago',
     image:
-      'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-06.jpg',
     description:
       'Elegant hall for intimate celebrations with sunset views.',
   },
@@ -4300,7 +4300,7 @@ vendors.push(
     startingPrice: 6200000,
     location: 'Yangon',
     image:
-      'https://images.unsplash.com/photo-1465495976277-4387d4b0d799?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-01.jpg',
     description:
       'Garden venue with premium coordination and grand entrance.',
   },
@@ -4313,7 +4313,7 @@ vendors.push(
     startingPrice: 5100000,
     location: 'Yangon',
     image:
-      'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-02.jpg',
     description:
       'Romantic garden venue with soft lighting and airy reception lounge.',
   },
@@ -4326,7 +4326,7 @@ vendors.push(
     startingPrice: 4700000,
     location: 'Mandalay',
     image:
-      'https://images.unsplash.com/photo-1465495976277-4387d4b0d799?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-03.jpg',
     description:
       'Classic venue with elegant staging and seamless guest flow.',
   },
@@ -4339,7 +4339,7 @@ vendors.push(
     startingPrice: 5400000,
     location: 'Naypyidaw',
     image:
-      'https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-04.jpg',
     description:
       'Modern hall with refined interiors and premium lighting.',
   },
@@ -4352,7 +4352,7 @@ vendors.push(
     startingPrice: 650000,
     location: 'Yangon',
     image:
-      'https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-05.jpg',
     description:
       'Cake & beverage specialist with dessert bars and celebratory setups.',
   },
@@ -4365,7 +4365,7 @@ vendors.push(
     startingPrice: 2400000,
     location: 'Mandalay',
     image:
-      'https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-06.jpg',
     description:
       'European fine dining catering with plated service and luxury presentation.',
   },
@@ -4378,7 +4378,7 @@ vendors.push(
     startingPrice: 2400000,
     location: 'Yangon',
     image:
-      'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-01.jpg',
     description:
       'Creative wedding show production with DJ, staging, and party energy.',
   },
@@ -4391,7 +4391,7 @@ vendors.push(
     startingPrice: 1800000,
     location: 'Mandalay',
     image:
-      'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-02.jpg',
     description:
       'Creative wedding moments and emotional storytelling show design.',
   },
@@ -4404,7 +4404,7 @@ vendors.push(
     startingPrice: 80000,
     location: 'Yangon',
     image:
-      'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-03.jpg',
     description:
       'General medical and health check packages with GP consultation.',
   },
@@ -4417,7 +4417,7 @@ vendors.push(
     startingPrice: 120000,
     location: 'Bago',
     image:
-      'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-04.jpg',
     description:
       'Aesthetic and beauty treatments for skin and bridal glow.',
   },
@@ -4430,7 +4430,7 @@ vendors.push(
     startingPrice: 120000,
     location: 'Mandalay',
     image:
-      'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-05.jpg',
     description:
       'Family care and medicare packages with specialist support.',
   },
@@ -4443,7 +4443,7 @@ vendors.push(
     startingPrice: 480000,
     location: 'Yangon',
     image:
-      'https://images.unsplash.com/photo-1487843499992-df13f8b3c66f?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-06.jpg',
     description:
       'Digital wedding invitations with elegant web layouts and RSVP tools.',
   },
@@ -4456,7 +4456,7 @@ vendors.push(
     startingPrice: 420000,
     location: 'Mandalay',
     image:
-      'https://images.unsplash.com/photo-1487843499992-df13f8b3c66f?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-01.jpg',
     description:
       'Professional wedding printing with premium paper and foil options.',
   },
@@ -4469,7 +4469,7 @@ vendors.push(
     startingPrice: 520000,
     location: 'Yangon',
     image:
-      'https://images.unsplash.com/photo-1487843499992-df13f8b3c66f?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-02.jpg',
     description:
       'Aesthetic wedding cards with donation-friendly stationery options.',
   },
@@ -4482,7 +4482,7 @@ vendors.push(
     startingPrice: 1200000,
     location: 'Yangon',
     image:
-      'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-03.jpg',
     description:
       'Artistic storytelling with flexible destination coverage options.',
   },
@@ -4495,7 +4495,7 @@ vendors.push(
     startingPrice: 1500000,
     location: 'Yangon',
     image:
-      'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-04.jpg',
     description:
       'Royal and cultural wedding transport with grand entrance experiences.',
   },
@@ -4508,7 +4508,7 @@ vendors.push(
     startingPrice: 450000,
     location: 'Mandalay',
     image:
-      'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-05.jpg',
     description:
       'Practical and affordable wedding transport options for families and guests.',
   },
@@ -4521,7 +4521,7 @@ vendors.push(
     startingPrice: 3000000,
     location: 'Yangon',
     image:
-      'https://images.unsplash.com/photo-1465495976277-4387d4b0d799?auto=format&fit=crop&w=1400&q=80',
+      '/images/gallery/romantic-gallery-06.jpg',
     description:
       'Elegant golden romance venue with classic styling and warm lighting.',
   }

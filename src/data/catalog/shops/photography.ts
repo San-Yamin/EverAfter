@@ -14,8 +14,7 @@ export const photographyShops = [
     payment: {
       inAppAllowed: true,
     },
-    image:
-      'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=80',
+    image: '/images/vendors/photography-01.jpg',
     tags: ['Photography', 'Videography', 'Cinematic', 'Drone'],
   },
   {
@@ -33,8 +32,7 @@ export const photographyShops = [
     payment: {
       inAppAllowed: true,
     },
-    image:
-      'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=80',
+    image: '/images/vendors/photography-02.jpg',
     tags: ['Photography', 'Modern', 'Wedding Film', 'Editorial'],
   },
   {
@@ -52,8 +50,7 @@ export const photographyShops = [
     payment: {
       inAppAllowed: true,
     },
-    image:
-      'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1200&q=80',
+    image: '/images/vendors/photography-03.jpg',
     tags: ['Photography', 'Documentary', 'Storytelling', 'Wedding'],
   },
 ] as const

@@ -28,7 +28,10 @@ export function CategorySections({
               <div className="mt-3 grid grid-cols-2 gap-3">
                 {section.items.map((item) => (
                   <div key={item.label} className="overflow-hidden rounded-2xl border border-[#E8F1FB] bg-[#F8FAFF]">
-                    <img src={item.image} alt={item.label} className="h-24 w-full object-cover" />
+                    <div className="relative aspect-[4/3] overflow-hidden">
+                      <img src={item.image} alt={item.label} className="h-full w-full object-cover" />
+                      <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-slate-950/25 to-transparent" />
+                    </div>
                     <p className="px-3 py-2 text-xs font-medium text-slate-700">{item.label}</p>
                   </div>
                 ))}

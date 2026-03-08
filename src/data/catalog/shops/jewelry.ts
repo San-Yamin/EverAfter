@@ -15,8 +15,7 @@ export const jewelryShops = [
     payment: {
       inAppAllowed: true,
     },
-    image:
-      'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1200&q=80',
+    image: '/images/vendors/jewelry-01.jpg',
   },
   {
     id: 'luxering',
@@ -34,8 +33,7 @@ export const jewelryShops = [
     payment: {
       inAppAllowed: true,
     },
-    image:
-      'https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?auto=format&fit=crop&w=1200&q=80',
+    image: '/images/vendors/jewelry-02.jpg',
   },
   {
     id: 'diamondia',
@@ -53,7 +51,6 @@ export const jewelryShops = [
     payment: {
       inAppAllowed: true,
     },
-    image:
-      'https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1200&q=80',
+    image: '/images/vendors/jewelry-01.jpg',
   },
 ] as const

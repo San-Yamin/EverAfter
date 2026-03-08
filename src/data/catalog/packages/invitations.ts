@@ -16,7 +16,7 @@ export const invitationPackages = [
     tagline: 'Simple digital wedding invite site with quick launch flow.',
     verified: false,
     vendorName: 'InviteMe',
-    heroImages: ['https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1400&q=80'],
+    heroImages: ['/images/packages/invitations-01.jpg'],
     priceMMK: 240000,
     includes: ['Single-page wedding website', 'Event details section', 'Basic RSVP form'],
     includesGroups: [
@@ -63,7 +63,7 @@ export const invitationPackages = [
     tagline: 'Enhanced digital invite with timeline and gallery sections.',
     verified: false,
     vendorName: 'InviteMe',
-    heroImages: ['https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1400&q=80'],
+    heroImages: ['/images/packages/invitations-02.jpg'],
     priceMMK: 480000,
     includes: ['Multi-section wedding site', 'Timeline and venue map', 'Advanced RSVP fields'],
     includesGroups: [
@@ -110,7 +110,7 @@ export const invitationPackages = [
     tagline: 'Interactive wedding website with richer sections and guest tools.',
     verified: false,
     vendorName: 'InviteMe',
-    heroImages: ['https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1400&q=80'],
+    heroImages: ['/images/packages/invitations-01.jpg'],
     priceMMK: 880000,
     includes: ['Interactive RSVP dashboard', 'Story + gallery + schedule', 'Multi-event page support'],
     includesGroups: [
@@ -157,7 +157,7 @@ export const invitationPackages = [
     tagline: 'High-end custom wedding website experience with premium presentation.',
     verified: false,
     vendorName: 'InviteMe',
-    heroImages: ['https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1400&q=80'],
+    heroImages: ['/images/packages/invitations-02.jpg'],
     priceMMK: 1650000,
     includes: ['Fully custom website concept', 'Priority creative support', 'Premium RSVP and attendance tools'],
     includesGroups: [
@@ -205,7 +205,7 @@ export const invitationPackages = [
     tagline: 'Simple printed invitation set for small wedding guest lists.',
     verified: false,
     vendorName: 'VowPrint',
-    heroImages: ['https://images.unsplash.com/photo-1510076857177-7470076d4098?auto=format&fit=crop&w=1400&q=80'],
+    heroImages: ['/images/packages/invitations-01.jpg'],
     priceMMK: 260000,
     includes: ['100 printed invitation cards', 'Standard matte card stock', 'Basic envelope set'],
     includesGroups: [
@@ -252,7 +252,7 @@ export const invitationPackages = [
     tagline: 'Mid-tier printed package with foil finish and expanded quantity.',
     verified: false,
     vendorName: 'VowPrint',
-    heroImages: ['https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1400&q=80'],
+    heroImages: ['/images/packages/invitations-02.jpg'],
     priceMMK: 690000,
     includes: ['200 invitation cards', 'Foil text finish', 'Premium envelope set'],
     includesGroups: [
@@ -299,7 +299,7 @@ export const invitationPackages = [
     tagline: 'Detailed deluxe print suite with textured finishing elements.',
     verified: false,
     vendorName: 'VowPrint',
-    heroImages: ['https://images.unsplash.com/photo-1510076857177-7470076d4098?auto=format&fit=crop&w=1400&q=80'],
+    heroImages: ['/images/packages/invitations-01.jpg'],
     priceMMK: 1280000,
     includes: ['300 invitation cards', 'Emboss or hot stamp finish', 'Wax/ribbon detail + thank you card'],
     includesGroups: [
@@ -346,7 +346,7 @@ export const invitationPackages = [
     tagline: 'High-volume premium invitation suite with luxury presentation box.',
     verified: false,
     vendorName: 'VowPrint',
-    heroImages: ['https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1400&q=80'],
+    heroImages: ['/images/packages/invitations-02.jpg'],
     priceMMK: 3200000,
     includes: ['500 invitation cards', 'Imported premium paper + laser cut', 'Luxury invitation presentation box'],
     includesGroups: [
@@ -394,7 +394,7 @@ export const invitationPackages = [
     tagline: 'Clean and modern aesthetic print set for intimate weddings.',
     verified: false,
     vendorName: 'BlissCard',
-    heroImages: ['https://images.unsplash.com/photo-1510076857177-7470076d4098?auto=format&fit=crop&w=1400&q=80'],
+    heroImages: ['/images/packages/invitations-01.jpg'],
     priceMMK: 380000,
     includes: ['150 aesthetic invitation cards', 'Minimal layout concept', 'Envelope set'],
     includesGroups: [
@@ -441,7 +441,7 @@ export const invitationPackages = [
     tagline: 'Cultural print package with donation details and foil accents.',
     verified: false,
     vendorName: 'BlissCard',
-    heroImages: ['https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1400&q=80'],
+    heroImages: ['/images/packages/invitations-02.jpg'],
     priceMMK: 920000,
     includes: ['200 invitation cards', 'Donation insert card', 'Foil accent finishing'],
     includesGroups: [
@@ -488,7 +488,7 @@ export const invitationPackages = [
     tagline: 'Keepsake-oriented invitation suite with illustration and wax detailing.',
     verified: false,
     vendorName: 'BlissCard',
-    heroImages: ['https://images.unsplash.com/photo-1510076857177-7470076d4098?auto=format&fit=crop&w=1400&q=80'],
+    heroImages: ['/images/packages/invitations-01.jpg'],
     priceMMK: 1750000,
     includes: ['300 invitation cards', 'Custom illustration art', 'Wax seal + keepsake box'],
     includesGroups: [
@@ -535,7 +535,7 @@ export const invitationPackages = [
     tagline: 'Top-tier full invitation suite with ceremony-day setup support.',
     verified: false,
     vendorName: 'BlissCard',
-    heroImages: ['https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1400&q=80'],
+    heroImages: ['/images/packages/invitations-02.jpg'],
     priceMMK: 4100000,
     includes: ['500 full invitation suite', 'Premium material and print finishing', 'On-site setup support'],
     includesGroups: [

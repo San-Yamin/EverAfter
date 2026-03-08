@@ -12,11 +12,11 @@ export function PackageHero({ pkg, detailSlideIndex, fallbackHeroImage }: Packag
 
   return (
     <article className="overflow-hidden rounded-3xl bg-white shadow-[0_18px_36px_rgba(13,92,171,0.12)]">
-      <div className="relative">
+      <div className="relative aspect-[4/3] overflow-hidden">
         <img
           src={image}
           alt={pkg.title}
-          className="h-64 w-full object-cover"
+          className="h-full w-full object-cover"
           onError={(event) => {
             event.currentTarget.src = fallbackHeroImage
           }}

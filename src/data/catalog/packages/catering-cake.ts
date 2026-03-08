@@ -9,8 +9,8 @@ export const cateringCakePackages = [
     verified: true,
     vendorName: 'Shwe Table Catering',
     heroImages: [
-      'https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1400&q=80',
-      'https://images.unsplash.com/photo-1521917441209-e886f0404a7b?auto=format&fit=crop&w=1400&q=80',
+      '/images/packages/catering-cake-01.jpg',
+      '/images/packages/catering-cake-02.jpg',
     ],
     priceMMK: 2850000,
     location: 'Yangon',
@@ -85,8 +85,8 @@ export const cateringCakePackages = [
     verified: true,
     vendorName: 'Shwe Table Catering',
     heroImages: [
-      'https://images.unsplash.com/photo-1521917441209-e886f0404a7b?auto=format&fit=crop&w=1400&q=80',
-      'https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1400&q=80',
+      '/images/packages/catering-cake-03.jpg',
+      '/images/packages/catering-cake-04.jpg',
     ],
     priceMMK: 5200000,
     location: 'Yangon',
@@ -161,7 +161,7 @@ export const cateringCakePackages = [
     verified: true,
     vendorName: 'Shwe Table Catering',
     heroImages: [
-      'https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1400&q=80',
+      '/images/packages/catering-cake-01.jpg',
     ],
     priceMMK: 1650000,
     location: 'Yangon',
@@ -228,7 +228,7 @@ export const cateringCakePackages = [
     verified: true,
     vendorName: 'Shwe Table Catering',
     heroImages: [
-      'https://images.unsplash.com/photo-1521917441209-e886f0404a7b?auto=format&fit=crop&w=1400&q=80',
+      '/images/packages/catering-cake-02.jpg',
     ],
     priceMMK: 2400000,
     location: 'Yangon',
@@ -294,8 +294,8 @@ export const cateringCakePackages = [
     verified: true,
     vendorName: 'Velvet Cake Studio',
     heroImages: [
-      'https://images.unsplash.com/photo-1464349153735-7db50ed83c84?auto=format&fit=crop&w=1400&q=80',
-      'https://images.unsplash.com/photo-1535254973040-607b474cb50d?auto=format&fit=crop&w=1400&q=80',
+      '/images/packages/catering-cake-03.jpg',
+      '/images/packages/catering-cake-04.jpg',
     ],
     priceMMK: 480000,
     location: 'Yangon',
@@ -365,7 +365,7 @@ export const cateringCakePackages = [
     verified: true,
     vendorName: 'Velvet Cake Studio',
     heroImages: [
-      'https://images.unsplash.com/photo-1535254973040-607b474cb50d?auto=format&fit=crop&w=1400&q=80',
+      '/images/packages/catering-cake-01.jpg',
     ],
     priceMMK: 960000,
     location: 'Yangon',
@@ -430,7 +430,7 @@ export const cateringCakePackages = [
     verified: true,
     vendorName: 'Velvet Cake Studio',
     heroImages: [
-      'https://images.unsplash.com/photo-1464349153735-7db50ed83c84?auto=format&fit=crop&w=1400&q=80',
+      '/images/packages/catering-cake-02.jpg',
     ],
     priceMMK: 620000,
     location: 'Yangon',
@@ -493,7 +493,7 @@ export const cateringCakePackages = [
     verified: true,
     vendorName: 'Velvet Cake Studio',
     heroImages: [
-      'https://images.unsplash.com/photo-1481391032119-d89fee407e44?auto=format&fit=crop&w=1400&q=80',
+      '/images/packages/catering-cake-03.jpg',
     ],
     priceMMK: 560000,
     location: 'Yangon',
@@ -557,8 +557,8 @@ export const cateringCakePackages = [
     verified: true,
     vendorName: 'Grand Élite Cuisine',
     heroImages: [
-      'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=80',
-      'https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1400&q=80',
+      '/images/packages/catering-cake-04.jpg',
+      '/images/packages/catering-cake-01.jpg',
     ],
     priceMMK: 6400000,
     location: 'Yangon',
@@ -625,7 +625,7 @@ export const cateringCakePackages = [
     verified: true,
     vendorName: 'Grand Élite Cuisine',
     heroImages: [
-      'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=80',
+      '/images/packages/catering-cake-02.jpg',
     ],
     priceMMK: 8600000,
     location: 'Yangon',
@@ -692,7 +692,7 @@ export const cateringCakePackages = [
     verified: true,
     vendorName: 'Grand Élite Cuisine',
     heroImages: [
-      'https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1400&q=80',
+      '/images/packages/catering-cake-03.jpg',
     ],
     priceMMK: 4800000,
     location: 'Yangon',
@@ -757,7 +757,7 @@ export const cateringCakePackages = [
     verified: true,
     vendorName: 'Grand Élite Cuisine',
     heroImages: [
-      'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=80',
+      '/images/packages/catering-cake-04.jpg',
     ],
     priceMMK: 3900000,
     location: 'Yangon',

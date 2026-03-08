@@ -14,8 +14,7 @@ export const invitationShops = [
     payment: {
       inAppAllowed: false,
     },
-    image:
-      'https://images.unsplash.com/photo-1511795409834-432f7b1728f2?auto=format&fit=crop&w=1200&q=80',
+    image: '/images/vendors/invitations-01.jpg',
     tags: ['Digital Invite', 'Wedding Website', 'RSVP'],
   },
   {
@@ -33,8 +32,7 @@ export const invitationShops = [
     payment: {
       inAppAllowed: false,
     },
-    image:
-      'https://images.unsplash.com/photo-1510076857177-7470076d4098?auto=format&fit=crop&w=1200&q=80',
+    image: '/images/vendors/invitations-02.jpg',
     tags: ['Printed Invite', 'Foil', 'Emboss', 'Premium Paper'],
   },
   {
@@ -52,8 +50,7 @@ export const invitationShops = [
     payment: {
       inAppAllowed: false,
     },
-    image:
-      'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1200&q=80',
+    image: '/images/vendors/invitations-01.jpg',
     tags: ['Aesthetic Card', 'Donation Insert', 'Wedding Suite'],
   },
 ] as const

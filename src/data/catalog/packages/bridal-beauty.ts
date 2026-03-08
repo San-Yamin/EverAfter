@@ -83,11 +83,11 @@ const beautySections: ExtraSection[] = [
     items: [
       {
         label: 'Soft Glam',
-        image: 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1000&q=80',
+        image: '/images/packages/bridal-beauty-01.jpg',
       },
       {
         label: 'Classic Glow',
-        image: 'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=1000&q=80',
+        image: '/images/packages/bridal-beauty-02.jpg',
       },
     ],
   },
@@ -155,8 +155,8 @@ const buildReviews = (prefix: string): Review[] => [
 
 const baseHeroImages = [
   starlight.image,
-  'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1400&q=80',
-  'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1400&q=80',
+  '/images/packages/bridal-beauty-03.jpg',
+  '/images/packages/bridal-beauty-04.jpg',
 ]
 
 const buildStarlightPackage = (params: {

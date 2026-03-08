@@ -116,8 +116,9 @@ export function PackagesView({
               onClick={() => openPackageDetail(pack)}
               className="cursor-pointer overflow-hidden rounded-2xl border border-[#E8F1FB] bg-white shadow-lg transition-transform duration-150 hover:-translate-y-0.5"
             >
-              <div className="relative h-48 overflow-hidden">
+              <div className="relative aspect-[4/3] overflow-hidden">
                 <img src={getPackageImage(pack)} alt={pack.title} className="h-full w-full object-cover" loading="lazy" />
+                <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-slate-950/35 to-transparent" />
                 <div className="absolute right-3 top-3">
                   <button
                     type="button"
