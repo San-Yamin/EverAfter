@@ -52,7 +52,14 @@ import { shops } from './data/catalog/shops'
 import { packages as catalogPackages } from './data/catalog/packages'
 import type { Package as CatalogPackage, Shop } from './types/catalog'
 import { getAssistantEnabled, setAssistantEnabled } from './features/assistant/storage'
-import { addToBudgetCart, BUDGET_CART_STORAGE_KEY, getBudgetCart, removeFromBudgetCart, type BudgetCartItem } from './features/budgetCart/storage'
+import {
+  addToBudgetCart,
+  BUDGET_CART_STORAGE_KEY,
+  getBudgetCart,
+  removeFromBudgetCart,
+  type BudgetCartItem,
+  type SelectedAddOn,
+} from './features/budgetCart/storage'
 import { useBudgetCartToast } from './hooks/useBudgetCartToast'
 
 type View =
@@ -95,8 +102,7 @@ type FilterState = {
 type SelectedPackage = CatalogPackage & {
   selected: boolean
   basePriceMMK?: number
-  computedTotalMMK?: number
-  selectedAddOns?: { id: string; label: string; price: number }[]
+  selectedAddOns?: SelectedAddOn[]
 }
 type ProfileModalKey = 'account' | 'about'
 type ProfileMenuKey = ProfileModalKey | 'partner' | 'terms' | 'faq' | 'orders'
@@ -277,24 +283,30 @@ const itemVariants = {
   show: { opacity: 1, y: 0 },
 }
 
-const buildSelectedPackagesFromBudgetCart = (): SelectedPackage[] => {
+const buildBudgetSelectionFromStorage = (): { selectedPackages: SelectedPackage[]; selectedAddOns: SelectedAddOn[] } => {
   const packageMap = new Map(catalogPackages.map((pack) => [pack.id, pack]))
+  const stored = getBudgetCart()
 
-  return getBudgetCart()
-    .map((item) => {
-      const pack = packageMap.get(item.id)
+  const selectedPackages = stored.selectedPackages
+    .map((packageId) => {
+      const pack = packageMap.get(packageId)
       if (!pack) return null
 
       return {
         ...pack,
-        priceMMK: item.computedTotal ?? item.price,
-        basePriceMMK: item.basePrice,
-        computedTotalMMK: item.computedTotal ?? item.price,
-        selectedAddOns: item.selectedAddOns ?? [],
+        basePriceMMK: pack.basePriceMMK ?? pack.priceMMK,
+        selectedAddOns: stored.selectedAddOns.filter((entry) => entry.packageId === pack.id),
         selected: true,
       }
     })
-    .filter((pack): pack is SelectedPackage => Boolean(pack))
+    .filter((pack): pack is SelectedPackage => pack !== null)
+
+  const activePackageIds = new Set(selectedPackages.map((pack) => pack.id))
+
+  return {
+    selectedPackages,
+    selectedAddOns: stored.selectedAddOns.filter((entry) => activePackageIds.has(entry.packageId)),
+  }
 }
 
 function App() {
@@ -348,7 +360,8 @@ function App() {
   const [selectedRental, setSelectedRental] = useState<'Rent' | 'Buy'>('Rent')
   const [selectedTravelMonth, setSelectedTravelMonth] = useState('November 2026')
 
-  const [selectedPackages, setSelectedPackages] = useState<SelectedPackage[]>(() => buildSelectedPackagesFromBudgetCart())
+  const [selectedPackages, setSelectedPackages] = useState<SelectedPackage[]>(() => buildBudgetSelectionFromStorage().selectedPackages)
+  const [selectedAddOns, setSelectedAddOns] = useState<SelectedAddOn[]>(() => buildBudgetSelectionFromStorage().selectedAddOns)
   const [savedPackages, setSavedPackages] = useState<CatalogPackage[]>([])
   const [isRecalculating, setIsRecalculating] = useState(false)
   const [hasCalculated, setHasCalculated] = useState(false)
@@ -419,7 +432,9 @@ function App() {
   }, [view, selectedPackageDetail?.id])
 
   const syncBudgetCartSelection = () => {
-    setSelectedPackages(buildSelectedPackagesFromBudgetCart())
+    const next = buildBudgetSelectionFromStorage()
+    setSelectedPackages(next.selectedPackages)
+    setSelectedAddOns(next.selectedAddOns)
   }
 
   useEffect(() => {
@@ -590,7 +605,10 @@ function App() {
       cancellation: false,
       reschedule: false,
     })
-    setSelectedServiceOptions({})
+    const nextSelectedOptions = Object.fromEntries(
+      selectedAddOns.filter((entry) => entry.packageId === pack.id).map((entry) => [entry.addOnId, true]),
+    )
+    setSelectedServiceOptions(nextSelectedOptions)
     setSelectedTier('Standard')
     setSelectedSize('M')
     setSelectedMaterial('Gold')
@@ -605,27 +623,27 @@ function App() {
       pack as CatalogPackage & {
         meta?: {
           basePriceMMK?: number
-          computedTotalMMK?: number
-          selectedAddOns?: { id: string; label: string; price: number }[]
+          selectedAddOns?: SelectedAddOn[]
         }
       }
     ).meta
+
+    const nextSelectedAddOns = bookingMeta?.selectedAddOns ?? []
+    const basePriceMMK = bookingMeta?.basePriceMMK ?? pack.basePriceMMK ?? pack.priceMMK
+    const addOnsTotalMMK = nextSelectedAddOns.reduce((sum, item) => sum + (item.addPriceMMK ?? 0), 0)
 
     const item: BudgetCartItem = {
       id: pack.id,
       title: pack.title,
       categoryId: pack.categoryId,
       vendorName: pack.vendorName,
-      price: bookingMeta?.computedTotalMMK ?? pack.priceMMK,
-      basePrice: bookingMeta?.basePriceMMK ?? pack.priceMMK,
-      computedTotal: bookingMeta?.computedTotalMMK ?? pack.priceMMK,
-      selectedAddOns: bookingMeta?.selectedAddOns,
+      price: basePriceMMK + addOnsTotalMMK,
       imageUrl: getPackageImage(pack),
       addedAt: Date.now(),
     }
 
-    const alreadyAdded = getBudgetCart().some((entry) => entry.id === item.id)
-    addToBudgetCart(item)
+    const alreadyAdded = getBudgetCart().selectedPackages.includes(item.id)
+    addToBudgetCart(item.id, nextSelectedAddOns)
     syncBudgetCartSelection()
 
     window.dispatchEvent(
@@ -692,9 +710,15 @@ function App() {
     return count
   }, [appliedFilters])
 
-  const grandTotal = useMemo(() => {
-    return selectedPackages.reduce((sum, item) => sum + item.priceMMK, 0)
+  const packagesTotal = useMemo(() => {
+    return selectedPackages.reduce((sum, pkg) => sum + (pkg.basePriceMMK ?? pkg.priceMMK ?? 0), 0)
   }, [selectedPackages])
+
+  const addOnsTotal = useMemo(() => {
+    return selectedAddOns.reduce((sum, addOn) => sum + (addOn.addPriceMMK ?? 0), 0)
+  }, [selectedAddOns])
+
+  const grandTotal = useMemo(() => packagesTotal + addOnsTotal, [packagesTotal, addOnsTotal])
 
   const activeNav = useMemo(() => {
     if (view === 'vendors' || view === 'vendorDetail' || view === 'packageDetail') return 'shops'
@@ -704,8 +728,9 @@ function App() {
   }, [view])
 
   const toggleSelectedPackage = (id: string) => {
+    const next = removeFromBudgetCart(id)
     setSelectedPackages((current) => current.filter((item) => item.id !== id))
-    removeFromBudgetCart(id)
+    setSelectedAddOns(next.selectedAddOns)
   }
 
   const handleCalculate = () => {

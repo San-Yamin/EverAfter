@@ -1,5 +1,6 @@
 import { ArrowLeft, Heart } from 'lucide-react'
 import { StickyHeader } from '../components/ui/StickyHeader'
+import type { SelectedAddOn } from '../features/budgetCart/storage'
 import type { Package } from '../types/catalog'
 import { PackageHero } from '../components/packageDetail/PackageHero'
 import { PackageSummary } from '../components/packageDetail/PackageSummary'
@@ -222,13 +223,14 @@ export function PackageDetailView({
         ctaLabel={ctaLabel}
         onOpenBudgetCalculator={onOpenBudgetCalculator}
         onBookNow={() => {
-          const selectedAddOns = pkg.addOnGroups
+          const selectedAddOns: SelectedAddOn[] = pkg.addOnGroups
             .flatMap((group) => group.items)
             .filter((item) => selectedServiceOptions[item.id])
             .map((item) => ({
-              id: item.id,
-              label: item.name,
-              price: item.addPriceMMK ?? 0,
+              packageId: pkg.id,
+              addOnId: item.id,
+              name: item.name,
+              addPriceMMK: item.addPriceMMK ?? 0,
             }))
 
           onBookPackage({
@@ -237,7 +239,6 @@ export function PackageDetailView({
             meta: {
               ...(pkg.meta ?? {}),
               basePriceMMK: pkg.priceMMK,
-              computedTotalMMK: estimatedTotalMMK,
               selectedAddOns,
             },
           } as Package)
