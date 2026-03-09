@@ -15,12 +15,8 @@ type SelectionViewProps = {
   formatMMK: (value: number) => string
   formatMMKDecimal: (value: number) => string
   handleCalculate: () => void
-  openTermsPrompt: () => void
-  isTermsPromptOpen: boolean
-  setIsTermsPromptOpen: (open: boolean) => void
   acceptedTerms: boolean
   setAcceptedTerms: (value: boolean) => void
-  agreeTermsAndContinue: () => void
   paymentStep: PaymentStep
   closePaymentFlow: () => void
   proceedToPin: () => void
@@ -30,6 +26,7 @@ type SelectionViewProps = {
   transactionTime: string
   transactionNo: string
   goHomeAfterPayment: () => void
+  openTermsPage: () => void
 }
 
 export function SelectionView({
@@ -42,12 +39,8 @@ export function SelectionView({
   formatMMK,
   formatMMKDecimal,
   handleCalculate,
-  openTermsPrompt,
-  isTermsPromptOpen,
-  setIsTermsPromptOpen,
   acceptedTerms,
   setAcceptedTerms,
-  agreeTermsAndContinue,
   paymentStep,
   closePaymentFlow,
   proceedToPin,
@@ -57,6 +50,7 @@ export function SelectionView({
   transactionTime,
   transactionNo,
   goHomeAfterPayment,
+  openTermsPage,
 }: SelectionViewProps) {
   if (paymentStep === 'success') {
     return (
@@ -217,7 +211,7 @@ export function SelectionView({
         {hasCalculated && selectedPackages.length > 0 ? (
           <button
             type="button"
-            onClick={openTermsPrompt}
+            onClick={() => handleCalculate()} 
             className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[#0D5CAB] text-sm font-semibold text-white"
           >
             Proceed Payment
@@ -239,54 +233,6 @@ export function SelectionView({
           </button>
         )}
       </div>
-
-      <AnimatePresence>
-        {isTermsPromptOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[65] flex items-end bg-slate-900/45 p-4"
-            onClick={() => setIsTermsPromptOpen(false)}
-          >
-            <motion.div
-              initial={{ y: 32, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: 24, opacity: 0 }}
-              transition={{ duration: 0.2, ease: 'easeOut' }}
-              className="w-full rounded-3xl bg-white p-5"
-              onClick={(event) => event.stopPropagation()}
-            >
-              <h3 className="text-base font-semibold text-slate-900">Terms and Conditions</h3>
-              <p className="mt-2 text-sm text-slate-600">
-                Please review and confirm that you understand the booking and payment terms before paying.
-              </p>
-              <ul className="mt-3 space-y-2 text-xs text-slate-500">
-                <li>Booking is only confirmed after successful payment.</li>
-                <li>Cancellation and refund are subject to vendor policy.</li>
-                <li>Your payment account will be debited immediately.</li>
-              </ul>
-              <label className="mt-4 flex cursor-pointer items-start gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-700">
-                <input
-                  type="checkbox"
-                  checked={acceptedTerms}
-                  onChange={(event) => setAcceptedTerms(event.target.checked)}
-                  className="mt-0.5 h-4 w-4 rounded border-slate-300 text-[#0D5CAB] focus:ring-[#0D5CAB]"
-                />
-                <span>I understand and agree to the Terms and Conditions.</span>
-              </label>
-              <button
-                type="button"
-                onClick={agreeTermsAndContinue}
-                disabled={!acceptedTerms}
-                className="mt-4 inline-flex h-11 w-full items-center justify-center rounded-xl bg-[#0D5CAB] text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40"
-              >
-                I Agree
-              </button>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
 
       <AnimatePresence>
         {paymentStep === 'method' && (
@@ -338,11 +284,36 @@ export function SelectionView({
                     Balance <ChevronRight size={14} />
                   </span>
                 </div>
+
+                {/* Inline Agreement Row */}
+                <div className="flex flex-col gap-2 rounded-lg bg-white px-3 py-3 shadow-[0_2px_4px_rgba(13,92,171,0.02)]">
+                  <label className="flex w-full cursor-pointer items-start gap-3">
+                    <input
+                      type="checkbox"
+                      checked={acceptedTerms}
+                      onChange={(e) => setAcceptedTerms(e.target.checked)}
+                      className="mt-[3px] h-4 w-4 shrink-0 rounded border-slate-300 text-[#0D5CAB] focus:ring-[#0D5CAB]"
+                    />
+                    <div className="flex flex-col items-start gap-1">
+                      <span className="text-sm text-slate-700 font-medium">
+                        I agree to the Terms & Conditions
+                      </span>
+                      <button 
+                        type="button" 
+                        onClick={openTermsPage}
+                        className="text-xs font-semibold text-[#0D5CAB] hover:underline"
+                      >
+                        View Terms & Conditions
+                      </button>
+                    </div>
+                  </label>
+                </div>
               </div>
               <button
                 type="button"
                 onClick={proceedToPin}
-                className="mt-4 inline-flex h-11 w-full items-center justify-center rounded-md bg-[#0D5CAB] text-sm font-semibold text-white"
+                disabled={!acceptedTerms}
+                className="mt-4 inline-flex h-11 w-full items-center justify-center rounded-md bg-[#0D5CAB] text-sm font-semibold text-white transition-opacity disabled:cursor-not-allowed disabled:opacity-50"
               >
                 Pay Now
               </button>

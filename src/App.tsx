@@ -46,6 +46,8 @@ import type { Package as CatalogPackage, Shop } from './types/catalog'
 import { getAssistantEnabled, setAssistantEnabled } from './features/assistant/storage'
 import { addToBudgetCart, BUDGET_CART_STORAGE_KEY, getBudgetCart, removeFromBudgetCart, type BudgetCartItem } from './features/budgetCart/storage'
 import { useBudgetCartToast } from './hooks/useBudgetCartToast'
+import { useTermsAcceptance } from './hooks/useTermsAcceptance'
+import { TermsConditions } from './components/TermsConditions/TermsConditions'
 
 type View =
   | 'home'
@@ -59,6 +61,7 @@ type View =
   | 'ai'
   | 'orderHistory'
   | 'orderDetail'
+  | 'terms'
 
 type HomeActionItem = {
   name: string
@@ -82,8 +85,8 @@ type SelectedPackage = CatalogPackage & {
   computedTotalMMK?: number
   selectedAddOns?: { id: string; label: string; price: number }[]
 }
-type ProfileModalKey = 'account' | 'about' | 'partner' | 'terms' | 'faq'
-type ProfileMenuKey = ProfileModalKey | 'orders'
+type ProfileModalKey = 'account' | 'about' | 'partner' | 'faq'
+type ProfileMenuKey = ProfileModalKey | 'orders' | 'terms'
 
 type OrderStatus = 'Paid' | 'Pending' | 'Failed'
 type PaymentStep = 'idle' | 'method' | 'pin' | 'success'
@@ -282,6 +285,7 @@ const buildSelectedPackagesFromBudgetCart = (): SelectedPackage[] => {
 }
 
 function App() {
+  const { isAccepted, isReady, acceptTerms } = useTermsAcceptance()
   const categoryNameToId = useMemo(() => Object.fromEntries(categories.map((category) => [category.name, category.id])), [])
   const filterCategories = useMemo(() => categories.map((category) => category.name), [])
   const shopNameHints = useMemo(() => shops.map((shop) => shop.name), [])
@@ -692,20 +696,13 @@ function App() {
       setSelectedPackages((items) => items.filter((item) => item.selected))
       setIsRecalculating(false)
       setHasCalculated(true)
-      setAcceptedTerms(false)
-      setIsTermsPromptOpen(false)
       setPaymentStep('idle')
       setPinCode('')
     }, 700)
   }
 
-  const openTermsPrompt = () => {
-    setAcceptedTerms(false)
-    setIsTermsPromptOpen(true)
-  }
-
   const agreeTermsAndContinue = () => {
-    setIsTermsPromptOpen(false)
+    acceptTerms()
     setPaymentStep('method')
   }
 
@@ -728,7 +725,6 @@ function App() {
     setTransactionTime(`${date} ${time}`)
     setPaymentStep('success')
     setPinCode('')
-    setIsTermsPromptOpen(false)
   }
 
   const onPinKeyPress = (value: string) => {
@@ -845,60 +841,51 @@ function App() {
         </div>
       ),
     },
-    terms: {
-      title: 'Terms and Conditions',
-      content: (
-        <p className="text-sm text-slate-700">
-          All bookings are subject to package terms, vendor availability, payment verification, and cancellation policies set at
-          checkout and confirmed in your digital receipt.
-        </p>
-      ),
-    },
     faq: {
       title: 'FAQ',
-        content: (
-  <div className="space-y-2 text-sm text-slate-700">
-    <p>
-      <span className="font-semibold text-slate-900">How do I book a service?</span> Open a shop, choose a package, review the
-      details, then tap <span className="font-medium">Book Now</span> and complete the payment through KBZPay.
-    </p>
+      content: (
+        <div className="space-y-2 text-sm text-slate-700">
+          <p>
+            <span className="font-semibold text-slate-900">How do I book a service?</span> Open a shop, choose a package, review the
+            details, then tap <span className="font-medium">Book Now</span> and complete the payment through KBZPay.
+          </p>
 
-    <p>
-      <span className="font-semibold text-slate-900">Do I need to pay a deposit?</span> Yes. Most vendors require a deposit
-      (usually 30–40%) to confirm your booking. The remaining balance is paid before the event date.
-    </p>
+          <p>
+            <span className="font-semibold text-slate-900">Do I need to pay a deposit?</span> Yes. Most vendors require a deposit
+            (usually 30–40%) to confirm your booking. The remaining balance is paid before the event date.
+          </p>
 
-    <p>
-      <span className="font-semibold text-slate-900">Can I customize packages?</span> Some vendors allow add-ons such as
-      decoration upgrades, extra services, or extended hours. These options appear on the package detail page.
-    </p>
+          <p>
+            <span className="font-semibold text-slate-900">Can I customize packages?</span> Some vendors allow add-ons such as
+            decoration upgrades, extra services, or extended hours. These options appear on the package detail page.
+          </p>
 
-    <p>
-      <span className="font-semibold text-slate-900">Can I cancel or change my booking?</span> Yes, depending on the vendor’s
-      cancellation policy. Refund eligibility varies based on how many days before the event you cancel.
-    </p>
+          <p>
+            <span className="font-semibold text-slate-900">Can I cancel or change my booking?</span> Yes, depending on the vendor’s
+            cancellation policy. Refund eligibility varies based on how many days before the event you cancel.
+          </p>
 
-    <p>
-      <span className="font-semibold text-slate-900">How do I check vendor availability?</span> Select your preferred package
-      and choose an event date during booking. The system will notify you if the vendor is unavailable.
-    </p>
+          <p>
+            <span className="font-semibold text-slate-900">How do I check vendor availability?</span> Select your preferred package
+            and choose an event date during booking. The system will notify you if the vendor is unavailable.
+          </p>
 
-    <p>
-      <span className="font-semibold text-slate-900">What does “Verified Vendor” mean?</span> Verified vendors have completed
-      identity and business verification checks to ensure reliable services and secure transactions.
-    </p>
+          <p>
+            <span className="font-semibold text-slate-900">What does “Verified Vendor” mean?</span> Verified vendors have completed
+            identity and business verification checks to ensure reliable services and secure transactions.
+          </p>
 
-    <p>
-      <span className="font-semibold text-slate-900">Where can I see my bookings?</span> You can view all your confirmed
-      bookings and payment receipts in <span className="font-medium">Profile → Order History</span>.
-    </p>
+          <p>
+            <span className="font-semibold text-slate-900">Where can I see my bookings?</span> You can view all your confirmed
+            bookings and payment receipts in <span className="font-medium">Profile → Order History</span>.
+          </p>
 
-    <p>
-      <span className="font-semibold text-slate-900">How do I contact support?</span> Use the in-app chat from the booking
-      page or vendor page to communicate with the vendor or support team.
-    </p>
-  </div>
-),
+          <p>
+            <span className="font-semibold text-slate-900">How do I contact support?</span> Use the in-app chat from the booking
+            page or vendor page to communicate with the vendor or support team.
+          </p>
+        </div>
+      ),
     },
   }
 
@@ -966,8 +953,12 @@ function App() {
       openOrderHistory()
       return
     }
+    if (key === 'terms') {
+      goTo('terms')
+      return
+    }
 
-    setActiveProfileModal(key)
+    setActiveProfileModal(key as ProfileModalKey)
   }
 
   const getPackageImage = (pack: CatalogPackage) => pack.heroImages[0] ?? fallbackHeroImage
@@ -1098,12 +1089,8 @@ function App() {
             formatMMK={formatMMK}
             formatMMKDecimal={formatMMKDecimalValue}
             handleCalculate={handleCalculate}
-            openTermsPrompt={openTermsPrompt}
-            isTermsPromptOpen={isTermsPromptOpen}
-            setIsTermsPromptOpen={setIsTermsPromptOpen}
             acceptedTerms={acceptedTerms}
             setAcceptedTerms={setAcceptedTerms}
-            agreeTermsAndContinue={agreeTermsAndContinue}
             paymentStep={paymentStep}
             closePaymentFlow={closePaymentFlow}
             proceedToPin={proceedToPin}
@@ -1142,9 +1129,23 @@ function App() {
         )
       case 'orderDetail':
         return <OrderDetailView selectedOrder={selectedOrder} goBack={goBack} goHome={() => goTo('home')} formatMMK={formatMMK} />
+      case 'terms':
+        return (
+          <TermsConditions
+            onAccept={() => { }}
+            isSettingsView={true}
+            goBack={goBack}
+          />
+        )
       default:
         return null
     }
+  }
+
+  if (!isReady) return null
+
+  if (!isAccepted) {
+    return <TermsConditions onAccept={acceptTerms} />
   }
 
   return (
@@ -1198,11 +1199,10 @@ function App() {
                     key={item.key}
                     type="button"
                     onClick={item.onClick}
-                    className={`flex flex-col items-center justify-center gap-1 rounded-2xl px-3 py-2.5 text-[11px] font-medium leading-tight transition-all duration-150 active:scale-[0.96] ${
-                      isActive
+                    className={`flex flex-col items-center justify-center gap-1 rounded-2xl px-3 py-2.5 text-[11px] font-medium leading-tight transition-all duration-150 active:scale-[0.96] ${isActive
                         ? 'bg-[#E8F1FB] text-[#0D5CAB] font-semibold shadow-[inset_0_0_0_1px_rgba(13,92,171,0.08)]'
                         : 'text-[#7A93B8]'
-                    }`}
+                      }`}
                   >
                     <Icon size={18} className={isActive ? 'text-[#0D5CAB]' : 'text-[#7A93B8]'} />
                     {item.label}
@@ -1244,11 +1244,10 @@ function App() {
                     key={item.key}
                     type="button"
                     onClick={item.onClick}
-                    className={`flex flex-col items-center justify-center gap-1 rounded-2xl px-3 py-2.5 text-[11px] font-medium leading-tight transition-all duration-150 active:scale-[0.96] ${
-                      isActive
+                    className={`flex flex-col items-center justify-center gap-1 rounded-2xl px-3 py-2.5 text-[11px] font-medium leading-tight transition-all duration-150 active:scale-[0.96] ${isActive
                         ? 'bg-[#E8F1FB] text-[#0D5CAB] font-semibold shadow-[inset_0_0_0_1px_rgba(13,92,171,0.08)]'
                         : 'text-[#7A93B8]'
-                    }`}
+                      }`}
                   >
                     <Icon size={18} className={isActive ? 'text-[#0D5CAB]' : 'text-[#7A93B8]'} />
                     {item.label}
