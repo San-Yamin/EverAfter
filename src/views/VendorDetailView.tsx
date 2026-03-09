@@ -149,7 +149,7 @@ export function VendorDetailView({
             <div className="grid grid-cols-2 items-start gap-4">
               {vendorPackages.length === 0 ? (
                 <div className="col-span-2 rounded-2xl bg-white p-4 text-center text-sm text-slate-600 shadow-[0_12px_24px_rgba(13,92,171,0.1)]">
-                  No curated packages match this shop yet.
+                  No packages available yet.
                 </div>
               ) : (
                 vendorPackages.map((pack) => (
