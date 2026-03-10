@@ -27,7 +27,7 @@ export const bridalBeautyShops: BridalBeautyShop[] = [
     payment: {
       inAppAllowed: true,
     },
-    image: '/images/vendors/bridal-beauty-01.jpg',
+    image: '/images/vendors/bridal-beauty-05.jpg',
     tags: ['Bridal', 'Makeup', 'Hair', 'Studio', 'On-site'],
   },
   {

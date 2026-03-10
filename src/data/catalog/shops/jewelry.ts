@@ -15,7 +15,7 @@ export const jewelryShops = [
     payment: {
       inAppAllowed: true,
     },
-    image: '/images/vendors/jewelry-01.jpg',
+    image: '/images/vendors/jewelry-03.jpg',
   },
   {
     id: 'luxering',

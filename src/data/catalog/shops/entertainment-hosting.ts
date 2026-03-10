@@ -15,7 +15,7 @@ export const entertainmentHostingShops = [
     payment: {
       inAppAllowed: false,
     },
-    image: '/images/vendors/entertainment-hosting-01.jpg',
+    image: '/images/vendors/entertainment-hosting-04.jpg',
   },
   {
     id: 'partynest',

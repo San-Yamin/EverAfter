@@ -14,7 +14,7 @@ export const transportationShops = [
     payment: {
       inAppAllowed: true,
     },
-    image: '/images/vendors/transportation-01.jpg',
+    image: '/images/vendors/Luxride.jpg',
     tags: ['Transportation', 'Luxury', 'Chauffeur', 'Wedding Cars'],
   },
   {
@@ -32,7 +32,7 @@ export const transportationShops = [
     payment: {
       inAppAllowed: true,
     },
-    image: '/images/vendors/transportation-02.jpg',
+    image: '/images/vendors/Royal-move.jpg',
     tags: ['Transportation', 'Vintage', 'Traditional', 'Ceremony'],
   },
   {
@@ -50,7 +50,7 @@ export const transportationShops = [
     payment: {
       inAppAllowed: true,
     },
-    image: '/images/vendors/transportation-01.jpg',
+    image: '/images/vendors/EvRide.jpg',
     tags: ['Transportation', 'Electric', 'City Transfer', 'Guest Shuttle'],
   },
 ] as const

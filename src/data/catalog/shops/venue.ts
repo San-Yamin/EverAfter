@@ -16,7 +16,7 @@ export const venueShops = [
     serviceTypeText: 'Indoor & Outdoor Wedding Venue',
     shortDescription: 'Spacious venue with garden and hall options for medium to large wedding ceremonies.',
     payment: { inAppAllowed: true },
-    image: '/images/vendors/venue-01.jpg',
+    image: '/images/vendors/venue-05.jpg',
     tags: ['Wedding Venue', 'Garden', 'Outdoor Setup', 'Reception', 'Event Space'],
   },
   {

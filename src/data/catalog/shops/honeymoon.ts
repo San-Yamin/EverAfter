@@ -14,7 +14,7 @@ export const honeymoonShops = [
     serviceTypeText: 'International & Domestic Honeymoon Packages',
     shortDescription: 'Curated romantic honeymoon itineraries with flexible luxury and domestic choices.',
     payment: { inAppAllowed: true },
-    image: '/images/vendors/honeymoon-01.jpg',
+    image: '/images/vendors/honeygo-cover.jpg',
     tags: ['Honeymoon', 'Tours', 'Beach Trips', 'Hotel Booking', 'Couple Packages'],
   },
   {
@@ -30,7 +30,7 @@ export const honeymoonShops = [
     serviceTypeText: 'Romantic Couple Escapes',
     shortDescription: 'Value-to-premium honeymoon plans designed for couples across beach and island destinations.',
     payment: { inAppAllowed: true },
-    image: '/images/vendors/honeymoon-02.jpg',
+    image: '/images/vendors/achit-kayee-cover.jpg',
     tags: ['Honeymoon', 'Beach', 'Island', 'International'],
   },
   {
