@@ -148,7 +148,7 @@ export const honeymoonPackages = [
       travelInsuranceIncluded: false,
       internationalAvailable: true,
     },
-    heroImage: '/images/packages/honeymoon-01.jpg',
+    heroImage: '/images/packages/honeygo-bali.jpg',
     tags: ['Beach', 'Bali', 'Flight Included', 'Spa', 'Romantic Dinner'],
   }),
   createHoneymoonPackage({
@@ -178,7 +178,7 @@ export const honeymoonPackages = [
       travelInsuranceIncluded: true,
       internationalAvailable: true,
     },
-    heroImage: '/images/packages/honeymoon-02.jpg',
+    heroImage: '/images/packages/honeygo-maldives.jpg',
     tags: ['Luxury', 'Beach', 'Villa', 'Visa Included', 'Flight Included'],
   }),
   createHoneymoonPackage({
@@ -208,7 +208,7 @@ export const honeymoonPackages = [
       travelInsuranceIncluded: false,
       internationalAvailable: true,
     },
-    heroImage: '/images/packages/honeymoon-03.jpg',
+    heroImage: '/images/packages/honeygo-kayak.jpg',
     tags: ['Island', 'Phuket', 'Flight Included', '6 Days'],
   }),
   createHoneymoonPackage({
@@ -238,7 +238,7 @@ export const honeymoonPackages = [
       travelInsuranceIncluded: true,
       internationalAvailable: true,
     },
-    heroImage: '/images/packages/honeymoon-04.jpg',
+    heroImage: '/images/packages/honeygo-korea.jpg',
     tags: ['City', 'Korea', 'Visa Included', 'Winter'],
   }),
   createHoneymoonPackage({
@@ -268,7 +268,7 @@ export const honeymoonPackages = [
       travelInsuranceIncluded: false,
       internationalAvailable: false,
     },
-    heroImage: '/images/packages/honeymoon-01.jpg',
+    heroImage: '/images/packages/honeygo-bagan.jpg',
     tags: ['Domestic', '3-day honeymoon', 'Myanmar', 'Romantic Dinner'],
   }),
 
@@ -299,7 +299,7 @@ export const honeymoonPackages = [
       travelInsuranceIncluded: false,
       internationalAvailable: false,
     },
-    heroImage: '/images/packages/honeymoon-02.jpg',
+    heroImage: '/images/packages/achit-kayee-sweet-beginning.jpg',
     tags: ['Domestic only', 'Beach honeymoon', '3-day honeymoon'],
   }),
   createHoneymoonPackage({
@@ -329,7 +329,7 @@ export const honeymoonPackages = [
       travelInsuranceIncluded: false,
       internationalAvailable: true,
     },
-    heroImage: '/images/packages/honeymoon-03.jpg',
+    heroImage: '/images/packages/achit-kayee-golden-love.jpg',
     tags: ['Island', 'Flight Included', 'Beach honeymoon'],
   }),
   createHoneymoonPackage({
@@ -359,7 +359,7 @@ export const honeymoonPackages = [
       travelInsuranceIncluded: true,
       internationalAvailable: true,
     },
-    heroImage: '/images/packages/honeymoon-04.jpg',
+    heroImage: '/images/packages/achit-kayee-eternal-promise.jpg',
     tags: ['Bali', 'Spa', 'Romantic Dinner', 'Flight Included'],
   }),
   createHoneymoonPackage({
@@ -389,7 +389,7 @@ export const honeymoonPackages = [
       travelInsuranceIncluded: true,
       internationalAvailable: true,
     },
-    heroImage: '/images/packages/honeymoon-01.jpg',
+    heroImage: '/images/packages/achit-kayee-forever-fairytale.jpg',
     tags: ['Luxury package', 'Villa room', 'Visa Included', 'Flight Included'],
   }),
 
@@ -420,7 +420,7 @@ export const honeymoonPackages = [
       travelInsuranceIncluded: false,
       internationalAvailable: false,
     },
-    heroImage: '/images/packages/honeymoon-02.jpg',
+    heroImage: '/images/packages/romance-route-inle.jpg',
     tags: ['Domestic only', '3-day honeymoon', 'Myanmar'],
   }),
   createHoneymoonPackage({
@@ -450,7 +450,7 @@ export const honeymoonPackages = [
       travelInsuranceIncluded: false,
       internationalAvailable: true,
     },
-    heroImage: '/images/packages/honeymoon-03.jpg',
+    heroImage: '/images/packages/romance-route-phuket.jpg',
     tags: ['Island', 'Flight Included', 'Duration ≤ 4 days'],
   }),
   createHoneymoonPackage({
@@ -480,7 +480,7 @@ export const honeymoonPackages = [
       travelInsuranceIncluded: false,
       internationalAvailable: true,
     },
-    heroImage: '/images/packages/honeymoon-04.jpg',
+    heroImage: '/images/packages/romance-route-maldive.jpg',
     tags: ['Beach honeymoon', 'Spa', 'Romantic Dinner', 'Bali'],
   }),
   createHoneymoonPackage({
@@ -510,7 +510,7 @@ export const honeymoonPackages = [
       travelInsuranceIncluded: true,
       internationalAvailable: true,
     },
-    heroImage: '/images/packages/honeymoon-01.jpg',
+    heroImage: '/images/packages/romance-route-bali.jpg',
     tags: ['Luxury package', 'Villa room', 'Beach honeymoon', 'Visa Included'],
   }),
 
@@ -541,7 +541,7 @@ export const honeymoonPackages = [
       travelInsuranceIncluded: false,
       internationalAvailable: false,
     },
-    heroImage: '/images/packages/honeymoon-02.jpg',
+    heroImage: '/images/packages/Love-You-More-ngwe-saung.jpg',
     tags: ['Domestic only', '3-day honeymoon', 'Price ≤ 1,000,000'],
   }),
   createHoneymoonPackage({
@@ -571,7 +571,7 @@ export const honeymoonPackages = [
       travelInsuranceIncluded: false,
       internationalAvailable: true,
     },
-    heroImage: '/images/packages/honeymoon-03.jpg',
+    heroImage: '/images/packages/Love-You-More-bkk.jpg',
     tags: ['City', 'Beach honeymoon', 'Flight Included', 'Thailand'],
   }),
   createHoneymoonPackage({
@@ -601,7 +601,7 @@ export const honeymoonPackages = [
       travelInsuranceIncluded: false,
       internationalAvailable: true,
     },
-    heroImage: '/images/packages/honeymoon-04.jpg',
+    heroImage: '/images/packages/Love-You-More-bali.jpg',
     tags: ['Bali', 'Spa', 'Romantic Dinner', 'Flight Included'],
   }),
   createHoneymoonPackage({
@@ -631,7 +631,7 @@ export const honeymoonPackages = [
       travelInsuranceIncluded: true,
       internationalAvailable: true,
     },
-    heroImage: '/images/packages/honeymoon-01.jpg',
+    heroImage: '/images/packages/Love-You-More-maldives.jpg',
     tags: ['Luxury package', 'Villa room', 'Visa Included', 'Include spa'],
   }),
 
@@ -662,7 +662,7 @@ export const honeymoonPackages = [
       travelInsuranceIncluded: false,
       internationalAvailable: false,
     },
-    heroImage: '/images/packages/honeymoon-02.jpg',
+    heroImage: '/images/packages/LoveLoop-chaungtha.jpg',
     tags: ['Domestic only', '3-day honeymoon', 'Price ≤ 1,000,000'],
   }),
   createHoneymoonPackage({
@@ -692,7 +692,7 @@ export const honeymoonPackages = [
       travelInsuranceIncluded: false,
       internationalAvailable: true,
     },
-    heroImage: '/images/packages/honeymoon-03.jpg',
+    heroImage: '/images/packages/LoveLoop-phuket.jpg',
     tags: ['Island', 'Flight Included', 'Phuket'],
   }),
   createHoneymoonPackage({
@@ -722,7 +722,7 @@ export const honeymoonPackages = [
       travelInsuranceIncluded: false,
       internationalAvailable: true,
     },
-    heroImage: '/images/packages/honeymoon-04.jpg',
+    heroImage: '/images/packages/LoveLoop-bali.jpg',
     tags: ['Bali', 'Include spa', 'Romantic Dinner', 'Beach honeymoon'],
   }),
   createHoneymoonPackage({
@@ -752,7 +752,7 @@ export const honeymoonPackages = [
       travelInsuranceIncluded: true,
       internationalAvailable: true,
     },
-    heroImage: '/images/packages/honeymoon-01.jpg',
+    heroImage: '/images/packages/LoveLoop-maldives.jpg',
     tags: ['Luxury package', 'Villa room', 'Visa Included', 'Flight Included'],
   }),
 ] as const

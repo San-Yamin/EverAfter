@@ -201,6 +201,11 @@ export const getPackageKind = (pkg: LegacyPackageSource): PackageKind => {
 
 export const cloneStringArray = (items?: string[] | readonly string[] | null) => (items ? [...items] : [])
 
+export const normalizePackageHeroImages = (items?: string[] | readonly string[] | null) => {
+  const [primaryImage] = cloneStringArray(items)
+  return primaryImage ? [primaryImage] : []
+}
+
 export const normalizePriceRange = (range?: LegacyPriceRange) => {
   if (!range) {
     return { min: null, max: null }
@@ -219,4 +224,3 @@ export const getBasePriceMMK = (pkg: LegacyPackageSource) => {
 
   return pkg.priceMMKRange?.min ?? null
 }
-

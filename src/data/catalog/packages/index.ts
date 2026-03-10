@@ -61,6 +61,7 @@ const extraSectionMap = groupByPackageId(packageExtraSections)
 const includeMap = groupByPackageId(packageIncludes)
 const addonMap = groupByPackageId<PackageAddonRecord>(packageAddons)
 const shopMap = new Map(shops.map((shop) => [shop.id, shop]))
+const buildPackageHeroImages = (record: PackageRecord) => record.heroImages.slice(0, 1)
 
 const buildIncludesGroups = (packageId: string): IncludesGroup[] => {
   const records = [...(includeMap.get(packageId) ?? [])].sort((a, b) => a.sortOrder - b.sortOrder)
@@ -148,7 +149,7 @@ const buildFullPackage = (
     tagline: record.tagline,
     verified: shop?.verified ?? legacy?.verified ?? false,
     vendorName: shop?.name ?? legacy?.vendorName ?? '',
-    heroImages: [...record.heroImages],
+    heroImages: buildPackageHeroImages(record),
     priceMMK: record.basePriceMMK ?? record.minPriceMMK ?? 0,
     basePriceMMK: record.basePriceMMK,
     minPriceMMK: record.minPriceMMK,

@@ -14,7 +14,7 @@ export const invitationShops = [
     payment: {
       inAppAllowed: false,
     },
-    image: '/images/vendors/invitations-01.jpg',
+    image: '/images/vendors/invitations-03.jpg',
     tags: ['Digital Invite', 'Wedding Website', 'RSVP'],
   },
   {
