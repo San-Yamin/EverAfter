@@ -637,7 +637,6 @@ function App() {
       id: pack.id,
       title: pack.title,
       categoryId: pack.categoryId,
-      vendorName: getPackageVendorName(pack),
       price: basePriceMMK + addOnsTotalMMK,
       imageUrl: getPackageImage(pack),
       addedAt: Date.now(),
@@ -961,8 +960,8 @@ function App() {
 
   const getPackageImage = (pack: CatalogPackage) => pack.heroImages[0] ?? fallbackHeroImage
   const getPackageShop = (pack: CatalogPackage) => shopMap.get(pack.shopId) ?? null
-  const getPackageVendorName = (pack: CatalogPackage) => getPackageShop(pack)?.name ?? pack.vendorName ?? ''
-  const isPackageVerified = (pack: CatalogPackage) => getPackageShop(pack)?.verified ?? pack.verified ?? false
+  const getPackageVendorName = (pack: CatalogPackage) => getPackageShop(pack)?.name ?? ''
+  const isPackageVerified = (pack: CatalogPackage) => getPackageShop(pack)?.verified ?? false
 
   const renderCurrentView = () => {
     switch (view) {
@@ -1092,6 +1091,7 @@ function App() {
           <SelectionView
             goBack={goBack}
             selectedPackages={selectedPackages}
+            getPackageVendorName={getPackageVendorName}
             toggleSelectedPackage={toggleSelectedPackage}
             isRecalculating={isRecalculating}
             hasCalculated={hasCalculated}
