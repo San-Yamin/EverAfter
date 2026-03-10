@@ -6,6 +6,7 @@ type SavedViewProps = {
   savedPackages: Package[]
   openPackageDetail: (pack: Package) => void
   getPackageImage: (pack: Package) => string
+  getPackageVendorName: (pack: Package) => string
   toggleSavedPackage: (pack: Package) => void
   formatMMK: (value: number) => string
 }
@@ -15,6 +16,7 @@ export function SavedView({
   savedPackages,
   openPackageDetail,
   getPackageImage,
+  getPackageVendorName,
   toggleSavedPackage,
   formatMMK,
 }: SavedViewProps) {
@@ -69,7 +71,7 @@ export function SavedView({
 
                 <div className="p-3">
                   <h3 className="line-clamp-2 text-sm font-semibold leading-snug text-slate-900">{pack.title}</h3>
-                  <p className="mt-1 text-[11px] text-[#6B7A90]">{pack.vendorName}</p>
+                  <p className="mt-1 text-[11px] text-[#6B7A90]">{getPackageVendorName(pack)}</p>
                   <p className="mt-3 text-base font-bold text-[#0D5CAB]">
                     {formatMMK(pack.priceMMK)}
                     <span className="text-[10px] font-semibold text-[#0D5CAB]/60"> MMK</span>

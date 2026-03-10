@@ -12,6 +12,8 @@ type VendorDetailViewProps = {
   openPackageDetail: (pack: Package) => void
   onBookPackage: (pack: Package) => void
   getPackageImage: (pack: Package) => string
+  getPackageVendorName: (pack: Package) => string
+  isPackageVerified: (pack: Package) => boolean
   toggleSavedPackage: (pack: Package) => void
   isPackageSaved: (packId: string) => boolean
   formatMMK: (value: number) => string
@@ -24,6 +26,8 @@ export function VendorDetailView({
   openPackageDetail,
   onBookPackage,
   getPackageImage,
+  getPackageVendorName,
+  isPackageVerified,
   toggleSavedPackage,
   isPackageSaved,
   formatMMK,
@@ -183,8 +187,8 @@ export function VendorDetailView({
                       <div>
                         <h3 className="line-clamp-2 text-sm font-semibold leading-snug text-slate-900">{pack.title}</h3>
                         <div className="mt-1 flex flex-wrap items-center gap-1 text-[11px] text-[#6B7A90]">
-                          <span>{pack.vendorName}</span>
-                          {pack.verified && (
+                          <span>{getPackageVendorName(pack)}</span>
+                          {isPackageVerified(pack) && (
                             <span className="inline-flex items-center gap-1 rounded-full bg-[#E8F1FB] px-2 py-0.5 text-[10px] font-semibold text-[#0D5CAB]">
                               <CheckCircle2 size={10} /> Verified
                             </span>

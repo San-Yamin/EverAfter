@@ -3,11 +3,12 @@ import type { Package } from '../../types/catalog'
 
 type PackageHeroProps = {
   pkg: Package
+  verified: boolean
   detailSlideIndex: number
   fallbackHeroImage: string
 }
 
-export function PackageHero({ pkg, detailSlideIndex, fallbackHeroImage }: PackageHeroProps) {
+export function PackageHero({ pkg, verified, detailSlideIndex, fallbackHeroImage }: PackageHeroProps) {
   const image = pkg.heroImages[detailSlideIndex % pkg.heroImages.length] ?? pkg.heroImages[0]
 
   return (
@@ -27,7 +28,7 @@ export function PackageHero({ pkg, detailSlideIndex, fallbackHeroImage }: Packag
             <span key={index} className={`h-1.5 w-1.5 rounded-full ${index === detailSlideIndex ? 'w-5 bg-white' : 'bg-white/60'}`} />
           ))}
         </div>
-        {pkg.verified && (
+        {verified && (
           <div className="absolute left-4 top-4 inline-flex items-center gap-1 rounded-full bg-[#E8F1FB] px-3 py-1 text-xs font-semibold text-[#0D5CAB]">
             <CheckCircle2 size={12} /> Verified
           </div>

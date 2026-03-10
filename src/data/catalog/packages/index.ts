@@ -1,5 +1,4 @@
 import type { AddOnGroup, ExtraSection, IncludesGroup, Package, Policy, Review } from '../../../types/catalog'
-import { shops } from '../shops'
 import { packageAddons } from './addons'
 import { bookingRules } from './booking-rules'
 import type {
@@ -60,7 +59,6 @@ const reviewMap = groupByPackageId<PackageReviewRecord>(packageReviews)
 const extraSectionMap = groupByPackageId(packageExtraSections)
 const includeMap = groupByPackageId(packageIncludes)
 const addonMap = groupByPackageId<PackageAddonRecord>(packageAddons)
-const shopMap = new Map(shops.map((shop) => [shop.id, shop]))
 const buildPackageHeroImages = (record: PackageRecord) => record.heroImages.slice(0, 1)
 
 const buildIncludesGroups = (packageId: string): IncludesGroup[] => {
@@ -136,7 +134,6 @@ const buildFullPackage = (
   travelDetail?: TravelPackageDetail,
   policy?: PackagePolicyRecord,
 ): FullPackage => {
-  const shop = shopMap.get(record.shopId)
   const legacy = legacyPackageMap.get(record.id)
 
   return {
@@ -147,8 +144,8 @@ const buildFullPackage = (
     packageKind: record.packageKind,
     title: record.title,
     tagline: record.tagline,
-    verified: shop?.verified ?? legacy?.verified ?? false,
-    vendorName: shop?.name ?? legacy?.vendorName ?? '',
+    verified: legacy?.verified ?? false,
+    vendorName: legacy?.vendorName ?? '',
     heroImages: buildPackageHeroImages(record),
     priceMMK: record.basePriceMMK ?? record.minPriceMMK ?? 0,
     basePriceMMK: record.basePriceMMK,

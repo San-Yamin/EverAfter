@@ -9,6 +9,7 @@ type PaymentStep = 'idle' | 'method' | 'pin' | 'success'
 type SelectionViewProps = {
   goBack: () => void
   selectedPackages: SelectedPackage[]
+  getPackageVendorName: (pack: Package) => string
   toggleSelectedPackage: (id: string) => void
   isRecalculating: boolean
   hasCalculated: boolean
@@ -33,6 +34,7 @@ type SelectionViewProps = {
 export function SelectionView({
   goBack,
   selectedPackages,
+  getPackageVendorName,
   toggleSelectedPackage,
   isRecalculating,
   hasCalculated,
@@ -156,7 +158,7 @@ export function SelectionView({
 
                   <div className="min-w-0 flex-1">
                     <h3 className="truncate text-sm font-semibold text-slate-900">{item.title}</h3>
-                    <p className="truncate text-xs text-slate-600">{item.vendorName}</p>
+                    <p className="truncate text-xs text-slate-600">{getPackageVendorName(item)}</p>
                     {!item.selected && <p className="mt-0.5 text-xs font-medium text-[#FF0000]">Deselected</p>}
                   </div>
 
