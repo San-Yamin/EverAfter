@@ -8,6 +8,7 @@ type AiViewProps = {
   aiSuggestions: Package[]
   openPackageDetail: (pack: Package) => void
   getPackageImage: (pack: Package) => string
+  getPackageVendorName: (pack: Package) => string
   formatMMK: (value: number) => string
   applyBudgetPreset: (min: number, max: number) => void
   mmkMax: number
@@ -20,6 +21,7 @@ export function AiView({
   aiSuggestions,
   openPackageDetail,
   getPackageImage,
+  getPackageVendorName,
   formatMMK,
   applyBudgetPreset,
   mmkMax,
@@ -86,7 +88,7 @@ export function AiView({
                 <div className="relative aspect-[4/3] overflow-hidden"><img src={getPackageImage(pack)} alt={pack.title} className="h-full w-full object-cover" /><div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-slate-950/35 to-transparent" /></div>
                 <div className="p-3">
                   <h3 className="line-clamp-2 text-sm font-semibold text-slate-900">{pack.title}</h3>
-                  <p className="mt-1 text-[11px] text-[#6B7A90]">{pack.vendorName}</p>
+                  <p className="mt-1 text-[11px] text-[#6B7A90]">{getPackageVendorName(pack)}</p>
                   <p className="mt-3 text-base font-bold text-[#0D5CAB]">
                     {formatMMK(pack.priceMMK)}
                     <span className="text-[10px] font-semibold text-[#0D5CAB]/60"> MMK</span>
