@@ -313,6 +313,7 @@ function App() {
   const categoryNameToId = useMemo(() => Object.fromEntries(categories.map((category) => [category.name, category.id])), [])
   const filterCategories = useMemo(() => categories.map((category) => category.name), [])
   const shopNameHints = useMemo(() => shops.map((shop) => shop.name), [])
+  const shopMap = useMemo(() => new Map(shops.map((shop) => [shop.id, shop])), [])
   const initialFilters: FilterState = useMemo(
     () => ({
       priceRange: [0, MMK_MAX],
@@ -636,7 +637,7 @@ function App() {
       id: pack.id,
       title: pack.title,
       categoryId: pack.categoryId,
-      vendorName: pack.vendorName,
+      vendorName: getPackageVendorName(pack),
       price: basePriceMMK + addOnsTotalMMK,
       imageUrl: getPackageImage(pack),
       addedAt: Date.now(),
@@ -669,12 +670,12 @@ function App() {
       const matchesQuery =
         query.length === 0 ||
         item.title.toLowerCase().includes(query) ||
-        item.vendorName.toLowerCase().includes(query) ||
+        getPackageVendorName(item).toLowerCase().includes(query) ||
         item.includesGroups.flatMap((group) => group.items).join(' ').toLowerCase().includes(query)
 
       return inPriceRange && inAssistantCategory && inCategory && matchesQuery
     })
-  }, [appliedFilters, packageSearch, categoryNameToId, assistantPackageCategoryId])
+  }, [appliedFilters, packageSearch, categoryNameToId, assistantPackageCategoryId, shopMap])
 
   const filteredVendors = useMemo(() => {
     const query = vendorSearch.trim().toLowerCase()
@@ -689,13 +690,7 @@ function App() {
 
   const vendorPackages = useMemo(() => {
     if (!selectedVendor) return []
-    const directMatchByShop = catalogPackages.filter((pack) => pack.shopId === selectedVendor.id)
-    if (directMatchByShop.length > 0) return directMatchByShop
-
-    const directMatchByName = catalogPackages.filter((pack) => pack.vendorName === selectedVendor.name)
-    if (directMatchByName.length > 0) return directMatchByName
-
-    return []
+    return catalogPackages.filter((pack) => pack.shopId === selectedVendor.id)
   }, [selectedVendor])
 
   const appliedFilterCount = useMemo(() => {
@@ -965,6 +960,9 @@ function App() {
   }
 
   const getPackageImage = (pack: CatalogPackage) => pack.heroImages[0] ?? fallbackHeroImage
+  const getPackageShop = (pack: CatalogPackage) => shopMap.get(pack.shopId) ?? null
+  const getPackageVendorName = (pack: CatalogPackage) => getPackageShop(pack)?.name ?? pack.vendorName ?? ''
+  const isPackageVerified = (pack: CatalogPackage) => getPackageShop(pack)?.verified ?? pack.verified ?? false
 
   const renderCurrentView = () => {
     switch (view) {
@@ -1006,6 +1004,8 @@ function App() {
             openPackageDetail={openPackageDetail}
             onBookPackage={handleBookPackage}
             getPackageImage={getPackageImage}
+            getPackageVendorName={getPackageVendorName}
+            isPackageVerified={isPackageVerified}
             toggleSavedPackage={toggleSavedPackage}
             isPackageSaved={isPackageSaved}
             formatMMK={formatMMK}
@@ -1029,6 +1029,7 @@ function App() {
             onOpenBudgetCalculator={openSelectionPage}
             onBookPackage={handleBookPackage}
             selectedPackageDetail={selectedPackageDetail}
+            selectedPackageShop={selectedPackageDetail ? getPackageShop(selectedPackageDetail) : null}
             detailSlideIndex={detailSlideIndex}
             fallbackHeroImage={fallbackHeroImage}
             toggleSavedPackage={toggleSavedPackage}
@@ -1079,6 +1080,8 @@ function App() {
             openPackageDetail={openPackageDetail}
             onBookPackage={handleBookPackage}
             getPackageImage={getPackageImage}
+            getPackageVendorName={getPackageVendorName}
+            isPackageVerified={isPackageVerified}
             toggleSavedPackage={toggleSavedPackage}
             isPackageSaved={isPackageSaved}
             formatMMK={formatMMK}
@@ -1121,6 +1124,7 @@ function App() {
             savedPackages={savedPackages}
             openPackageDetail={openPackageDetail}
             getPackageImage={getPackageImage}
+            getPackageVendorName={getPackageVendorName}
             toggleSavedPackage={toggleSavedPackage}
             formatMMK={formatMMK}
           />
