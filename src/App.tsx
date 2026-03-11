@@ -360,18 +360,18 @@ function App() {
   const [selectedEngraving, setSelectedEngraving] = useState(false)
   const [selectedRental, setSelectedRental] = useState<'Rent' | 'Buy'>('Rent')
   const [selectedTravelMonth, setSelectedTravelMonth] = useState('November 2026')
+  const profileName = 'Su Su'
 
   const [selectedPackages, setSelectedPackages] = useState<SelectedPackage[]>(() => buildBudgetSelectionFromStorage().selectedPackages)
   const [selectedAddOns, setSelectedAddOns] = useState<SelectedAddOn[]>(() => buildBudgetSelectionFromStorage().selectedAddOns)
   const [savedPackages, setSavedPackages] = useState<CatalogPackage[]>([])
   const [isRecalculating, setIsRecalculating] = useState(false)
   const [hasCalculated, setHasCalculated] = useState(false)
-  const [isTermsPromptOpen, setIsTermsPromptOpen] = useState(false)
   const [acceptedTerms, setAcceptedTerms] = useState(false)
   const [paymentStep, setPaymentStep] = useState<PaymentStep>('idle')
   const [pinCode, setPinCode] = useState('')
   const [transactionNo, setTransactionNo] = useState('01003877277368126989')
-  const [transactionTime, setTransactionTime] = useState('07/08/2025 21:25:34')
+  const [transactionTime, setTransactionTime] = useState('')
   const { open: toastOpen, message: toastMessage } = useBudgetCartToast()
   const vendorTabRefs = useRef<Record<string, HTMLButtonElement | null>>({})
   const vendorTabContainerRef = useRef<HTMLDivElement | null>(null)
@@ -735,19 +735,12 @@ function App() {
       setIsRecalculating(false)
       setHasCalculated(true)
       setAcceptedTerms(false)
-      setIsTermsPromptOpen(false)
       setPaymentStep('idle')
       setPinCode('')
     }, 700)
   }
 
-  const openTermsPrompt = () => {
-    setAcceptedTerms(false)
-    setIsTermsPromptOpen(true)
-  }
-
   const agreeTermsAndContinue = () => {
-    setIsTermsPromptOpen(false)
     setPaymentStep('method')
   }
 
@@ -763,14 +756,18 @@ function App() {
 
   const finishPaymentSuccess = () => {
     const now = new Date()
-    const date = now.toLocaleDateString('en-GB').replace(/\//g, '/')
-    const time = now.toLocaleTimeString('en-US', { hour12: false })
+    const date = now.toLocaleDateString('en-GB')
+    const time = now.toLocaleTimeString('en-GB', {
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false,
+    })
 
     setTransactionNo(`0100${Math.floor(100000000000000 + Math.random() * 900000000000000)}`)
     setTransactionTime(`${date} ${time}`)
     setPaymentStep('success')
     setPinCode('')
-    setIsTermsPromptOpen(false)
   }
 
   const onPinKeyPress = (value: string) => {
@@ -855,7 +852,7 @@ function App() {
       content: (
         <div className="space-y-2 text-sm text-slate-700">
           <p>
-            <span className="font-semibold text-slate-900">Name:</span> Su Su
+            <span className="font-semibold text-slate-900">Name:</span> {profileName}
           </p>
           <p>
             <span className="font-semibold text-slate-900">Phone Number:</span> +95 9 123 456 789
@@ -1090,6 +1087,7 @@ function App() {
         return (
           <SelectionView
             goBack={goBack}
+            profileName={profileName}
             selectedPackages={selectedPackages}
             getPackageVendorName={getPackageVendorName}
             toggleSelectedPackage={toggleSelectedPackage}
@@ -1099,9 +1097,7 @@ function App() {
             formatMMK={formatMMK}
             formatMMKDecimal={formatMMKDecimalValue}
             handleCalculate={handleCalculate}
-            openTermsPrompt={openTermsPrompt}
-            isTermsPromptOpen={isTermsPromptOpen}
-            setIsTermsPromptOpen={setIsTermsPromptOpen}
+            openTermsAndConditions={openTermsAndConditions}
             acceptedTerms={acceptedTerms}
             setAcceptedTerms={setAcceptedTerms}
             agreeTermsAndContinue={agreeTermsAndContinue}
@@ -1116,7 +1112,7 @@ function App() {
           />
         )
       case 'profile':
-        return <ProfileView goBack={goBack} menuItems={profileMenuItems} onMenuClick={handleProfileMenuClick} />
+        return <ProfileView goBack={goBack} profileName={profileName} menuItems={profileMenuItems} onMenuClick={handleProfileMenuClick} />
       case 'saved':
         return (
           <SavedView
