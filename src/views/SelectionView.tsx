@@ -8,6 +8,7 @@ type PaymentStep = 'idle' | 'method' | 'pin' | 'success'
 
 type SelectionViewProps = {
   goBack: () => void
+  profileName: string
   selectedPackages: SelectedPackage[]
   getPackageVendorName: (pack: Package) => string
   toggleSelectedPackage: (id: string) => void
@@ -33,6 +34,7 @@ type SelectionViewProps = {
 
 export function SelectionView({
   goBack,
+  profileName,
   selectedPackages,
   getPackageVendorName,
   toggleSelectedPackage,
@@ -186,7 +188,7 @@ export function SelectionView({
             <div className="mt-3 space-y-1 text-xs text-slate-500">
               <p className="flex items-center justify-between">
                 <span>Reservation by</span>
-                <span className="font-medium text-slate-900">Ko Maung</span>
+                <span className="font-medium text-slate-900">{profileName}</span>
               </p>
               <p className="flex items-center justify-between">
                 <span>Phone Number</span>

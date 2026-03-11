@@ -360,6 +360,7 @@ function App() {
   const [selectedEngraving, setSelectedEngraving] = useState(false)
   const [selectedRental, setSelectedRental] = useState<'Rent' | 'Buy'>('Rent')
   const [selectedTravelMonth, setSelectedTravelMonth] = useState('November 2026')
+  const profileName = 'Su Su'
 
   const [selectedPackages, setSelectedPackages] = useState<SelectedPackage[]>(() => buildBudgetSelectionFromStorage().selectedPackages)
   const [selectedAddOns, setSelectedAddOns] = useState<SelectedAddOn[]>(() => buildBudgetSelectionFromStorage().selectedAddOns)
@@ -851,7 +852,7 @@ function App() {
       content: (
         <div className="space-y-2 text-sm text-slate-700">
           <p>
-            <span className="font-semibold text-slate-900">Name:</span> Su Su
+            <span className="font-semibold text-slate-900">Name:</span> {profileName}
           </p>
           <p>
             <span className="font-semibold text-slate-900">Phone Number:</span> +95 9 123 456 789
@@ -1086,6 +1087,7 @@ function App() {
         return (
           <SelectionView
             goBack={goBack}
+            profileName={profileName}
             selectedPackages={selectedPackages}
             getPackageVendorName={getPackageVendorName}
             toggleSelectedPackage={toggleSelectedPackage}
@@ -1110,7 +1112,7 @@ function App() {
           />
         )
       case 'profile':
-        return <ProfileView goBack={goBack} menuItems={profileMenuItems} onMenuClick={handleProfileMenuClick} />
+        return <ProfileView goBack={goBack} profileName={profileName} menuItems={profileMenuItems} onMenuClick={handleProfileMenuClick} />
       case 'saved':
         return (
           <SavedView

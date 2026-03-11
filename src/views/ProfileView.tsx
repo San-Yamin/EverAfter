@@ -11,11 +11,12 @@ type ProfileMenuItem = {
 
 type ProfileViewProps = {
   goBack: () => void
+  profileName: string
   menuItems: ProfileMenuItem[]
   onMenuClick: (key: ProfileMenuKey) => void
 }
 
-export function ProfileView({ goBack, menuItems, onMenuClick }: ProfileViewProps) {
+export function ProfileView({ goBack, profileName, menuItems, onMenuClick }: ProfileViewProps) {
   return (
     <motion.main
       initial={{ opacity: 0, x: 28 }}
@@ -42,7 +43,7 @@ export function ProfileView({ goBack, menuItems, onMenuClick }: ProfileViewProps
 
       <section className="px-4 pt-14">
         <div className="text-center">
-          <h1 className="text-lg font-semibold text-slate-800">Su Su</h1>
+          <h1 className="text-lg font-semibold text-slate-800">{profileName}</h1>
         </div>
 
         <div className="mt-5 space-y-3">
