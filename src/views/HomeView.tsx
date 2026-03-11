@@ -118,21 +118,14 @@ export function HomeView({
   return (
     <main className="mx-auto max-w-[480px] px-4 pb-24 pt-4">
       <section className="relative h-[30vh] min-h-[220px] overflow-hidden rounded-3xl border border-[#CFE3FA] bg-[#E8F1FB] shadow-[0_14px_30px_rgba(13,92,171,0.2)] sm:h-[34vh]">
-        <AnimatePresence mode="wait">
-          <motion.img
-            key={heroSlides[activeSlide].image}
-            src={heroSlides[activeSlide].image}
-            alt={heroSlides[activeSlide].title}
-            className="absolute inset-0 h-full w-full object-cover"
-            onError={(event) => {
-              event.currentTarget.src = fallbackHeroImage
-            }}
-            initial={{ opacity: 0, scale: 1.02 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 1.02 }}
-            transition={{ duration: 0.75, ease: 'easeInOut' }}
-          />
-        </AnimatePresence>
+        <img
+          src={heroSlides[activeSlide].image}
+          alt={heroSlides[activeSlide].title}
+          className="absolute inset-0 h-full w-full object-cover"
+          onError={(event) => {
+            event.currentTarget.src = fallbackHeroImage
+          }}
+        />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0D5CAB]/40 via-[#0D5CAB]/18 to-[#0D5CAB]/8" />
         <button
           type="button"
