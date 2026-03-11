@@ -936,7 +936,6 @@ function App() {
       openOrderHistory()
       return
     }
-
     if (key === 'terms') {
       openTermsAndConditions()
       return
@@ -1097,10 +1096,11 @@ function App() {
             formatMMK={formatMMK}
             formatMMKDecimal={formatMMKDecimalValue}
             handleCalculate={handleCalculate}
+            agreeTermsAndContinue={agreeTermsAndContinue}
             openTermsAndConditions={openTermsAndConditions}
+            openTermsPage={openTermsAndConditions}
             acceptedTerms={acceptedTerms}
             setAcceptedTerms={setAcceptedTerms}
-            agreeTermsAndContinue={agreeTermsAndContinue}
             paymentStep={paymentStep}
             closePaymentFlow={closePaymentFlow}
             proceedToPin={proceedToPin}
@@ -1216,11 +1216,10 @@ function App() {
                     key={item.key}
                     type="button"
                     onClick={item.onClick}
-                    className={`flex flex-col items-center justify-center gap-1 rounded-2xl px-3 py-2.5 text-[11px] font-medium leading-tight transition-all duration-150 active:scale-[0.96] ${
-                      isActive
+                    className={`flex flex-col items-center justify-center gap-1 rounded-2xl px-3 py-2.5 text-[11px] font-medium leading-tight transition-all duration-150 active:scale-[0.96] ${isActive
                         ? 'bg-[#E8F1FB] text-[#0D5CAB] font-semibold shadow-[inset_0_0_0_1px_rgba(13,92,171,0.08)]'
                         : 'text-[#7A93B8]'
-                    }`}
+                      }`}
                   >
                     <Icon size={18} className={isActive ? 'text-[#0D5CAB]' : 'text-[#7A93B8]'} />
                     {item.label}
@@ -1262,11 +1261,10 @@ function App() {
                     key={item.key}
                     type="button"
                     onClick={item.onClick}
-                    className={`flex flex-col items-center justify-center gap-1 rounded-2xl px-3 py-2.5 text-[11px] font-medium leading-tight transition-all duration-150 active:scale-[0.96] ${
-                      isActive
+                    className={`flex flex-col items-center justify-center gap-1 rounded-2xl px-3 py-2.5 text-[11px] font-medium leading-tight transition-all duration-150 active:scale-[0.96] ${isActive
                         ? 'bg-[#E8F1FB] text-[#0D5CAB] font-semibold shadow-[inset_0_0_0_1px_rgba(13,92,171,0.08)]'
                         : 'text-[#7A93B8]'
-                    }`}
+                      }`}
                   >
                     <Icon size={18} className={isActive ? 'text-[#0D5CAB]' : 'text-[#7A93B8]'} />
                     {item.label}

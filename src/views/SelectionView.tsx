@@ -18,10 +18,10 @@ type SelectionViewProps = {
   formatMMK: (value: number) => string
   formatMMKDecimal: (value: number) => string
   handleCalculate: () => void
+  agreeTermsAndContinue: () => void
   openTermsAndConditions: () => void
   acceptedTerms: boolean
   setAcceptedTerms: (value: boolean) => void
-  agreeTermsAndContinue: () => void
   paymentStep: PaymentStep
   closePaymentFlow: () => void
   proceedToPin: () => void
@@ -30,6 +30,7 @@ type SelectionViewProps = {
   transactionTime: string
   transactionNo: string
   goHomeAfterPayment: () => void
+  openTermsPage: () => void
 }
 
 export function SelectionView({
@@ -44,10 +45,10 @@ export function SelectionView({
   formatMMK,
   formatMMKDecimal,
   handleCalculate,
+  agreeTermsAndContinue,
   openTermsAndConditions,
   acceptedTerms,
   setAcceptedTerms,
-  agreeTermsAndContinue,
   paymentStep,
   closePaymentFlow,
   proceedToPin,
@@ -56,6 +57,7 @@ export function SelectionView({
   transactionTime,
   transactionNo,
   goHomeAfterPayment,
+  openTermsPage,
 }: SelectionViewProps) {
   const [isTermsSheetOpen, setIsTermsSheetOpen] = useState(false)
 
@@ -296,7 +298,6 @@ export function SelectionView({
           </motion.div>
         )}
       </AnimatePresence>
-
       <AnimatePresence>
         {paymentStep === 'method' && (
           <motion.div
@@ -341,11 +342,36 @@ export function SelectionView({
                     Balance <ChevronRight size={14} />
                   </span>
                 </div>
+
+                {/* Inline Agreement Row */}
+                <div className="flex flex-col gap-2 rounded-lg bg-white px-3 py-3 shadow-[0_2px_4px_rgba(13,92,171,0.02)]">
+                  <label className="flex w-full cursor-pointer items-start gap-3">
+                    <input
+                      type="checkbox"
+                      checked={acceptedTerms}
+                      onChange={(e) => setAcceptedTerms(e.target.checked)}
+                      className="mt-[3px] h-4 w-4 shrink-0 rounded border-slate-300 text-[#0D5CAB] focus:ring-[#0D5CAB]"
+                    />
+                    <div className="flex flex-col items-start gap-1">
+                      <span className="text-sm text-slate-700 font-medium">
+                        I agree to the Terms & Conditions
+                      </span>
+                      <button 
+                        type="button" 
+                        onClick={openTermsPage}
+                        className="text-xs font-semibold text-[#0D5CAB] hover:underline"
+                      >
+                        View Terms & Conditions
+                      </button>
+                    </div>
+                  </label>
+                </div>
               </div>
               <button
                 type="button"
                 onClick={proceedToPin}
-                className="mt-4 inline-flex h-11 w-full items-center justify-center rounded-md bg-[#0D5CAB] text-sm font-semibold text-white"
+                disabled={!acceptedTerms}
+                className="mt-4 inline-flex h-11 w-full items-center justify-center rounded-md bg-[#0D5CAB] text-sm font-semibold text-white transition-opacity disabled:cursor-not-allowed disabled:opacity-50"
               >
                 Pay for EverAfter
               </button>
