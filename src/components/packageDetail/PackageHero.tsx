@@ -3,20 +3,21 @@ import type { Package } from '../../types/catalog'
 
 type PackageHeroProps = {
   pkg: Package
+  verified: boolean
   detailSlideIndex: number
   fallbackHeroImage: string
 }
 
-export function PackageHero({ pkg, detailSlideIndex, fallbackHeroImage }: PackageHeroProps) {
+export function PackageHero({ pkg, verified, detailSlideIndex, fallbackHeroImage }: PackageHeroProps) {
   const image = pkg.heroImages[detailSlideIndex % pkg.heroImages.length] ?? pkg.heroImages[0]
 
   return (
     <article className="overflow-hidden rounded-3xl bg-white shadow-[0_18px_36px_rgba(13,92,171,0.12)]">
-      <div className="relative">
+      <div className="relative aspect-[4/3] overflow-hidden">
         <img
           src={image}
           alt={pkg.title}
-          className="h-64 w-full object-cover"
+          className="h-full w-full object-cover"
           onError={(event) => {
             event.currentTarget.src = fallbackHeroImage
           }}
@@ -27,7 +28,7 @@ export function PackageHero({ pkg, detailSlideIndex, fallbackHeroImage }: Packag
             <span key={index} className={`h-1.5 w-1.5 rounded-full ${index === detailSlideIndex ? 'w-5 bg-white' : 'bg-white/60'}`} />
           ))}
         </div>
-        {pkg.verified && (
+        {verified && (
           <div className="absolute left-4 top-4 inline-flex items-center gap-1 rounded-full bg-[#E8F1FB] px-3 py-1 text-xs font-semibold text-[#0D5CAB]">
             <CheckCircle2 size={12} /> Verified
           </div>

@@ -5,18 +5,19 @@ export const venueShops = [
     categoryId: 'venue',
     vendorCategoryLabel: 'Venue',
     verified: true,
-    rating: 4.7,
-    reviewCount: 98,
-    startingPriceMMK: 3500000,
-    location: null,
+    rating: 4.9,
+    reviewCount: 156,
+    startingPriceMMK: 2800000,
+    location: 'Yangon',
+    city: 'Yangon',
+    phone: '+959 765 888 320',
     capacity: 500,
     parking: 120,
     serviceTypeText: 'Indoor & Outdoor Wedding Venue',
     shortDescription: 'Spacious venue with garden and hall options for medium to large wedding ceremonies.',
     payment: { inAppAllowed: true },
-    image:
-      'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=80',
-    tags: ['Venue', 'Indoor', 'Outdoor', 'Luxury'],
+    image: '/images/vendors/venue-05.jpg',
+    tags: ['Wedding Venue', 'Garden', 'Outdoor Setup', 'Reception', 'Event Space'],
   },
   {
     id: 'achit-kabar-venue',
@@ -31,8 +32,7 @@ export const venueShops = [
     serviceTypeText: 'Classic Wedding Hall Venue',
     shortDescription: 'Well-known ceremony venue with practical packages and reliable event operations.',
     payment: { inAppAllowed: true },
-    image:
-      'https://images.unsplash.com/photo-1478146896981-b80fe463b330?auto=format&fit=crop&w=1200&q=80',
+    image: '/images/vendors/venue-02.jpg',
     tags: ['Venue', 'Hall', 'Ceremony', 'Classic'],
   },
   {
@@ -48,8 +48,7 @@ export const venueShops = [
     serviceTypeText: 'Royal-Style Wedding Venue',
     shortDescription: 'Premium royal-style venue with elegant halls for grand wedding events.',
     payment: { inAppAllowed: true },
-    image:
-      'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1200&q=80',
+    image: '/images/vendors/venue-03.jpg',
     tags: ['Venue', 'Royal', 'Grand', 'Premium'],
   },
   {
@@ -65,8 +64,7 @@ export const venueShops = [
     serviceTypeText: 'Modern Wedding Hall Venue',
     shortDescription: 'Affordable modern hall with scalable setup options for different wedding sizes.',
     payment: { inAppAllowed: true },
-    image:
-      'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1200&q=80',
+    image: '/images/vendors/venue-04.jpg',
     tags: ['Venue', 'Hall', 'Modern', 'Affordable'],
   },
   {
@@ -82,8 +80,7 @@ export const venueShops = [
     serviceTypeText: 'Grand Celebration Venue',
     shortDescription: 'Trusted venue brand for large celebrations with polished stage and hall coordination.',
     payment: { inAppAllowed: true },
-    image:
-      'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1200&q=80',
+    image: '/images/vendors/venue-01.jpg',
     tags: ['Venue', 'Grand', 'Celebration', 'Premium'],
   },
 ] as const

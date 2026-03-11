@@ -5,16 +5,17 @@ export const honeymoonShops = [
     categoryId: 'honeymoon',
     vendorCategoryLabel: 'Honeymoon',
     verified: true,
-    rating: 4.9,
-    reviewCount: 156,
-    startingPriceMMK: 1800000,
-    location: null,
+    rating: 4.7,
+    reviewCount: 89,
+    startingPriceMMK: 1250000,
+    location: 'Yangon',
+    city: 'Yangon',
+    phone: '+959 784 555 210',
     serviceTypeText: 'International & Domestic Honeymoon Packages',
     shortDescription: 'Curated romantic honeymoon itineraries with flexible luxury and domestic choices.',
     payment: { inAppAllowed: true },
-    image:
-      'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1200&q=80',
-    tags: ['International', 'Domestic', 'Honeymoon', 'Luxury'],
+    image: '/images/vendors/honeygo-cover.jpg',
+    tags: ['Honeymoon', 'Tours', 'Beach Trips', 'Hotel Booking', 'Couple Packages'],
   },
   {
     id: 'achit-kayee-travel',
@@ -29,8 +30,7 @@ export const honeymoonShops = [
     serviceTypeText: 'Romantic Couple Escapes',
     shortDescription: 'Value-to-premium honeymoon plans designed for couples across beach and island destinations.',
     payment: { inAppAllowed: true },
-    image:
-      'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80',
+    image: '/images/vendors/achit-kayee-cover.jpg',
     tags: ['Honeymoon', 'Beach', 'Island', 'International'],
   },
   {
@@ -46,8 +46,7 @@ export const honeymoonShops = [
     serviceTypeText: 'Couple Adventure & Romance Tours',
     shortDescription: 'Balanced honeymoon journeys blending scenic adventure with romantic resort stays.',
     payment: { inAppAllowed: true },
-    image:
-      'https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=80',
+    image: '/images/vendors/honeymoon-03.jpg',
     tags: ['Honeymoon', 'Domestic', 'International', 'Adventure'],
   },
   {
@@ -63,8 +62,7 @@ export const honeymoonShops = [
     serviceTypeText: 'Comfort to Premium Honeymoon Plans',
     shortDescription: 'Popular honeymoon provider with flexible package tiers from local escapes to luxury islands.',
     payment: { inAppAllowed: true },
-    image:
-      'https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=1200&q=80',
+    image: '/images/vendors/honeymoon-04.jpg',
     tags: ['Honeymoon', 'Affordable', 'Luxury', 'Beach'],
   },
   {
@@ -80,8 +78,7 @@ export const honeymoonShops = [
     serviceTypeText: 'Modern Couple Travel & Shuttle Tours',
     shortDescription: 'Practical honeymoon routes with strong value, smooth logistics, and resort-focused itineraries.',
     payment: { inAppAllowed: true },
-    image:
-      'https://images.unsplash.com/photo-1517760444937-f6397edcbbcd?auto=format&fit=crop&w=1200&q=80',
+    image: '/images/vendors/honeymoon-01.jpg',
     tags: ['Honeymoon', 'Domestic', 'International', 'Resort'],
   },
 ] as const

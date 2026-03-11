@@ -83,11 +83,11 @@ const beautySections: ExtraSection[] = [
     items: [
       {
         label: 'Soft Glam',
-        image: 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1000&q=80',
+        image: '/images/packages/bridal-beauty-01.jpg',
       },
       {
         label: 'Classic Glow',
-        image: 'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=1000&q=80',
+        image: '/images/packages/bridal-beauty-02.jpg',
       },
     ],
   },
@@ -153,16 +153,11 @@ const buildReviews = (prefix: string): Review[] => [
   },
 ]
 
-const baseHeroImages = [
-  starlight.image,
-  'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1400&q=80',
-  'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1400&q=80',
-]
-
 const buildStarlightPackage = (params: {
   id: string
   title: string
   tagline: string
+  heroImage: string
   priceMMK: number
   duration: string
   durationMinutes: number
@@ -185,7 +180,7 @@ const buildStarlightPackage = (params: {
     tagline: params.tagline,
     verified: starlight.verified,
     vendorName: starlight.name,
-    heroImages: baseHeroImages,
+    heroImages: [params.heroImage],
     priceMMK: params.priceMMK,
     location: starlight.location,
     duration: params.duration,
@@ -214,6 +209,7 @@ export const bridalBeautyPackages: BeautyPackage[] = [
     id: 'starlight-beauty-studio-pkg-1',
     title: 'Starlight Bridal Signature Package',
     tagline: 'Essential bridal glam with HD finish.',
+    heroImage: '/images/packages/Starlight-Beauty-signature.jpg',
     priceMMK: 1260000,
     duration: '3 hours',
     durationMinutes: 180,
@@ -243,6 +239,7 @@ export const bridalBeautyPackages: BeautyPackage[] = [
     id: 'starlight-beauty-studio-pkg-2',
     title: 'Starlight Premium Experience',
     tagline: 'Upgraded glam with premium products and kit.',
+    heroImage: '/images/packages/Starlight-Beauty-premium.jpg',
     priceMMK: 1890000,
     duration: '4 hours',
     durationMinutes: 240,
@@ -272,6 +269,7 @@ export const bridalBeautyPackages: BeautyPackage[] = [
     id: 'starlight-beauty-studio-pkg-3',
     title: 'Luxe Trial + Wedding Package',
     tagline: 'Trial session plus full wedding-day execution.',
+    heroImage: '/images/packages/Starlight-Beauty-luxe.jpg',
     priceMMK: 2200000,
     duration: '5 hours',
     durationMinutes: 300,
@@ -305,6 +303,7 @@ export const bridalBeautyPackages: BeautyPackage[] = [
     id: 'starlight-beauty-studio-pkg-4',
     title: 'All-Day Bridal Support Package',
     tagline: 'All-day artist support with multiple look transitions.',
+    heroImage: '/images/packages/Starlight-Beauty-all-day.jpg',
     priceMMK: 3000000,
     duration: '8 hours',
     durationMinutes: 480,
@@ -334,6 +333,7 @@ export const bridalBeautyPackages: BeautyPackage[] = [
     id: 'starlight-beauty-studio-pkg-5',
     title: 'Engagement Makeup & Hair',
     tagline: 'Elegant engagement-day makeup and hairstyle service.',
+    heroImage: '/images/packages/Starlight-Beauty-engagement.jpg',
     priceMMK: 650000,
     duration: '2.5 hours',
     durationMinutes: 150,
@@ -363,6 +363,7 @@ export const bridalBeautyPackages: BeautyPackage[] = [
     id: 'starlight-beauty-studio-pkg-6',
     title: 'Pre-Wedding Photoshoot Glam',
     tagline: 'Camera-ready glam styling for pre-wedding shoot sessions.',
+    heroImage: '/images/packages/Starlight-Beauty-pre-wedding.jpg',
     priceMMK: 850000,
     duration: '3 hours',
     durationMinutes: 180,
@@ -392,6 +393,7 @@ export const bridalBeautyPackages: BeautyPackage[] = [
     id: 'starlight-beauty-studio-pkg-7',
     title: 'Hair Styling Only',
     tagline: 'Hair-only service for event-ready bridal styling.',
+    heroImage: '/images/packages/Starlight-Beauty-hairstyle.jpg',
     priceMMK: 250000,
     duration: '1.5 hours',
     durationMinutes: 90,
@@ -421,6 +423,7 @@ export const bridalBeautyPackages: BeautyPackage[] = [
     id: 'starlight-beauty-studio-pkg-8',
     title: 'Groom Makeup (Add-on)',
     tagline: 'Natural matte groom look as an add-on service.',
+    heroImage: '/images/packages/Starlight-Beauty-groom.jpg',
     priceMMK: 180000,
     duration: '30 minutes',
     durationMinutes: 30,

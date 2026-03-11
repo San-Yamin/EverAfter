@@ -51,7 +51,7 @@ export const transportationPackages = [
     bookingMeta: bookingMetaDefault,
     verified: true,
     vendorName: 'LuxRide',
-    heroImages: ['https://images.unsplash.com/photo-1549924231-f129b911e442?auto=format&fit=crop&w=1400&q=80'],
+    heroImages: ['/images/packages/Luxride-sedan.jpg'],
     tags: ['Transportation', 'Sedan', 'Chauffeur', 'Luxury'],
     policies: {
       about: 'Luxury sedan transfer for weddings and VIP rides.',
@@ -91,7 +91,7 @@ export const transportationPackages = [
     bookingMeta: bookingMetaDefault,
     verified: true,
     vendorName: 'LuxRide',
-    heroImages: ['https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1400&q=80'],
+    heroImages: ['/images/packages/Luxride-suv-range-rover.jpg'],
     tags: ['Transportation', 'SUV', 'Chauffeur', 'Wedding'],
     policies: {
       about: 'Luxury SUV wedding transfer package.',
@@ -131,7 +131,7 @@ export const transportationPackages = [
     bookingMeta: bookingMetaDefault,
     verified: true,
     vendorName: 'LuxRide',
-    heroImages: ['https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1400&q=80'],
+    heroImages: ['/images/packages/Luxride-wedding-convertible-car.jpg'],
     tags: ['Transportation', 'Convertible', 'Couple Entry'],
     policies: {
       about: 'Convertible car service for premium wedding entry.',
@@ -171,7 +171,7 @@ export const transportationPackages = [
     bookingMeta: bookingMetaDefault,
     verified: true,
     vendorName: 'LuxRide',
-    heroImages: ['https://images.unsplash.com/photo-1592853625601-bb9d23da12fc?auto=format&fit=crop&w=1400&q=80'],
+    heroImages: ['/images/packages/Luxride-stretch-limousine.jpg'],
     tags: ['Transportation', 'Limousine', 'Luxury', 'VIP'],
     policies: {
       about: 'Stretch limousine package for high-end wedding transport.',
@@ -211,7 +211,7 @@ export const transportationPackages = [
     bookingMeta: bookingMetaDefault,
     verified: true,
     vendorName: 'LuxRide',
-    heroImages: ['https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1400&q=80'],
+    heroImages: ['/images/packages/Luxride-tesla.jpg'],
     tags: ['Transportation', 'Electric', 'Modern', 'Luxury'],
     policies: {
       about: 'Electric premium transfer service for modern weddings.',
@@ -251,7 +251,7 @@ export const transportationPackages = [
     bookingMeta: bookingMetaDefault,
     verified: true,
     vendorName: 'LuxRide',
-    heroImages: ['https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1400&q=80'],
+    heroImages: ['/images/packages/Luxride-deco-bridal-car.jpg'],
     tags: ['Transportation', 'Decoration', 'Bridal Car', 'Flowers'],
     policies: {
       about: 'Bridal car decoration-only service package.',
@@ -291,7 +291,7 @@ export const transportationPackages = [
     bookingMeta: bookingMetaDefault,
     verified: true,
     vendorName: 'LuxRide',
-    heroImages: ['https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=1400&q=80'],
+    heroImages: ['/images/packages/Luxride-airport-pickup-service.jpg'],
     tags: ['Transportation', 'Airport Pickup', 'VIP', 'Wedding Logistics'],
     policies: {
       about: 'Airport transfer package for wedding events.',
@@ -331,7 +331,7 @@ export const transportationPackages = [
     bookingMeta: bookingMetaDefault,
     verified: true,
     vendorName: 'LuxRide',
-    heroImages: ['https://images.unsplash.com/photo-1525609004556-c46c7d6cf023?auto=format&fit=crop&w=1400&q=80'],
+    heroImages: ['/images/packages/Luxride-hourly-chauffer.jpg'],
     tags: ['Transportation', 'Hourly', 'Chauffeur', 'Flexible'],
     policies: {
       about: 'Hourly chauffeur service for flexible wedding-day routing.',
@@ -372,7 +372,7 @@ export const transportationPackages = [
     bookingMeta: bookingMetaDefault,
     verified: true,
     vendorName: 'RoyalMove',
-    heroImages: ['https://images.unsplash.com/photo-1542282088-fe8426682b8f?auto=format&fit=crop&w=1400&q=80'],
+    heroImages: ['/images/packages/Royal-move-calssic-roll-royce.jpg'],
     tags: ['Transportation', 'Royal', 'Classic', 'Luxury'],
     policies: {
       about: 'Classic royal entrance transportation service.',
@@ -412,7 +412,7 @@ export const transportationPackages = [
     bookingMeta: bookingMetaDefault,
     verified: true,
     vendorName: 'RoyalMove',
-    heroImages: ['https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1400&q=80'],
+    heroImages: ['/images/packages/Royal-move-vintage-wedding-car.jpg'],
     tags: ['Transportation', 'Vintage', 'Classic', 'Photo Session'],
     policies: {
       about: '1960s-style vintage wedding transport package.',
@@ -452,7 +452,7 @@ export const transportationPackages = [
     bookingMeta: bookingMetaDefault,
     verified: true,
     vendorName: 'RoyalMove',
-    heroImages: ['https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?auto=format&fit=crop&w=1400&q=80'],
+    heroImages: ['/images/packages/Royal-move-horse-carriage-ride.jpg'],
     tags: ['Transportation', 'Carriage', 'Traditional', 'Royal Entry'],
     policies: {
       about: 'Horse carriage wedding entry package.',
@@ -492,7 +492,7 @@ export const transportationPackages = [
     bookingMeta: bookingMetaDefault,
     verified: true,
     vendorName: 'RoyalMove',
-    heroImages: ['https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?auto=format&fit=crop&w=1400&q=80'],
+    heroImages: ['/images/packages/Royal-move-deco-suv.jpg'],
     tags: ['Transportation', 'SUV', 'Traditional', 'Cultural'],
     policies: {
       about: 'Traditional-themed SUV transport for weddings.',
@@ -532,7 +532,7 @@ export const transportationPackages = [
     bookingMeta: bookingMetaDefault,
     verified: true,
     vendorName: 'RoyalMove',
-    heroImages: ['https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1400&q=80'],
+    heroImages: ['/images/packages/Royal-move-family-guest-bus.jpg'],
     tags: ['Transportation', 'Bus', 'Family Guest', 'Group Transfer'],
     policies: {
       about: 'Mini coach guest transport package.',
@@ -572,7 +572,7 @@ export const transportationPackages = [
     bookingMeta: bookingMetaDefault,
     verified: true,
     vendorName: 'RoyalMove',
-    heroImages: ['https://images.unsplash.com/photo-1517940310602-26535839fe84?auto=format&fit=crop&w=1400&q=80'],
+    heroImages: ['/images/packages/Royal-move-vip-family-car-fleet.jpg'],
     tags: ['Transportation', 'Fleet', 'VIP', 'Family Logistics'],
     policies: {
       about: 'VIP family car fleet coordination package.',
@@ -612,7 +612,7 @@ export const transportationPackages = [
     bookingMeta: bookingMetaDefault,
     verified: true,
     vendorName: 'RoyalMove',
-    heroImages: ['https://images.unsplash.com/photo-1553440569-bcc63803a83d?auto=format&fit=crop&w=1400&q=80'],
+    heroImages: ['/images/packages/Royal-move-entry-vehicle.jpg'],
     tags: ['Transportation', 'Baraat', 'Indian Wedding', 'Ceremony Entry'],
     policies: {
       about: 'Baraat-themed entry transport package.',
@@ -652,7 +652,7 @@ export const transportationPackages = [
     bookingMeta: bookingMetaDefault,
     verified: true,
     vendorName: 'RoyalMove',
-    heroImages: ['https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1400&q=80'],
+    heroImages: ['/images/packages/Royal-move-themed-car-deco.jpg'],
     tags: ['Transportation', 'Decoration', 'Cultural Theme', 'Chinese', 'Indian', 'Myanmar'],
     policies: {
       about: 'Cultural theme decoration-only package.',
@@ -693,7 +693,7 @@ export const transportationPackages = [
     bookingMeta: bookingMetaDefault,
     verified: true,
     vendorName: 'EvRide',
-    heroImages: ['https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1400&q=80'],
+    heroImages: ['/images/packages/EvRide-sedan.jpg'],
     tags: ['Transportation', 'Electric', 'City Transfer', 'Couple'],
     policies: {
       about: 'City transfer package for couple movement during wedding day.',
@@ -733,7 +733,7 @@ export const transportationPackages = [
     bookingMeta: bookingMetaDefault,
     verified: true,
     vendorName: 'EvRide',
-    heroImages: ['https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1400&q=80'],
+    heroImages: ['/images/packages/EvRide-minivan.jpg'],
     tags: ['Transportation', 'Guest Shuttle', 'Mini Van', 'City Pickup'],
     policies: {
       about: 'Guest shuttle support for in-city wedding logistics.',

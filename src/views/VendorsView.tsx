@@ -107,33 +107,41 @@ export function VendorsView({
                 <motion.article
                   key={vendor.id}
                   variants={itemVariants}
-                  className="flex items-center gap-4 rounded-xl bg-white p-4 shadow-[0_12px_24px_rgba(15,23,42,0.08)]"
+                  className="flex items-start gap-3.5 rounded-2xl border border-slate-100 bg-white p-3.5 shadow-[0_8px_20px_rgba(15,23,42,0.06)]"
                 >
-                  <img src={vendor.image} alt={vendor.name} className="h-16 w-16 rounded-xl object-cover" loading="lazy" />
+                  <div className="relative h-[86px] w-[94px] shrink-0 overflow-hidden rounded-xl">
+                    <img src={vendor.image} alt={vendor.name} className="h-full w-full object-cover" loading="lazy" />
+                    <div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-slate-950/25 to-transparent" />
+                  </div>
 
                   <div className="min-w-0 flex-1">
-                    <h3 className="truncate text-base font-semibold text-slate-900">{vendor.name}</h3>
-                    <p className="text-xs text-slate-500">{vendor.vendorCategoryLabel}</p>
-                    <div className="mt-2 flex flex-wrap items-center gap-2">
+                    <h3 className="text-[16px] font-semibold leading-snug text-slate-900">{vendor.name}</h3>
+                    <div className="mt-1 flex flex-wrap items-center gap-2">
+                      <p className="text-xs text-slate-500">{vendor.vendorCategoryLabel}</p>
                       {vendor.verified && (
                         <span className="inline-flex items-center gap-1 rounded-full bg-[#E8F1FB] px-2 py-0.5 text-[11px] font-semibold text-[#0D5CAB]">
                           Verified
                         </span>
                       )}
+                    </div>
+                    <div className="mt-1.5 flex flex-wrap items-center gap-2">
                       <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-600">
                         <Star size={12} className="fill-[#F4C430] text-[#F4C430]" /> {vendor.rating}/5
                       </span>
                     </div>
-                    <p className="mt-2 text-xs font-medium text-slate-500">Starting from {formatMMK(vendor.startingPriceMMK)}</p>
+                    <div className="mt-2.5 flex items-center justify-between gap-2">
+                      <p className="whitespace-nowrap text-xs font-semibold text-slate-700">
+                        From <span className="text-slate-900">{formatMMK(vendor.startingPriceMMK)} MMK</span>
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => openVendorDetail(vendor)}
+                        className="inline-flex h-8 shrink-0 items-center justify-center rounded-full bg-[#0D5CAB] px-3.5 text-[11px] font-semibold text-white shadow-[0_8px_18px_rgba(13,92,171,0.25)] transition-colors hover:bg-[#0B4E92]"
+                      >
+                        View Shop
+                      </button>
+                    </div>
                   </div>
-
-                  <button
-                    type="button"
-                    onClick={() => openVendorDetail(vendor)}
-                    className="shrink-0 rounded-full bg-[#0D5CAB] px-4 py-2 text-xs font-medium text-white shadow-[0_8px_18px_rgba(13,92,171,0.25)] transition-colors hover:bg-[#0B4E92]"
-                  >
-                    View Shop
-                  </button>
                 </motion.article>
               ))}
             </motion.div>

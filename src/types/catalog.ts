@@ -24,6 +24,8 @@ export type Shop = {
   verified: boolean
   startingPriceMMK: number
   location: string
+  city?: string
+  phone?: string
   image: string
   rating: number
   reviewCount: number
@@ -115,19 +117,50 @@ export type Package = {
   shopId: string
   categoryId: string
   template: PackageTemplate
+  packageKind?: PackageTemplate
   title: string
   tagline: string
   verified: boolean
   vendorName: string
   heroImages: string[]
   priceMMK: number
+  basePriceMMK?: number | null
+  minPriceMMK?: number | null
+  maxPriceMMK?: number | null
+  priceMMKRange?: {
+    min: number
+    max: number
+  } | null
   location?: string
   duration?: string
+  durationMinutes?: number | null
+  durationDays?: number
+  durationNights?: number
+  destination?: string
+  country?: string
   guestRange?: string
+  priceUnit?: string | null
+  purchaseMode?: string | null
+  rentalPriceMMKRange?: {
+    min: number
+    max: number
+  } | null
   includesGroups: IncludesGroup[]
   addOnGroups: AddOnGroup[]
   policies: Policy
   reviews: Review[]
   extraSections: ExtraSection[]
   ctaLabel?: string
+  serviceMeta?: Record<string, unknown>
+  productMeta?: Record<string, unknown>
+  travelMeta?: Record<string, unknown>
+  bookingMeta?: Record<string, unknown> | null
+  bookingRules?: {
+    packageId: string
+    depositPercent?: number | null
+    peakSeasonMonths?: string[] | null
+    peakSeasonSurcharge?: number | null
+    cancellationPolicyText?: string | null
+    availabilityNote?: string | null
+  }
 }

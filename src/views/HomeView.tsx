@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { ChevronLeft, ChevronRight, Search, type LucideIcon } from 'lucide-react'
+import { Archive, BookOpen, ChevronLeft, ChevronRight, HeartHandshake, Leaf, Plane, Search, Sparkles, type LucideIcon } from 'lucide-react'
 
 type HeroSlide = {
   title: string
@@ -32,6 +32,10 @@ type HomeViewProps = {
   homeActions: HomeActionItem[]
   homeCategories: HomeCategoryItem[]
   openVendors: (category?: string) => void
+  openWeddingCompatibilityAI: () => void
+  openLoveStoryGenerator: () => void
+  openHoneymoonMatcher: () => void
+  openWeddingBlog: () => void
 }
 
 export function HomeView({
@@ -47,27 +51,81 @@ export function HomeView({
   searchHintIndex,
   homeSearchError,
   homeActions,
-  homeCategories,
+  homeCategories: _homeCategories,
   openVendors,
+  openWeddingCompatibilityAI,
+  openLoveStoryGenerator,
+  openHoneymoonMatcher,
+  openWeddingBlog,
 }: HomeViewProps) {
+  const addOnMiniProjects = [
+    {
+      icon: Sparkles,
+      title: 'Couple Compatibility',
+      description: 'Check how well you match.',
+      cta: 'Start',
+      iconBg: 'bg-[#DDEEFF]',
+      iconColor: 'text-[#0D5CAB]',
+      onClick: openWeddingCompatibilityAI,
+    },
+    {
+      icon: HeartHandshake,
+      title: 'Love Story Generator',
+      description: 'Turn your journey into a story.',
+      cta: 'Create',
+      iconBg: 'bg-[#FFE5F2]',
+      iconColor: 'text-[#D9468B]',
+      onClick: openLoveStoryGenerator,
+    },
+    {
+      icon: Archive,
+      title: 'Wedding Memories',
+      description: 'Save your special moments.',
+      cta: 'Open',
+      iconBg: 'bg-[#EEE5FF]',
+      iconColor: 'text-[#7C3AED]',
+      onClick: () => openVendors(),
+    },
+    {
+      icon: Leaf,
+      title: 'Eco Wedding Score',
+      description: 'See your eco-friendly score.',
+      cta: 'Check',
+      iconBg: 'bg-[#E4F7EB]',
+      iconColor: 'text-[#15803D]',
+      onClick: () => openVendors(),
+    },
+    {
+      icon: Plane,
+      title: 'Honeymoon Finder',
+      description: 'Find your perfect destination.',
+      cta: 'Find',
+      iconBg: 'bg-[#FFEAD5]',
+      iconColor: 'text-[#EA580C]',
+      onClick: openHoneymoonMatcher,
+    },
+    {
+      icon: BookOpen,
+      title: 'Wedding Blog',
+      description: 'Read trends, tips, and ideas.',
+      cta: 'Explore',
+      iconBg: 'bg-[#FFF8CC]',
+      iconColor: 'text-[#CA8A04]',
+      onClick: openWeddingBlog,
+    },
+  ]
+
   return (
     <main className="mx-auto max-w-[480px] px-4 pb-24 pt-4">
       <section className="relative h-[30vh] min-h-[220px] overflow-hidden rounded-3xl border border-[#CFE3FA] bg-[#E8F1FB] shadow-[0_14px_30px_rgba(13,92,171,0.2)] sm:h-[34vh]">
-        <AnimatePresence mode="wait">
-          <motion.img
-            key={heroSlides[activeSlide].image}
-            src={heroSlides[activeSlide].image}
-            alt={heroSlides[activeSlide].title}
-            className="absolute inset-0 h-full w-full object-cover"
-            onError={(event) => {
-              event.currentTarget.src = fallbackHeroImage
-            }}
-            initial={{ opacity: 0, scale: 1.02 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 1.02 }}
-            transition={{ duration: 0.75, ease: 'easeInOut' }}
-          />
-        </AnimatePresence>
+        <img
+          src={heroSlides[activeSlide].image}
+          alt={heroSlides[activeSlide].title}
+          className="absolute inset-0 h-full w-full object-cover"
+          onError={(event) => {
+            event.currentTarget.src = fallbackHeroImage
+          }}
+        />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0D5CAB]/40 via-[#0D5CAB]/18 to-[#0D5CAB]/8" />
         <button
           type="button"
@@ -172,26 +230,28 @@ export function HomeView({
         </div>
       </section>
 
-      <section className="mt-5 rounded-2xl bg-[#E8F1FB] p-4">
-        <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-[#0D5CAB]">Category Explorer</h2>
-        <div className="grid grid-cols-2 gap-2.5">
-          {homeCategories.map((category) => {
-            const Icon = category.icon
-            return (
-              <motion.button
-                type="button"
-                key={category.name}
-                onClick={() => openVendors(category.name)}
-                whileTap={{ scale: 1.04 }}
-                className="flex min-h-11 flex-col items-center justify-center rounded-xl bg-white px-1 py-3 text-center"
-              >
-                <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#E8F1FB]">
-                  <Icon size={16} className="text-[#0D5CAB]" />
-                </span>
-                <span className="mt-1.5 text-[10px] font-medium leading-tight text-[#1F2937]">{category.name}</span>
-              </motion.button>
-            )
-          })}
+      <section className="mt-6 rounded-[24px] border border-[#E3EDF8] bg-[#F8FBFF] p-4">
+        <h2 className="text-[1.35rem] font-semibold tracking-[-0.01em] text-[#0D5CAB]">Smart Wedding Tools</h2>
+        <p className="mt-1 text-xs text-[#5B6B81]">Helpful tools for your wedding journey.</p>
+
+        <div className="mt-3.5 grid grid-cols-2 gap-2.5">
+          {addOnMiniProjects.map((project) => (
+            <motion.button
+              key={project.title}
+              type="button"
+              onClick={project.onClick}
+              whileHover={{ y: -4 }}
+              whileTap={{ scale: 0.98, y: -2 }}
+              className="flex min-h-[118px] flex-col rounded-[18px] bg-white p-3 text-left shadow-[0_4px_12px_rgba(13,92,171,0.08)] transition duration-200 hover:-translate-y-1 hover:bg-[#FCFEFF] hover:shadow-[0_14px_26px_rgba(13,92,171,0.16)] active:-translate-y-0.5"
+            >
+              <span className={`inline-flex h-9 w-9 items-center justify-center rounded-xl ${project.iconBg}`}>
+                <project.icon className={`h-[18px] w-[18px] stroke-[2.2] ${project.iconColor}`} />
+              </span>
+              <h3 className="mt-2 text-[13.5px] font-semibold leading-snug text-[#0D5CAB]">{project.title}</h3>
+              <p className="mt-0.5 text-[11px] leading-4 text-[#5B6B81]">{project.description}</p>
+              <span className="mt-auto pt-1.5 text-[11px] font-semibold text-[#0D5CAB]">{project.cta} →</span>
+            </motion.button>
+          ))}
         </div>
       </section>
     </main>

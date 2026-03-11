@@ -1,6 +1,7 @@
 import { ArrowLeft, Heart } from 'lucide-react'
 import { StickyHeader } from '../components/ui/StickyHeader'
-import type { Package } from '../types/catalog'
+import type { SelectedAddOn } from '../features/budgetCart/storage'
+import type { Package, Shop } from '../types/catalog'
 import { PackageHero } from '../components/packageDetail/PackageHero'
 import { PackageSummary } from '../components/packageDetail/PackageSummary'
 import { IncludesGroups } from '../components/packageDetail/IncludesGroups'
@@ -15,6 +16,7 @@ type PackageDetailViewProps = {
   onOpenBudgetCalculator: () => void
   onBookPackage: (pack: Package) => void
   selectedPackageDetail: Package | null
+  selectedPackageShop: Shop | null
   detailSlideIndex: number
   fallbackHeroImage: string
   toggleSavedPackage: (pack: Package) => void
@@ -43,6 +45,7 @@ export function PackageDetailView({
   onOpenBudgetCalculator,
   onBookPackage,
   selectedPackageDetail,
+  selectedPackageShop,
   detailSlideIndex,
   fallbackHeroImage,
   toggleSavedPackage,
@@ -157,8 +160,18 @@ export function PackageDetailView({
       />
 
       <section className="px-4 pt-4">
-        <PackageHero pkg={pkg} detailSlideIndex={detailSlideIndex} fallbackHeroImage={fallbackHeroImage} />
-        <PackageSummary pkg={pkg} formatMMK={formatMMK} />
+        <PackageHero
+          pkg={pkg}
+          verified={selectedPackageShop?.verified ?? false}
+          detailSlideIndex={detailSlideIndex}
+          fallbackHeroImage={fallbackHeroImage}
+        />
+        <PackageSummary
+          pkg={pkg}
+          vendorName={selectedPackageShop?.name ?? ''}
+          vendorLocation={selectedPackageShop?.city || selectedPackageShop?.location}
+          formatMMK={formatMMK}
+        />
 
         <IncludesGroups groups={pkg.includesGroups} />
 
@@ -222,13 +235,14 @@ export function PackageDetailView({
         ctaLabel={ctaLabel}
         onOpenBudgetCalculator={onOpenBudgetCalculator}
         onBookNow={() => {
-          const selectedAddOns = pkg.addOnGroups
+          const selectedAddOns: SelectedAddOn[] = pkg.addOnGroups
             .flatMap((group) => group.items)
             .filter((item) => selectedServiceOptions[item.id])
             .map((item) => ({
-              id: item.id,
-              label: item.name,
-              price: item.addPriceMMK ?? 0,
+              packageId: pkg.id,
+              addOnId: item.id,
+              name: item.name,
+              addPriceMMK: item.addPriceMMK ?? 0,
             }))
 
           onBookPackage({
@@ -237,7 +251,6 @@ export function PackageDetailView({
             meta: {
               ...(pkg.meta ?? {}),
               basePriceMMK: pkg.priceMMK,
-              computedTotalMMK: estimatedTotalMMK,
               selectedAddOns,
             },
           } as Package)

@@ -37,6 +37,14 @@ import { ProfileView } from './views/ProfileView'
 import { SavedView } from './views/SavedView'
 import { OrderHistoryView } from './views/OrderHistoryView'
 import { OrderDetailView } from './views/OrderDetailView'
+import { WeddingCompatibilityAIView } from './views/WeddingCompatibilityAIView'
+import { CompatibilityQuizComingSoonView } from './views/CompatibilityQuizComingSoonView'
+import { LoveStoryGeneratorView } from './views/LoveStoryGeneratorView'
+import { HoneymoonMatcherView } from './views/HoneymoonMatcherView'
+import { TermsAndConditionsView } from './views/TermsAndConditionsView'
+import { FAQsView } from './views/FAQsView'
+import { ShopPartnerView } from './views/ShopPartnerView'
+import { WeddingBlogView } from './views/WeddingBlogView'
 import { AssistantWidget } from './components/assistant/AssistantWidget'
 import { Toast } from './components/ui/Toast'
 import { categories } from './data/catalog/categories'
@@ -44,7 +52,14 @@ import { shops } from './data/catalog/shops'
 import { packages as catalogPackages } from './data/catalog/packages'
 import type { Package as CatalogPackage, Shop } from './types/catalog'
 import { getAssistantEnabled, setAssistantEnabled } from './features/assistant/storage'
-import { addToBudgetCart, BUDGET_CART_STORAGE_KEY, getBudgetCart, removeFromBudgetCart, type BudgetCartItem } from './features/budgetCart/storage'
+import {
+  addToBudgetCart,
+  BUDGET_CART_STORAGE_KEY,
+  getBudgetCart,
+  removeFromBudgetCart,
+  type BudgetCartItem,
+  type SelectedAddOn,
+} from './features/budgetCart/storage'
 import { useBudgetCartToast } from './hooks/useBudgetCartToast'
 import { useTermsAcceptance } from './hooks/useTermsAcceptance'
 import { TermsConditions } from './components/TermsConditions/TermsConditions'
@@ -61,7 +76,18 @@ type View =
   | 'ai'
   | 'orderHistory'
   | 'orderDetail'
+<<<<<<< HEAD
   | 'terms'
+=======
+  | 'weddingCompatibilityAI'
+  | 'compatibilityQuiz'
+  | 'loveStoryGenerator'
+  | 'honeymoonMatcher'
+  | 'termsAndConditions'
+  | 'faqs'
+  | 'shopPartner'
+  | 'weddingBlog'
+>>>>>>> 6ed81a70912a834682b931e5b0e43f7c1ebe94be
 
 type HomeActionItem = {
   name: string
@@ -82,11 +108,15 @@ type FilterState = {
 type SelectedPackage = CatalogPackage & {
   selected: boolean
   basePriceMMK?: number
-  computedTotalMMK?: number
-  selectedAddOns?: { id: string; label: string; price: number }[]
+  selectedAddOns?: SelectedAddOn[]
 }
+<<<<<<< HEAD
 type ProfileModalKey = 'account' | 'about' | 'partner' | 'faq'
 type ProfileMenuKey = ProfileModalKey | 'orders' | 'terms'
+=======
+type ProfileModalKey = 'account' | 'about'
+type ProfileMenuKey = ProfileModalKey | 'partner' | 'terms' | 'faq' | 'orders'
+>>>>>>> 6ed81a70912a834682b931e5b0e43f7c1ebe94be
 
 type OrderStatus = 'Paid' | 'Pending' | 'Failed'
 type PaymentStep = 'idle' | 'method' | 'pin' | 'success'
@@ -134,34 +164,34 @@ const profileMenuItems: { key: ProfileMenuKey; title: string; icon: ComponentTyp
   { key: 'about', title: 'About Us', icon: Info },
   { key: 'partner', title: 'Become a Shop Partner', icon: Store },
   { key: 'terms', title: 'Terms and Conditions', icon: FileText },
-  { key: 'faq', title: 'FAQ', icon: HelpCircle },
+  { key: 'faq', title: 'FAQs', icon: HelpCircle },
 ]
 
 const heroSlides = [
   {
     title: 'Royal Ocean Package',
     image:
-      'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=80',
+      '/images/ads/home-hero-01.jpg',
   },
   {
     title: 'Luxe Ballroom Package',
     image:
-      'https://images.unsplash.com/photo-1465495976277-4387d4b0d799?auto=format&fit=crop&w=1800&q=80',
+      '/images/ads/home-hero-02.jpg',
   },
   {
     title: 'Garden Bliss Package',
     image:
-      'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1800&q=80',
+      '/images/ads/home-hero-03.jpg',
   },
   {
     title: 'Cinematic Memories Package',
     image:
-      'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1800&q=80',
+      '/images/ads/home-hero-04.jpg',
   },
   {
     title: 'Intimate Signature Package',
     image:
-      'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1800&q=80',
+      '/images/ads/home-hero-05.jpg',
   },
 ]
 
@@ -264,24 +294,30 @@ const itemVariants = {
   show: { opacity: 1, y: 0 },
 }
 
-const buildSelectedPackagesFromBudgetCart = (): SelectedPackage[] => {
+const buildBudgetSelectionFromStorage = (): { selectedPackages: SelectedPackage[]; selectedAddOns: SelectedAddOn[] } => {
   const packageMap = new Map(catalogPackages.map((pack) => [pack.id, pack]))
+  const stored = getBudgetCart()
 
-  return getBudgetCart()
-    .map((item) => {
-      const pack = packageMap.get(item.id)
+  const selectedPackages = stored.selectedPackages
+    .map((packageId) => {
+      const pack = packageMap.get(packageId)
       if (!pack) return null
 
       return {
         ...pack,
-        priceMMK: item.computedTotal ?? item.price,
-        basePriceMMK: item.basePrice,
-        computedTotalMMK: item.computedTotal ?? item.price,
-        selectedAddOns: item.selectedAddOns ?? [],
+        basePriceMMK: pack.basePriceMMK ?? pack.priceMMK,
+        selectedAddOns: stored.selectedAddOns.filter((entry) => entry.packageId === pack.id),
         selected: true,
       }
     })
-    .filter((pack): pack is SelectedPackage => Boolean(pack))
+    .filter((pack): pack is SelectedPackage => pack !== null)
+
+  const activePackageIds = new Set(selectedPackages.map((pack) => pack.id))
+
+  return {
+    selectedPackages,
+    selectedAddOns: stored.selectedAddOns.filter((entry) => activePackageIds.has(entry.packageId)),
+  }
 }
 
 function App() {
@@ -289,6 +325,7 @@ function App() {
   const categoryNameToId = useMemo(() => Object.fromEntries(categories.map((category) => [category.name, category.id])), [])
   const filterCategories = useMemo(() => categories.map((category) => category.name), [])
   const shopNameHints = useMemo(() => shops.map((shop) => shop.name), [])
+  const shopMap = useMemo(() => new Map(shops.map((shop) => [shop.id, shop])), [])
   const initialFilters: FilterState = useMemo(
     () => ({
       priceRange: [0, MMK_MAX],
@@ -335,17 +372,18 @@ function App() {
   const [selectedEngraving, setSelectedEngraving] = useState(false)
   const [selectedRental, setSelectedRental] = useState<'Rent' | 'Buy'>('Rent')
   const [selectedTravelMonth, setSelectedTravelMonth] = useState('November 2026')
+  const profileName = 'Su Su'
 
-  const [selectedPackages, setSelectedPackages] = useState<SelectedPackage[]>(() => buildSelectedPackagesFromBudgetCart())
+  const [selectedPackages, setSelectedPackages] = useState<SelectedPackage[]>(() => buildBudgetSelectionFromStorage().selectedPackages)
+  const [selectedAddOns, setSelectedAddOns] = useState<SelectedAddOn[]>(() => buildBudgetSelectionFromStorage().selectedAddOns)
   const [savedPackages, setSavedPackages] = useState<CatalogPackage[]>([])
   const [isRecalculating, setIsRecalculating] = useState(false)
   const [hasCalculated, setHasCalculated] = useState(false)
-  const [isTermsPromptOpen, setIsTermsPromptOpen] = useState(false)
   const [acceptedTerms, setAcceptedTerms] = useState(false)
   const [paymentStep, setPaymentStep] = useState<PaymentStep>('idle')
   const [pinCode, setPinCode] = useState('')
   const [transactionNo, setTransactionNo] = useState('01003877277368126989')
-  const [transactionTime, setTransactionTime] = useState('07/08/2025 21:25:34')
+  const [transactionTime, setTransactionTime] = useState('')
   const { open: toastOpen, message: toastMessage } = useBudgetCartToast()
   const vendorTabRefs = useRef<Record<string, HTMLButtonElement | null>>({})
   const vendorTabContainerRef = useRef<HTMLDivElement | null>(null)
@@ -407,7 +445,9 @@ function App() {
   }, [view, selectedPackageDetail?.id])
 
   const syncBudgetCartSelection = () => {
-    setSelectedPackages(buildSelectedPackagesFromBudgetCart())
+    const next = buildBudgetSelectionFromStorage()
+    setSelectedPackages(next.selectedPackages)
+    setSelectedAddOns(next.selectedAddOns)
   }
 
   useEffect(() => {
@@ -439,15 +479,15 @@ function App() {
     const categoryMap: Record<string, string[]> = {
       Catering: ['catering-cake'],
       Clothing: ['clothing-fashion'],
-      Decoration: ['deco-floral', 'decoration-floral'],
+      Decoration: ['decoration-floral'],
       Entertainment: ['entertainment-hosting'],
       Health: ['health-fitness'],
-      Honeymoon: ['honeymoon-travel', 'honeymoon'],
+      Honeymoon: ['honeymoon'],
       Invitations: ['favors-invitations'],
       Jewelry: ['jewelry'],
-      Photography: ['photo-video', 'photography'],
+      Photography: ['photography'],
       Transportation: ['transportation'],
-      Venue: ['venue-setup', 'venue'],
+      Venue: ['venue'],
     }
 
     const mappedIds = categoryMap[activeTab] ?? []
@@ -532,6 +572,13 @@ function App() {
     setAssistantEnabledState(true)
     setAssistantOpen(true)
   }
+  const openTermsAndConditions = () => goTo('termsAndConditions')
+  const openFAQs = () => goTo('faqs')
+  const openShopPartner = () => goTo('shopPartner')
+  const openWeddingBlog = () => goTo('weddingBlog')
+  const openWeddingCompatibilityAI = () => goTo('weddingCompatibilityAI')
+  const openLoveStoryGenerator = () => goTo('loveStoryGenerator')
+  const openHoneymoonMatcher = () => goTo('honeymoonMatcher')
   const openProfile = () => goTo('profile')
   const openOrderHistory = () => goTo('orderHistory')
 
@@ -571,7 +618,10 @@ function App() {
       cancellation: false,
       reschedule: false,
     })
-    setSelectedServiceOptions({})
+    const nextSelectedOptions = Object.fromEntries(
+      selectedAddOns.filter((entry) => entry.packageId === pack.id).map((entry) => [entry.addOnId, true]),
+    )
+    setSelectedServiceOptions(nextSelectedOptions)
     setSelectedTier('Standard')
     setSelectedSize('M')
     setSelectedMaterial('Gold')
@@ -586,27 +636,26 @@ function App() {
       pack as CatalogPackage & {
         meta?: {
           basePriceMMK?: number
-          computedTotalMMK?: number
-          selectedAddOns?: { id: string; label: string; price: number }[]
+          selectedAddOns?: SelectedAddOn[]
         }
       }
     ).meta
+
+    const nextSelectedAddOns = bookingMeta?.selectedAddOns ?? []
+    const basePriceMMK = bookingMeta?.basePriceMMK ?? pack.basePriceMMK ?? pack.priceMMK
+    const addOnsTotalMMK = nextSelectedAddOns.reduce((sum, item) => sum + (item.addPriceMMK ?? 0), 0)
 
     const item: BudgetCartItem = {
       id: pack.id,
       title: pack.title,
       categoryId: pack.categoryId,
-      vendorName: pack.vendorName,
-      price: bookingMeta?.computedTotalMMK ?? pack.priceMMK,
-      basePrice: bookingMeta?.basePriceMMK ?? pack.priceMMK,
-      computedTotal: bookingMeta?.computedTotalMMK ?? pack.priceMMK,
-      selectedAddOns: bookingMeta?.selectedAddOns,
+      price: basePriceMMK + addOnsTotalMMK,
       imageUrl: getPackageImage(pack),
       addedAt: Date.now(),
     }
 
-    const alreadyAdded = getBudgetCart().some((entry) => entry.id === item.id)
-    addToBudgetCart(item)
+    const alreadyAdded = getBudgetCart().selectedPackages.includes(item.id)
+    addToBudgetCart(item.id, nextSelectedAddOns)
     syncBudgetCartSelection()
 
     window.dispatchEvent(
@@ -632,12 +681,12 @@ function App() {
       const matchesQuery =
         query.length === 0 ||
         item.title.toLowerCase().includes(query) ||
-        item.vendorName.toLowerCase().includes(query) ||
+        getPackageVendorName(item).toLowerCase().includes(query) ||
         item.includesGroups.flatMap((group) => group.items).join(' ').toLowerCase().includes(query)
 
       return inPriceRange && inAssistantCategory && inCategory && matchesQuery
     })
-  }, [appliedFilters, packageSearch, categoryNameToId, assistantPackageCategoryId])
+  }, [appliedFilters, packageSearch, categoryNameToId, assistantPackageCategoryId, shopMap])
 
   const filteredVendors = useMemo(() => {
     const query = vendorSearch.trim().toLowerCase()
@@ -652,13 +701,7 @@ function App() {
 
   const vendorPackages = useMemo(() => {
     if (!selectedVendor) return []
-    const directMatchByShop = catalogPackages.filter((pack) => pack.shopId === selectedVendor.id)
-    if (directMatchByShop.length > 0) return directMatchByShop
-
-    const directMatchByName = catalogPackages.filter((pack) => pack.vendorName === selectedVendor.name)
-    if (directMatchByName.length > 0) return directMatchByName
-
-    return []
+    return catalogPackages.filter((pack) => pack.shopId === selectedVendor.id)
   }, [selectedVendor])
 
   const appliedFilterCount = useMemo(() => {
@@ -673,9 +716,15 @@ function App() {
     return count
   }, [appliedFilters])
 
-  const grandTotal = useMemo(() => {
-    return selectedPackages.reduce((sum, item) => sum + item.priceMMK, 0)
+  const packagesTotal = useMemo(() => {
+    return selectedPackages.reduce((sum, pkg) => sum + (pkg.basePriceMMK ?? pkg.priceMMK ?? 0), 0)
   }, [selectedPackages])
+
+  const addOnsTotal = useMemo(() => {
+    return selectedAddOns.reduce((sum, addOn) => sum + (addOn.addPriceMMK ?? 0), 0)
+  }, [selectedAddOns])
+
+  const grandTotal = useMemo(() => packagesTotal + addOnsTotal, [packagesTotal, addOnsTotal])
 
   const activeNav = useMemo(() => {
     if (view === 'vendors' || view === 'vendorDetail' || view === 'packageDetail') return 'shops'
@@ -685,8 +734,9 @@ function App() {
   }, [view])
 
   const toggleSelectedPackage = (id: string) => {
+    const next = removeFromBudgetCart(id)
     setSelectedPackages((current) => current.filter((item) => item.id !== id))
-    removeFromBudgetCart(id)
+    setSelectedAddOns(next.selectedAddOns)
   }
 
   const handleCalculate = () => {
@@ -696,13 +746,20 @@ function App() {
       setSelectedPackages((items) => items.filter((item) => item.selected))
       setIsRecalculating(false)
       setHasCalculated(true)
+<<<<<<< HEAD
+=======
+      setAcceptedTerms(false)
+>>>>>>> 6ed81a70912a834682b931e5b0e43f7c1ebe94be
       setPaymentStep('idle')
       setPinCode('')
     }, 700)
   }
 
   const agreeTermsAndContinue = () => {
+<<<<<<< HEAD
     acceptTerms()
+=======
+>>>>>>> 6ed81a70912a834682b931e5b0e43f7c1ebe94be
     setPaymentStep('method')
   }
 
@@ -718,8 +775,13 @@ function App() {
 
   const finishPaymentSuccess = () => {
     const now = new Date()
-    const date = now.toLocaleDateString('en-GB').replace(/\//g, '/')
-    const time = now.toLocaleTimeString('en-US', { hour12: false })
+    const date = now.toLocaleDateString('en-GB')
+    const time = now.toLocaleTimeString('en-GB', {
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false,
+    })
 
     setTransactionNo(`0100${Math.floor(100000000000000 + Math.random() * 900000000000000)}`)
     setTransactionTime(`${date} ${time}`)
@@ -809,7 +871,7 @@ function App() {
       content: (
         <div className="space-y-2 text-sm text-slate-700">
           <p>
-            <span className="font-semibold text-slate-900">Name:</span> Su Su
+            <span className="font-semibold text-slate-900">Name:</span> {profileName}
           </p>
           <p>
             <span className="font-semibold text-slate-900">Phone Number:</span> +95 9 123 456 789
@@ -832,6 +894,7 @@ function App() {
         </p>
       ),
     },
+<<<<<<< HEAD
     partner: {
       title: 'Become a Shop Partner',
       content: (
@@ -887,26 +950,23 @@ function App() {
         </div>
       ),
     },
+=======
+>>>>>>> 6ed81a70912a834682b931e5b0e43f7c1ebe94be
   }
 
   const assistantCategoryToTab: Record<string, string> = {
     'bridal-beauty': 'Bridal Beauty',
     'catering-cake': 'Catering',
     'clothing-fashion': 'Clothing',
-    'deco-floral': 'Decoration',
     'decoration-floral': 'Decoration',
     'entertainment-hosting': 'Entertainment',
     'health-fitness': 'Health',
     honeymoon: 'Honeymoon',
-    'honeymoon-travel': 'Honeymoon',
     'favors-invitations': 'Invitations',
-    invitations: 'Invitations',
     jewelry: 'Jewelry',
-    'photo-video': 'Photography',
     photography: 'Photography',
     transportation: 'Transportation',
     venue: 'Venue',
-    'venue-setup': 'Venue',
   }
 
   const handleAssistantNavigate = (path: string) => {
@@ -958,10 +1018,32 @@ function App() {
       return
     }
 
+<<<<<<< HEAD
     setActiveProfileModal(key as ProfileModalKey)
+=======
+    if (key === 'terms') {
+      openTermsAndConditions()
+      return
+    }
+
+    if (key === 'faq') {
+      openFAQs()
+      return
+    }
+
+    if (key === 'partner') {
+      openShopPartner()
+      return
+    }
+
+    setActiveProfileModal(key)
+>>>>>>> 6ed81a70912a834682b931e5b0e43f7c1ebe94be
   }
 
   const getPackageImage = (pack: CatalogPackage) => pack.heroImages[0] ?? fallbackHeroImage
+  const getPackageShop = (pack: CatalogPackage) => shopMap.get(pack.shopId) ?? null
+  const getPackageVendorName = (pack: CatalogPackage) => getPackageShop(pack)?.name ?? ''
+  const isPackageVerified = (pack: CatalogPackage) => getPackageShop(pack)?.verified ?? false
 
   const renderCurrentView = () => {
     switch (view) {
@@ -985,6 +1067,10 @@ function App() {
             homeActions={homeActions}
             homeCategories={homeCategories}
             openVendors={openVendors}
+            openWeddingCompatibilityAI={openWeddingCompatibilityAI}
+            openLoveStoryGenerator={openLoveStoryGenerator}
+            openHoneymoonMatcher={openHoneymoonMatcher}
+            openWeddingBlog={openWeddingBlog}
           />
         )
       case 'packages':
@@ -999,6 +1085,8 @@ function App() {
             openPackageDetail={openPackageDetail}
             onBookPackage={handleBookPackage}
             getPackageImage={getPackageImage}
+            getPackageVendorName={getPackageVendorName}
+            isPackageVerified={isPackageVerified}
             toggleSavedPackage={toggleSavedPackage}
             isPackageSaved={isPackageSaved}
             formatMMK={formatMMK}
@@ -1022,6 +1110,7 @@ function App() {
             onOpenBudgetCalculator={openSelectionPage}
             onBookPackage={handleBookPackage}
             selectedPackageDetail={selectedPackageDetail}
+            selectedPackageShop={selectedPackageDetail ? getPackageShop(selectedPackageDetail) : null}
             detailSlideIndex={detailSlideIndex}
             fallbackHeroImage={fallbackHeroImage}
             toggleSavedPackage={toggleSavedPackage}
@@ -1072,6 +1161,8 @@ function App() {
             openPackageDetail={openPackageDetail}
             onBookPackage={handleBookPackage}
             getPackageImage={getPackageImage}
+            getPackageVendorName={getPackageVendorName}
+            isPackageVerified={isPackageVerified}
             toggleSavedPackage={toggleSavedPackage}
             isPackageSaved={isPackageSaved}
             formatMMK={formatMMK}
@@ -1081,7 +1172,9 @@ function App() {
         return (
           <SelectionView
             goBack={goBack}
+            profileName={profileName}
             selectedPackages={selectedPackages}
+            getPackageVendorName={getPackageVendorName}
             toggleSelectedPackage={toggleSelectedPackage}
             isRecalculating={isRecalculating}
             hasCalculated={hasCalculated}
@@ -1089,12 +1182,15 @@ function App() {
             formatMMK={formatMMK}
             formatMMKDecimal={formatMMKDecimalValue}
             handleCalculate={handleCalculate}
+<<<<<<< HEAD
+=======
+            openTermsAndConditions={openTermsAndConditions}
+>>>>>>> 6ed81a70912a834682b931e5b0e43f7c1ebe94be
             acceptedTerms={acceptedTerms}
             setAcceptedTerms={setAcceptedTerms}
             paymentStep={paymentStep}
             closePaymentFlow={closePaymentFlow}
             proceedToPin={proceedToPin}
-            paymentPreviewItem={selectedPackages[0]}
             pinCode={pinCode}
             onPinKeyPress={onPinKeyPress}
             transactionTime={transactionTime}
@@ -1103,7 +1199,7 @@ function App() {
           />
         )
       case 'profile':
-        return <ProfileView goBack={goBack} menuItems={profileMenuItems} onMenuClick={handleProfileMenuClick} />
+        return <ProfileView goBack={goBack} profileName={profileName} menuItems={profileMenuItems} onMenuClick={handleProfileMenuClick} />
       case 'saved':
         return (
           <SavedView
@@ -1111,6 +1207,7 @@ function App() {
             savedPackages={savedPackages}
             openPackageDetail={openPackageDetail}
             getPackageImage={getPackageImage}
+            getPackageVendorName={getPackageVendorName}
             toggleSavedPackage={toggleSavedPackage}
             formatMMK={formatMMK}
           />
@@ -1129,6 +1226,7 @@ function App() {
         )
       case 'orderDetail':
         return <OrderDetailView selectedOrder={selectedOrder} goBack={goBack} goHome={() => goTo('home')} formatMMK={formatMMK} />
+<<<<<<< HEAD
       case 'terms':
         return (
           <TermsConditions
@@ -1137,6 +1235,29 @@ function App() {
             goBack={goBack}
           />
         )
+=======
+      case 'weddingCompatibilityAI':
+        return (
+          <WeddingCompatibilityAIView
+            goBack={goBack}
+            goHome={() => goTo('home')}
+          />
+        )
+      case 'compatibilityQuiz':
+        return <CompatibilityQuizComingSoonView goBack={goBack} goHome={() => goTo('home')} />
+      case 'loveStoryGenerator':
+        return <LoveStoryGeneratorView goBack={goBack} goHome={() => goTo('home')} />
+      case 'honeymoonMatcher':
+        return <HoneymoonMatcherView goBack={goBack} openVendors={openVendors} />
+      case 'termsAndConditions':
+        return <TermsAndConditionsView goBack={goBack} />
+      case 'faqs':
+        return <FAQsView goBack={goBack} />
+      case 'shopPartner':
+        return <ShopPartnerView goBack={goBack} />
+      case 'weddingBlog':
+        return <WeddingBlogView goBack={goBack} />
+>>>>>>> 6ed81a70912a834682b931e5b0e43f7c1ebe94be
       default:
         return null
     }

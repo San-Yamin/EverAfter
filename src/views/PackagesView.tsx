@@ -17,6 +17,8 @@ type PackagesViewProps = {
   openPackageDetail: (pack: Package) => void
   onBookPackage: (pack: Package) => void
   getPackageImage: (pack: Package) => string
+  getPackageVendorName: (pack: Package) => string
+  isPackageVerified: (pack: Package) => boolean
   toggleSavedPackage: (pack: Package) => void
   isPackageSaved: (packId: string) => boolean
   formatMMK: (value: number) => string
@@ -43,6 +45,8 @@ export function PackagesView({
   openPackageDetail,
   onBookPackage,
   getPackageImage,
+  getPackageVendorName,
+  isPackageVerified,
   toggleSavedPackage,
   isPackageSaved,
   formatMMK,
@@ -116,8 +120,9 @@ export function PackagesView({
               onClick={() => openPackageDetail(pack)}
               className="cursor-pointer overflow-hidden rounded-2xl border border-[#E8F1FB] bg-white shadow-lg transition-transform duration-150 hover:-translate-y-0.5"
             >
-              <div className="relative h-48 overflow-hidden">
+              <div className="relative aspect-[4/3] overflow-hidden">
                 <img src={getPackageImage(pack)} alt={pack.title} className="h-full w-full object-cover" loading="lazy" />
+                <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-slate-950/35 to-transparent" />
                 <div className="absolute right-3 top-3">
                   <button
                     type="button"
@@ -137,8 +142,8 @@ export function PackagesView({
                 <div className="p-1">
                   <h3 className="line-clamp-2 text-sm font-semibold leading-snug text-slate-900">{pack.title}</h3>
                   <div className="mt-1 flex flex-wrap items-center gap-1 text-[11px] text-[#6B7A90]">
-                    <span>{pack.vendorName}</span>
-                    {pack.verified && (
+                    <span>{getPackageVendorName(pack)}</span>
+                    {isPackageVerified(pack) && (
                       <span className="inline-flex items-center gap-1 rounded-full bg-[#E8F1FB] px-2 py-0.5 text-[10px] font-semibold text-[#0D5CAB]">
                         <CheckCircle2 size={10} /> Verified
                       </span>

@@ -1,5 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowLeft, Check, Heart, LoaderCircle, ChevronRight, X } from 'lucide-react'
+import { useState } from 'react'
 import type { Package } from '../types/catalog'
 
 type SelectedPackage = Package & { selected: boolean }
@@ -7,7 +8,9 @@ type PaymentStep = 'idle' | 'method' | 'pin' | 'success'
 
 type SelectionViewProps = {
   goBack: () => void
+  profileName: string
   selectedPackages: SelectedPackage[]
+  getPackageVendorName: (pack: Package) => string
   toggleSelectedPackage: (id: string) => void
   isRecalculating: boolean
   hasCalculated: boolean
@@ -15,12 +18,15 @@ type SelectionViewProps = {
   formatMMK: (value: number) => string
   formatMMKDecimal: (value: number) => string
   handleCalculate: () => void
+<<<<<<< HEAD
+=======
+  openTermsAndConditions: () => void
+>>>>>>> 6ed81a70912a834682b931e5b0e43f7c1ebe94be
   acceptedTerms: boolean
   setAcceptedTerms: (value: boolean) => void
   paymentStep: PaymentStep
   closePaymentFlow: () => void
   proceedToPin: () => void
-  paymentPreviewItem: SelectedPackage | undefined
   pinCode: string
   onPinKeyPress: (value: string) => void
   transactionTime: string
@@ -31,7 +37,9 @@ type SelectionViewProps = {
 
 export function SelectionView({
   goBack,
+  profileName,
   selectedPackages,
+  getPackageVendorName,
   toggleSelectedPackage,
   isRecalculating,
   hasCalculated,
@@ -39,12 +47,15 @@ export function SelectionView({
   formatMMK,
   formatMMKDecimal,
   handleCalculate,
+<<<<<<< HEAD
+=======
+  openTermsAndConditions,
+>>>>>>> 6ed81a70912a834682b931e5b0e43f7c1ebe94be
   acceptedTerms,
   setAcceptedTerms,
   paymentStep,
   closePaymentFlow,
   proceedToPin,
-  paymentPreviewItem,
   pinCode,
   onPinKeyPress,
   transactionTime,
@@ -52,10 +63,18 @@ export function SelectionView({
   goHomeAfterPayment,
   openTermsPage,
 }: SelectionViewProps) {
+  const [isTermsSheetOpen, setIsTermsSheetOpen] = useState(false)
+
+  const purchaseDate = new Intl.DateTimeFormat('en-GB', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+  }).format(new Date())
+
   if (paymentStep === 'success') {
     return (
       <main className="mx-auto flex min-h-screen max-w-[480px] flex-col bg-white px-5 pb-7 pt-5">
-        <h1 className="text-3xl font-bold text-slate-900">Hotel Yangon</h1>
+        <h1 className="text-3xl font-bold text-slate-900">EverAfter</h1>
         <p className="mt-5 text-sm font-semibold text-slate-800">Transaction Details</p>
 
         <div className="mt-14 text-center">
@@ -73,7 +92,7 @@ export function SelectionView({
             ['Transaction Time', transactionTime],
             ['Transaction No.', transactionNo],
             ['Transaction Type', 'Online Payment'],
-            ['Transfer To', '7010092872618 - 91817628 Hotel Yangon'],
+            ['Transfer To', '7010092872618 - 91817628 EverAfter'],
             ['Amount', `-${formatMMKDecimal(grandTotal)} Ks`],
             ['Service Fee', '0.00 Ks'],
             ['Total Amount', `-${formatMMKDecimal(grandTotal)} Ks`],
@@ -143,11 +162,11 @@ export function SelectionView({
                     <Check size={16} />
                   </button>
 
-                  <img src={item.heroImages[0]} alt={item.title} className="h-14 w-14 rounded-xl object-cover" />
+                  <div className="relative h-14 w-14 overflow-hidden rounded-xl"><img src={item.heroImages[0]} alt={item.title} className="h-full w-full object-cover" /><div className="absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-slate-950/25 to-transparent" /></div>
 
                   <div className="min-w-0 flex-1">
                     <h3 className="truncate text-sm font-semibold text-slate-900">{item.title}</h3>
-                    <p className="truncate text-xs text-slate-600">{item.vendorName}</p>
+                    <p className="truncate text-xs text-slate-600">{getPackageVendorName(item)}</p>
                     {!item.selected && <p className="mt-0.5 text-xs font-medium text-[#FF0000]">Deselected</p>}
                   </div>
 
@@ -175,19 +194,15 @@ export function SelectionView({
             <div className="mt-3 space-y-1 text-xs text-slate-500">
               <p className="flex items-center justify-between">
                 <span>Reservation by</span>
-                <span className="font-medium text-slate-900">Ko Maung</span>
+                <span className="font-medium text-slate-900">{profileName}</span>
               </p>
               <p className="flex items-center justify-between">
                 <span>Phone Number</span>
                 <span className="font-medium text-slate-900">09782312316</span>
               </p>
               <p className="flex items-center justify-between">
-                <span>Date of Arrival</span>
-                <span className="font-medium text-slate-900">21/07/2023</span>
-              </p>
-              <p className="flex items-center justify-between">
-                <span>Date of Departure</span>
-                <span className="font-medium text-slate-900">23/07/2023</span>
+                <span>Purchase Date</span>
+                <span className="font-medium text-slate-900">{purchaseDate}</span>
               </p>
             </div>
             <div className="mt-4 border-t border-slate-100 pt-3">
@@ -211,10 +226,14 @@ export function SelectionView({
         {hasCalculated && selectedPackages.length > 0 ? (
           <button
             type="button"
+<<<<<<< HEAD
             onClick={() => handleCalculate()} 
+=======
+            onClick={() => setIsTermsSheetOpen(true)}
+>>>>>>> 6ed81a70912a834682b931e5b0e43f7c1ebe94be
             className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[#0D5CAB] text-sm font-semibold text-white"
           >
-            Proceed Payment
+            Confirm & Pay
           </button>
         ) : (
           <button
@@ -235,6 +254,63 @@ export function SelectionView({
       </div>
 
       <AnimatePresence>
+<<<<<<< HEAD
+=======
+        {isTermsSheetOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[65] flex items-end bg-slate-900/45 p-4"
+            onClick={() => setIsTermsSheetOpen(false)}
+          >
+            <motion.div
+              initial={{ y: 24, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: 24, opacity: 0 }}
+              transition={{ duration: 0.2, ease: 'easeOut' }}
+              className="w-full rounded-3xl bg-white p-5"
+              onClick={(event) => event.stopPropagation()}
+            >
+              <h3 className="text-base font-semibold text-slate-900">Terms & Conditions</h3>
+              <p className="mt-2 text-sm text-slate-600">
+                Please review the{' '}
+                <button
+                  type="button"
+                  onClick={openTermsAndConditions}
+                  className="font-medium text-[#0D5CAB] underline underline-offset-2"
+                >
+                  Terms & Conditions
+                </button>{' '}
+                before payment.
+              </p>
+              <label className="mt-4 flex cursor-pointer items-center gap-2 text-sm text-slate-700">
+                <input
+                  type="checkbox"
+                  checked={acceptedTerms}
+                  onChange={(event) => setAcceptedTerms(event.target.checked)}
+                  className="h-4 w-4 rounded border-slate-300 text-[#0D5CAB] focus:ring-[#0D5CAB]"
+                />
+                <span>I agree to the Terms & Conditions</span>
+              </label>
+              <button
+                type="button"
+                onClick={() => {
+                  setIsTermsSheetOpen(false)
+                  agreeTermsAndContinue()
+                }}
+                disabled={!acceptedTerms}
+                className="mt-4 inline-flex h-11 w-full items-center justify-center rounded-xl bg-[#0D5CAB] text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                Confirm & Pay
+              </button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+>>>>>>> 6ed81a70912a834682b931e5b0e43f7c1ebe94be
         {paymentStep === 'method' && (
           <motion.div
             initial={{ opacity: 0 }}
@@ -265,18 +341,12 @@ export function SelectionView({
                 </button>
               </div>
 
-              <p className="text-center text-[15px] text-slate-700">Pay for Hotel Yangon</p>
+              <p className="text-center text-[15px] text-slate-700">Pay for EverAfter</p>
               <p className="mt-1 text-center text-[42px] font-semibold leading-none text-slate-900">
                 {formatMMKDecimal(grandTotal)} <span className="ml-1 text-base font-medium text-slate-500">Ks</span>
               </p>
 
               <div className="mt-6 space-y-3">
-                <div className="flex items-center justify-between rounded-lg bg-white px-3 py-3 text-sm text-slate-600">
-                  <span className="text-slate-500">Discount Type</span>
-                  <span className="flex items-center gap-1 font-medium text-amber-600">
-                    200 Ks Gift Card... <ChevronRight size={14} />
-                  </span>
-                </div>
                 <div className="flex items-center justify-between rounded-lg bg-white px-3 py-3 text-sm text-slate-600">
                   <span className="text-slate-500">Payment Method</span>
                   <span className="flex items-center gap-1 font-medium text-slate-900">
@@ -315,13 +385,8 @@ export function SelectionView({
                 disabled={!acceptedTerms}
                 className="mt-4 inline-flex h-11 w-full items-center justify-center rounded-md bg-[#0D5CAB] text-sm font-semibold text-white transition-opacity disabled:cursor-not-allowed disabled:opacity-50"
               >
-                Pay Now
+                Pay for EverAfter
               </button>
-              {paymentPreviewItem && (
-                <p className="mt-3 text-center text-xs text-slate-500">
-                  {paymentPreviewItem.title} by {paymentPreviewItem.vendorName}
-                </p>
-              )}
             </motion.div>
           </motion.div>
         )}
@@ -354,13 +419,15 @@ export function SelectionView({
                 <p className="pr-2 text-sm text-slate-700">Enter PIN</p>
                 <span className="h-8 w-8" />
               </div>
-              <p className="mt-3 text-center text-sm text-slate-700">Pay for Hotel Yangon</p>
+              <p className="mt-3 text-center text-sm text-slate-700">Pay for EverAfter</p>
               <p className="mt-1 text-center text-[42px] font-semibold leading-none text-slate-900">
                 {formatMMKDecimal(grandTotal)} <span className="ml-1 text-base font-medium text-slate-500">Ks</span>
               </p>
               <div className="mt-6 flex items-center justify-center gap-2">
                 {Array.from({ length: 6 }).map((_, index) => (
-                  <span key={index} className={`h-6 w-7 rounded-sm ${index < pinCode.length ? 'bg-[#0D5CAB]' : 'bg-slate-200'}`} />
+                  <span key={index} className="flex h-6 w-7 items-center justify-center rounded-sm border border-slate-200 bg-slate-100">
+                    {index < pinCode.length && <span className="h-2.5 w-2.5 rounded-full bg-[#0D5CAB]" />}
+                  </span>
                 ))}
               </div>
             </motion.div>
