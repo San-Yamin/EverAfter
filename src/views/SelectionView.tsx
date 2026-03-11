@@ -18,10 +18,8 @@ type SelectionViewProps = {
   formatMMK: (value: number) => string
   formatMMKDecimal: (value: number) => string
   handleCalculate: () => void
-<<<<<<< HEAD
-=======
+  agreeTermsAndContinue: () => void
   openTermsAndConditions: () => void
->>>>>>> 6ed81a70912a834682b931e5b0e43f7c1ebe94be
   acceptedTerms: boolean
   setAcceptedTerms: (value: boolean) => void
   paymentStep: PaymentStep
@@ -47,10 +45,8 @@ export function SelectionView({
   formatMMK,
   formatMMKDecimal,
   handleCalculate,
-<<<<<<< HEAD
-=======
+  agreeTermsAndContinue,
   openTermsAndConditions,
->>>>>>> 6ed81a70912a834682b931e5b0e43f7c1ebe94be
   acceptedTerms,
   setAcceptedTerms,
   paymentStep,
@@ -226,11 +222,7 @@ export function SelectionView({
         {hasCalculated && selectedPackages.length > 0 ? (
           <button
             type="button"
-<<<<<<< HEAD
-            onClick={() => handleCalculate()} 
-=======
             onClick={() => setIsTermsSheetOpen(true)}
->>>>>>> 6ed81a70912a834682b931e5b0e43f7c1ebe94be
             className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[#0D5CAB] text-sm font-semibold text-white"
           >
             Confirm & Pay
@@ -254,8 +246,6 @@ export function SelectionView({
       </div>
 
       <AnimatePresence>
-<<<<<<< HEAD
-=======
         {isTermsSheetOpen && (
           <motion.div
             initial={{ opacity: 0 }}
@@ -308,9 +298,7 @@ export function SelectionView({
           </motion.div>
         )}
       </AnimatePresence>
-
       <AnimatePresence>
->>>>>>> 6ed81a70912a834682b931e5b0e43f7c1ebe94be
         {paymentStep === 'method' && (
           <motion.div
             initial={{ opacity: 0 }}

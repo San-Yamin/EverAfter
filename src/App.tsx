@@ -61,8 +61,6 @@ import {
   type SelectedAddOn,
 } from './features/budgetCart/storage'
 import { useBudgetCartToast } from './hooks/useBudgetCartToast'
-import { useTermsAcceptance } from './hooks/useTermsAcceptance'
-import { TermsConditions } from './components/TermsConditions/TermsConditions'
 
 type View =
   | 'home'
@@ -76,9 +74,6 @@ type View =
   | 'ai'
   | 'orderHistory'
   | 'orderDetail'
-<<<<<<< HEAD
-  | 'terms'
-=======
   | 'weddingCompatibilityAI'
   | 'compatibilityQuiz'
   | 'loveStoryGenerator'
@@ -87,7 +82,6 @@ type View =
   | 'faqs'
   | 'shopPartner'
   | 'weddingBlog'
->>>>>>> 6ed81a70912a834682b931e5b0e43f7c1ebe94be
 
 type HomeActionItem = {
   name: string
@@ -110,13 +104,8 @@ type SelectedPackage = CatalogPackage & {
   basePriceMMK?: number
   selectedAddOns?: SelectedAddOn[]
 }
-<<<<<<< HEAD
-type ProfileModalKey = 'account' | 'about' | 'partner' | 'faq'
-type ProfileMenuKey = ProfileModalKey | 'orders' | 'terms'
-=======
 type ProfileModalKey = 'account' | 'about'
 type ProfileMenuKey = ProfileModalKey | 'partner' | 'terms' | 'faq' | 'orders'
->>>>>>> 6ed81a70912a834682b931e5b0e43f7c1ebe94be
 
 type OrderStatus = 'Paid' | 'Pending' | 'Failed'
 type PaymentStep = 'idle' | 'method' | 'pin' | 'success'
@@ -321,7 +310,6 @@ const buildBudgetSelectionFromStorage = (): { selectedPackages: SelectedPackage[
 }
 
 function App() {
-  const { isAccepted, isReady, acceptTerms } = useTermsAcceptance()
   const categoryNameToId = useMemo(() => Object.fromEntries(categories.map((category) => [category.name, category.id])), [])
   const filterCategories = useMemo(() => categories.map((category) => category.name), [])
   const shopNameHints = useMemo(() => shops.map((shop) => shop.name), [])
@@ -746,20 +734,13 @@ function App() {
       setSelectedPackages((items) => items.filter((item) => item.selected))
       setIsRecalculating(false)
       setHasCalculated(true)
-<<<<<<< HEAD
-=======
       setAcceptedTerms(false)
->>>>>>> 6ed81a70912a834682b931e5b0e43f7c1ebe94be
       setPaymentStep('idle')
       setPinCode('')
     }, 700)
   }
 
   const agreeTermsAndContinue = () => {
-<<<<<<< HEAD
-    acceptTerms()
-=======
->>>>>>> 6ed81a70912a834682b931e5b0e43f7c1ebe94be
     setPaymentStep('method')
   }
 
@@ -894,64 +875,6 @@ function App() {
         </p>
       ),
     },
-<<<<<<< HEAD
-    partner: {
-      title: 'Become a Shop Partner',
-      content: (
-        <div className="text-sm text-slate-700">
-          <p>Join EverAfter as a verified vendor partner.</p>
-          <p className="mt-2">Requirements: business profile, service portfolio, pricing plan, and bank/KBZPay settlement info.</p>
-        </div>
-      ),
-    },
-    faq: {
-      title: 'FAQ',
-      content: (
-        <div className="space-y-2 text-sm text-slate-700">
-          <p>
-            <span className="font-semibold text-slate-900">How do I book a service?</span> Open a shop, choose a package, review the
-            details, then tap <span className="font-medium">Book Now</span> and complete the payment through KBZPay.
-          </p>
-
-          <p>
-            <span className="font-semibold text-slate-900">Do I need to pay a deposit?</span> Yes. Most vendors require a deposit
-            (usually 30–40%) to confirm your booking. The remaining balance is paid before the event date.
-          </p>
-
-          <p>
-            <span className="font-semibold text-slate-900">Can I customize packages?</span> Some vendors allow add-ons such as
-            decoration upgrades, extra services, or extended hours. These options appear on the package detail page.
-          </p>
-
-          <p>
-            <span className="font-semibold text-slate-900">Can I cancel or change my booking?</span> Yes, depending on the vendor’s
-            cancellation policy. Refund eligibility varies based on how many days before the event you cancel.
-          </p>
-
-          <p>
-            <span className="font-semibold text-slate-900">How do I check vendor availability?</span> Select your preferred package
-            and choose an event date during booking. The system will notify you if the vendor is unavailable.
-          </p>
-
-          <p>
-            <span className="font-semibold text-slate-900">What does “Verified Vendor” mean?</span> Verified vendors have completed
-            identity and business verification checks to ensure reliable services and secure transactions.
-          </p>
-
-          <p>
-            <span className="font-semibold text-slate-900">Where can I see my bookings?</span> You can view all your confirmed
-            bookings and payment receipts in <span className="font-medium">Profile → Order History</span>.
-          </p>
-
-          <p>
-            <span className="font-semibold text-slate-900">How do I contact support?</span> Use the in-app chat from the booking
-            page or vendor page to communicate with the vendor or support team.
-          </p>
-        </div>
-      ),
-    },
-=======
->>>>>>> 6ed81a70912a834682b931e5b0e43f7c1ebe94be
   }
 
   const assistantCategoryToTab: Record<string, string> = {
@@ -1014,14 +937,6 @@ function App() {
       return
     }
     if (key === 'terms') {
-      goTo('terms')
-      return
-    }
-
-<<<<<<< HEAD
-    setActiveProfileModal(key as ProfileModalKey)
-=======
-    if (key === 'terms') {
       openTermsAndConditions()
       return
     }
@@ -1037,7 +952,6 @@ function App() {
     }
 
     setActiveProfileModal(key)
->>>>>>> 6ed81a70912a834682b931e5b0e43f7c1ebe94be
   }
 
   const getPackageImage = (pack: CatalogPackage) => pack.heroImages[0] ?? fallbackHeroImage
@@ -1182,10 +1096,9 @@ function App() {
             formatMMK={formatMMK}
             formatMMKDecimal={formatMMKDecimalValue}
             handleCalculate={handleCalculate}
-<<<<<<< HEAD
-=======
+            agreeTermsAndContinue={agreeTermsAndContinue}
             openTermsAndConditions={openTermsAndConditions}
->>>>>>> 6ed81a70912a834682b931e5b0e43f7c1ebe94be
+            openTermsPage={openTermsAndConditions}
             acceptedTerms={acceptedTerms}
             setAcceptedTerms={setAcceptedTerms}
             paymentStep={paymentStep}
@@ -1226,16 +1139,6 @@ function App() {
         )
       case 'orderDetail':
         return <OrderDetailView selectedOrder={selectedOrder} goBack={goBack} goHome={() => goTo('home')} formatMMK={formatMMK} />
-<<<<<<< HEAD
-      case 'terms':
-        return (
-          <TermsConditions
-            onAccept={() => { }}
-            isSettingsView={true}
-            goBack={goBack}
-          />
-        )
-=======
       case 'weddingCompatibilityAI':
         return (
           <WeddingCompatibilityAIView
@@ -1257,16 +1160,9 @@ function App() {
         return <ShopPartnerView goBack={goBack} />
       case 'weddingBlog':
         return <WeddingBlogView goBack={goBack} />
->>>>>>> 6ed81a70912a834682b931e5b0e43f7c1ebe94be
       default:
         return null
     }
-  }
-
-  if (!isReady) return null
-
-  if (!isAccepted) {
-    return <TermsConditions onAccept={acceptTerms} />
   }
 
   return (
