@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
   Bot,
@@ -14,7 +14,6 @@ import {
   Home,
   Info,
   MapPin,
-  Music,
   Package,
   Paintbrush,
   Plane,
@@ -26,6 +25,7 @@ import {
   Utensils,
   WandSparkles,
   X,
+  type LucideIcon,
 } from 'lucide-react'
 import { HomeView } from './views/HomeView'
 import { PackagesView } from './views/PackagesView'
@@ -47,6 +47,8 @@ import { ShopPartnerView } from './views/ShopPartnerView'
 import { WeddingBlogView } from './views/WeddingBlogView'
 import { AssistantWidget } from './components/assistant/AssistantWidget'
 import { Toast } from './components/ui/Toast'
+import { MemoryVaultFeature } from './features/memory-vault'
+import { PublicMemoryVaultPage } from './features/public-memory-vault/pages/PublicMemoryVaultPage'
 import { categories } from './data/catalog/categories'
 import { shops } from './data/catalog/shops'
 import { packages as catalogPackages } from './data/catalog/packages'
@@ -82,16 +84,17 @@ type View =
   | 'faqs'
   | 'shopPartner'
   | 'weddingBlog'
+  | 'memoryVault'
 
 type HomeActionItem = {
   name: string
-  icon: ComponentType<{ size?: number; className?: string }>
+  icon: LucideIcon
   onClick: () => void
 }
 
 type HomeCategoryItem = {
   name: string
-  icon: ComponentType<{ size?: number; className?: string }>
+  icon: LucideIcon
 }
 
 type FilterState = {
@@ -147,7 +150,7 @@ const vendorTabs = [
   'Venue',
 ]
 
-const profileMenuItems: { key: ProfileMenuKey; title: string; icon: ComponentType<{ size?: number; className?: string }> }[] = [
+const profileMenuItems: { key: ProfileMenuKey; title: string; icon: LucideIcon }[] = [
   { key: 'account', title: 'User Account', icon: User },
   { key: 'orders', title: 'Order History', icon: History },
   { key: 'about', title: 'About Us', icon: Info },
@@ -287,19 +290,19 @@ const buildBudgetSelectionFromStorage = (): { selectedPackages: SelectedPackage[
   const packageMap = new Map(catalogPackages.map((pack) => [pack.id, pack]))
   const stored = getBudgetCart()
 
-  const selectedPackages = stored.selectedPackages
-    .map((packageId) => {
-      const pack = packageMap.get(packageId)
-      if (!pack) return null
+  const selectedPackages = stored.selectedPackages.reduce<SelectedPackage[]>((accumulator, packageId) => {
+    const pack = packageMap.get(packageId)
+    if (!pack) return accumulator
 
-      return {
-        ...pack,
-        basePriceMMK: pack.basePriceMMK ?? pack.priceMMK,
-        selectedAddOns: stored.selectedAddOns.filter((entry) => entry.packageId === pack.id),
-        selected: true,
-      }
+    accumulator.push({
+      ...pack,
+      basePriceMMK: pack.basePriceMMK ?? pack.priceMMK,
+      selectedAddOns: stored.selectedAddOns.filter((entry) => entry.packageId === pack.id),
+      selected: true,
     })
-    .filter((pack): pack is SelectedPackage => pack !== null)
+
+    return accumulator
+  }, [])
 
   const activePackageIds = new Set(selectedPackages.map((pack) => pack.id))
 
@@ -323,7 +326,7 @@ function App() {
   )
 
   const [view, setView] = useState<View>('home')
-  const [viewHistory, setViewHistory] = useState<View[]>(['home'])
+  const [, setViewHistory] = useState<View[]>(['home'])
   const [selectedVendor, setSelectedVendor] = useState<Shop | null>(null)
   const [ripples, setRipples] = useState<number[]>([])
   const [activeSlide, setActiveSlide] = useState(0)
@@ -564,14 +567,16 @@ function App() {
   const openFAQs = () => goTo('faqs')
   const openShopPartner = () => goTo('shopPartner')
   const openWeddingBlog = () => goTo('weddingBlog')
+  const openMemoryVault = () => goTo('memoryVault')
   const openWeddingCompatibilityAI = () => goTo('weddingCompatibilityAI')
   const openLoveStoryGenerator = () => goTo('loveStoryGenerator')
   const openHoneymoonMatcher = () => goTo('honeymoonMatcher')
   const openProfile = () => goTo('profile')
   const openOrderHistory = () => goTo('orderHistory')
 
-  const openOrderDetail = (order: OrderItem) => {
-    setSelectedOrder(order)
+  const openOrderDetail = (order: Pick<OrderItem, 'id'>) => {
+    const resolvedOrder = orderHistoryData.find((entry) => entry.id === order.id) ?? null
+    setSelectedOrder(resolvedOrder)
     goTo('orderDetail')
   }
 
@@ -982,6 +987,7 @@ function App() {
             homeCategories={homeCategories}
             openVendors={openVendors}
             openWeddingCompatibilityAI={openWeddingCompatibilityAI}
+            openWeddingMemories={openMemoryVault}
             openLoveStoryGenerator={openLoveStoryGenerator}
             openHoneymoonMatcher={openHoneymoonMatcher}
             openWeddingBlog={openWeddingBlog}
@@ -1160,9 +1166,18 @@ function App() {
         return <ShopPartnerView goBack={goBack} />
       case 'weddingBlog':
         return <WeddingBlogView goBack={goBack} />
+      case 'memoryVault':
+        return <MemoryVaultFeature onExit={goBack} ownerDisplayName={profileName} />
       default:
         return null
     }
+  }
+
+  const publicVaultMatch = typeof window !== 'undefined' ? window.location.pathname.match(/^\/v\/([^/]+)$/) : null
+  const publicVaultToken = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('token') ?? '' : ''
+
+  if (publicVaultMatch) {
+    return <PublicMemoryVaultPage publicSlug={decodeURIComponent(publicVaultMatch[1])} token={publicVaultToken} />
   }
 
   return (

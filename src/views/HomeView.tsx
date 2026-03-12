@@ -33,6 +33,7 @@ type HomeViewProps = {
   homeCategories: HomeCategoryItem[]
   openVendors: (category?: string) => void
   openWeddingCompatibilityAI: () => void
+  openWeddingMemories: () => void
   openLoveStoryGenerator: () => void
   openHoneymoonMatcher: () => void
   openWeddingBlog: () => void
@@ -54,6 +55,7 @@ export function HomeView({
   homeCategories: _homeCategories,
   openVendors,
   openWeddingCompatibilityAI,
+  openWeddingMemories,
   openLoveStoryGenerator,
   openHoneymoonMatcher,
   openWeddingBlog,
@@ -84,7 +86,7 @@ export function HomeView({
       cta: 'Open',
       iconBg: 'bg-[#EEE5FF]',
       iconColor: 'text-[#7C3AED]',
-      onClick: () => openVendors(),
+      onClick: openWeddingMemories,
     },
     {
       icon: Leaf,

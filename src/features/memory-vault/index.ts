@@ -1,0 +1,1 @@
+export { MemoryVaultFeature } from './MemoryVaultFeature'
