@@ -32,10 +32,12 @@ type HomeViewProps = {
   homeActions: HomeActionItem[]
   homeCategories: HomeCategoryItem[]
   openVendors: (category?: string) => void
+  openVendorByName: (name: string) => void
   openWeddingCompatibilityAI: () => void
   openLoveStoryGenerator: () => void
   openHoneymoonMatcher: () => void
   openWeddingBlog: () => void
+  openEcoWeddingScore: () => void
 }
 
 export function HomeView({
@@ -53,10 +55,12 @@ export function HomeView({
   homeActions,
   homeCategories: _homeCategories,
   openVendors,
+  openVendorByName,
   openWeddingCompatibilityAI,
   openLoveStoryGenerator,
   openHoneymoonMatcher,
   openWeddingBlog,
+  openEcoWeddingScore,
 }: HomeViewProps) {
   const addOnMiniProjects = [
     {
@@ -66,6 +70,10 @@ export function HomeView({
       cta: 'Start',
       iconBg: 'bg-[#DDEEFF]',
       iconColor: 'text-[#0D5CAB]',
+      cardClassName: 'border border-[#D5E7FF] bg-gradient-to-br from-[#F7FBFF] to-[#EAF3FF]',
+      titleClassName: 'text-[#0D5CAB]',
+      textClassName: 'text-[#5B6B81]',
+      ctaClassName: 'text-[#0D5CAB]',
       onClick: openWeddingCompatibilityAI,
     },
     {
@@ -75,6 +83,10 @@ export function HomeView({
       cta: 'Create',
       iconBg: 'bg-[#FFE5F2]',
       iconColor: 'text-[#D9468B]',
+      cardClassName: 'border border-[#FFD7EA] bg-gradient-to-br from-[#FFF8FC] to-[#FFEFF7]',
+      titleClassName: 'text-[#BE185D]',
+      textClassName: 'text-[#7A3A5C]',
+      ctaClassName: 'text-[#BE185D]',
       onClick: openLoveStoryGenerator,
     },
     {
@@ -84,6 +96,10 @@ export function HomeView({
       cta: 'Open',
       iconBg: 'bg-[#EEE5FF]',
       iconColor: 'text-[#7C3AED]',
+      cardClassName: 'border border-[#E7DDFF] bg-gradient-to-br from-[#FAF8FF] to-[#F1ECFF]',
+      titleClassName: 'text-[#6D28D9]',
+      textClassName: 'text-[#5E5A82]',
+      ctaClassName: 'text-[#6D28D9]',
       onClick: () => openVendors(),
     },
     {
@@ -91,9 +107,13 @@ export function HomeView({
       title: 'Eco Wedding Score',
       description: 'See your eco-friendly score.',
       cta: 'Check',
-      iconBg: 'bg-[#E4F7EB]',
+      iconBg: 'bg-[#DCFCE7]',
       iconColor: 'text-[#15803D]',
-      onClick: () => openVendors(),
+      cardClassName: 'border border-[#BBF7D0] bg-gradient-to-br from-[#F0FDF4] to-[#E7FBEF]',
+      titleClassName: 'text-[#166534]',
+      textClassName: 'text-[#3E6952]',
+      ctaClassName: 'text-[#166534]',
+      onClick: openEcoWeddingScore,
     },
     {
       icon: Plane,
@@ -102,6 +122,10 @@ export function HomeView({
       cta: 'Find',
       iconBg: 'bg-[#FFEAD5]',
       iconColor: 'text-[#EA580C]',
+      cardClassName: 'border border-[#FFDDB9] bg-gradient-to-br from-[#FFF8EE] to-[#FFEFD9]',
+      titleClassName: 'text-[#C2410C]',
+      textClassName: 'text-[#7A5A38]',
+      ctaClassName: 'text-[#C2410C]',
       onClick: openHoneymoonMatcher,
     },
     {
@@ -111,7 +135,38 @@ export function HomeView({
       cta: 'Explore',
       iconBg: 'bg-[#FFF8CC]',
       iconColor: 'text-[#CA8A04]',
+      cardClassName: 'border border-[#FDE68A] bg-gradient-to-br from-[#FFFEF2] to-[#FFF6C9]',
+      titleClassName: 'text-[#A16207]',
+      textClassName: 'text-[#756046]',
+      ctaClassName: 'text-[#A16207]',
       onClick: openWeddingBlog,
+    },
+  ]
+
+  const shopPromotions = [
+    {
+      vendor: 'Dream Click Studio',
+      image: '/images/promotions/dream click promo banner.png',
+      imageClassName: 'h-full w-full object-contain object-center',
+      onClick: () => openVendorByName('DreamClick'),
+    },
+    {
+      vendor: 'Velvet Cake Studio',
+      image: '/images/promotions/velvet studio promo banner.png',
+      imageClassName: 'h-full w-full object-cover object-center',
+      onClick: () => openVendorByName('Velvet Cake Studio'),
+    },
+    {
+      vendor: 'Crystal Garden',
+      image: '/images/promotions/garden classic promo banner.png',
+      imageClassName: 'h-full w-full object-cover object-center',
+      onClick: () => openVendorByName('Crystal Garden'),
+    },
+    {
+      vendor: 'Achit Kayee Travel',
+      image: '/images/promotions/achit kayee promo banner.png',
+      imageClassName: 'h-full w-full object-cover object-center',
+      onClick: () => openVendorByName('Achit Kayee Travel'),
     },
   ]
 
@@ -230,11 +285,80 @@ export function HomeView({
         </div>
       </section>
 
-      <section className="mt-6 rounded-[24px] border border-[#E3EDF8] bg-[#F8FBFF] p-4">
-        <h2 className="text-[1.35rem] font-semibold tracking-[-0.01em] text-[#0D5CAB]">Smart Wedding Tools</h2>
-        <p className="mt-1 text-xs text-[#5B6B81]">Helpful tools for your wedding journey.</p>
+      <section className="mt-6 rounded-[20px] bg-[#F5F7FA] p-0">
+        <div className="relative overflow-hidden rounded-[20px] bg-[linear-gradient(135deg,#EEF5FB_0%,#E6EFF7_100%)] px-[18px] pb-[18px] pt-[18px] shadow-[0_8px_20px_rgba(0,0,0,0.05)]">
+          <div className="pointer-events-none absolute inset-0 opacity-[0.06]">
+            <span className="absolute left-5 top-5 text-[18px] text-[#A9BED4]">♥</span>
+            <span className="absolute right-16 top-8 text-[12px] text-[#C1CEDB]">✦</span>
+            <span className="absolute right-8 top-16 text-[16px] text-[#A9BED4]">♥</span>
+            <span className="absolute left-24 top-12 text-[10px] text-[#C1CEDB]">✦</span>
+          </div>
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-[radial-gradient(circle_at_top_left,rgba(255,255,255,0.42),transparent_52%),radial-gradient(circle_at_top_right,rgba(255,255,255,0.26),transparent_34%)]" />
 
-        <div className="mt-3.5 grid grid-cols-2 gap-2.5">
+          <div className="relative">
+            <div className="flex items-center justify-between gap-3">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6B7C93]">EverAfter Picks</p>
+              <button
+                type="button"
+                onClick={() => openVendors()}
+                className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white px-[10px] py-1 text-[13px] font-medium text-[#2F6FED] shadow-[0_4px_10px_rgba(47,111,237,0.08)]"
+              >
+                <span>See All</span>
+                <ChevronRight size={16} />
+              </button>
+            </div>
+            <h2
+              className="mt-2 text-[1.75rem] font-bold tracking-[-0.03em] text-[#0D5CAB] sm:text-[1.9rem]"
+              style={{ fontFamily: '"Playfair Display", Georgia, serif', fontWeight: 700 }}
+            >
+              Hot Wedding Deals
+            </h2>
+          </div>
+
+          <div className="scrollbar-hide relative mt-4 -mr-[18px] flex snap-x snap-mandatory gap-3 overflow-x-auto pr-[18px] pb-1">
+            {shopPromotions.map((promotion) => (
+              <motion.button
+                key={promotion.vendor}
+                type="button"
+                onClick={promotion.onClick}
+                whileTap={{ scale: 0.985 }}
+                aria-label={promotion.vendor}
+                className="relative w-[286px] shrink-0 snap-start overflow-hidden rounded-[14px] text-left shadow-[0_10px_24px_rgba(31,41,55,0.12)]"
+              >
+                <div className="aspect-[2.35/1] w-full overflow-hidden rounded-[14px]">
+                  <img
+                    src={promotion.image}
+                    alt={promotion.vendor}
+                    className={promotion.imageClassName}
+                  />
+                </div>
+              </motion.button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="mt-6 rounded-[20px] bg-[#F5F7FA] p-0">
+        <div className="relative overflow-hidden rounded-[20px] bg-[linear-gradient(135deg,#EEF5FB_0%,#E6EFF7_100%)] px-[18px] pb-[18px] pt-[18px] shadow-[0_8px_20px_rgba(0,0,0,0.05)]">
+          <div className="pointer-events-none absolute inset-0 opacity-[0.06]">
+            <span className="absolute left-5 top-5 text-[18px] text-[#A9BED4]">♥</span>
+            <span className="absolute right-16 top-8 text-[12px] text-[#C1CEDB]">✦</span>
+            <span className="absolute right-8 top-16 text-[16px] text-[#A9BED4]">♥</span>
+            <span className="absolute left-24 top-12 text-[10px] text-[#C1CEDB]">✦</span>
+          </div>
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-[radial-gradient(circle_at_top_left,rgba(255,255,255,0.42),transparent_52%),radial-gradient(circle_at_top_right,rgba(255,255,255,0.26),transparent_34%)]" />
+
+          <div className="relative">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6B7C93]">EverAfter Tools</p>
+            <h2
+              className="mt-1 text-[1.9rem] font-bold tracking-[-0.03em] text-[#0D5CAB]"
+              style={{ fontFamily: '"Playfair Display", Georgia, serif', fontWeight: 700 }}
+            >
+              Smart Wedding Tools
+            </h2>
+          </div>
+
+          <div className="relative mt-4 grid grid-cols-2 gap-2.5">
           {addOnMiniProjects.map((project) => (
             <motion.button
               key={project.title}
@@ -242,16 +366,17 @@ export function HomeView({
               onClick={project.onClick}
               whileHover={{ y: -4 }}
               whileTap={{ scale: 0.98, y: -2 }}
-              className="flex min-h-[118px] flex-col rounded-[18px] bg-white p-3 text-left shadow-[0_4px_12px_rgba(13,92,171,0.08)] transition duration-200 hover:-translate-y-1 hover:bg-[#FCFEFF] hover:shadow-[0_14px_26px_rgba(13,92,171,0.16)] active:-translate-y-0.5"
+              className={`flex min-h-[118px] flex-col rounded-[18px] p-3 text-left shadow-[0_4px_12px_rgba(13,92,171,0.08)] transition duration-200 hover:-translate-y-1 hover:shadow-[0_14px_26px_rgba(13,92,171,0.16)] active:-translate-y-0.5 ${project.cardClassName}`}
             >
               <span className={`inline-flex h-9 w-9 items-center justify-center rounded-xl ${project.iconBg}`}>
                 <project.icon className={`h-[18px] w-[18px] stroke-[2.2] ${project.iconColor}`} />
               </span>
-              <h3 className="mt-2 text-[13.5px] font-semibold leading-snug text-[#0D5CAB]">{project.title}</h3>
-              <p className="mt-0.5 text-[11px] leading-4 text-[#5B6B81]">{project.description}</p>
-              <span className="mt-auto pt-1.5 text-[11px] font-semibold text-[#0D5CAB]">{project.cta} →</span>
+              <h3 className={`mt-2 text-[13.5px] font-semibold leading-snug ${project.titleClassName}`}>{project.title}</h3>
+              <p className={`mt-0.5 text-[11px] leading-4 ${project.textClassName}`}>{project.description}</p>
+              <span className={`mt-auto pt-1.5 text-[11px] font-semibold ${project.ctaClassName}`}>{project.cta} →</span>
             </motion.button>
           ))}
+        </div>
         </div>
       </section>
     </main>

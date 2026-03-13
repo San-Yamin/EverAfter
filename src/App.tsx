@@ -41,6 +41,7 @@ import { WeddingCompatibilityAIView } from './views/WeddingCompatibilityAIView'
 import { CompatibilityQuizComingSoonView } from './views/CompatibilityQuizComingSoonView'
 import { LoveStoryGeneratorView } from './views/LoveStoryGeneratorView'
 import { HoneymoonMatcherView } from './views/HoneymoonMatcherView'
+import { EcoWeddingScoreView } from './views/EcoWeddingScoreView'
 import { TermsAndConditionsView } from './views/TermsAndConditionsView'
 import { FAQsView } from './views/FAQsView'
 import { ShopPartnerView } from './views/ShopPartnerView'
@@ -78,6 +79,7 @@ type View =
   | 'compatibilityQuiz'
   | 'loveStoryGenerator'
   | 'honeymoonMatcher'
+  | 'ecoWeddingScore'
   | 'termsAndConditions'
   | 'faqs'
   | 'shopPartner'
@@ -567,6 +569,7 @@ function App() {
   const openWeddingCompatibilityAI = () => goTo('weddingCompatibilityAI')
   const openLoveStoryGenerator = () => goTo('loveStoryGenerator')
   const openHoneymoonMatcher = () => goTo('honeymoonMatcher')
+  const openEcoWeddingScore = () => goTo('ecoWeddingScore')
   const openProfile = () => goTo('profile')
   const openOrderHistory = () => goTo('orderHistory')
 
@@ -587,6 +590,19 @@ function App() {
     setVendorSearch('')
     setActiveCategory(category ?? 'All')
     goTo('vendors')
+  }
+
+  const openVendorByName = (name: string) => {
+    const normalized = name.trim().toLowerCase()
+    const match = shops.find((shop) => shop.name.trim().toLowerCase() === normalized)
+
+    if (match) {
+      openVendorDetail(match)
+      return
+    }
+
+    const fallbackMatch = findBestVendorMatch(name)
+    if (fallbackMatch) openVendorDetail(fallbackMatch)
   }
 
   const openFilterDrawer = () => {
@@ -918,7 +934,7 @@ function App() {
     { name: 'Packages', icon: Package, onClick: openPackages },
     { name: 'Shops', icon: Store, onClick: () => openVendors() },
     { name: 'Profile', icon: User, onClick: openProfile },
-    { name: 'AI ChatBox', icon: Bot, onClick: openAIChat },
+    { name: 'AI ChatBot', icon: Bot, onClick: openAIChat },
   ]
 
   const bottomNavItems = [
@@ -982,10 +998,12 @@ function App() {
             homeActions={homeActions}
             homeCategories={homeCategories}
             openVendors={openVendors}
+            openVendorByName={openVendorByName}
             openWeddingCompatibilityAI={openWeddingCompatibilityAI}
             openLoveStoryGenerator={openLoveStoryGenerator}
             openHoneymoonMatcher={openHoneymoonMatcher}
             openWeddingBlog={openWeddingBlog}
+            openEcoWeddingScore={openEcoWeddingScore}
           />
         )
       case 'packages':
@@ -1152,6 +1170,8 @@ function App() {
         return <LoveStoryGeneratorView goBack={goBack} goHome={() => goTo('home')} />
       case 'honeymoonMatcher':
         return <HoneymoonMatcherView goBack={goBack} openVendors={openVendors} />
+      case 'ecoWeddingScore':
+        return <EcoWeddingScoreView goBack={goBack} openVendors={openVendors} />
       case 'termsAndConditions':
         return <TermsAndConditionsView goBack={goBack} />
       case 'faqs':
